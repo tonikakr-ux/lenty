@@ -164,6 +164,37 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 }
 @media (max-width:600px){.how__title{font-size:30px}.how__stn{width:44px}.how__stn--1,.how__stn--3{left:calc(50% - 22px)}.how__stn--1{top:-22px}.how__stn--3{bottom:-22px}.how__stn--2{right:-22px;top:calc(50% - 22px)}.how__stn--4{left:-22px;top:calc(50% - 22px)}}
 @media (prefers-reduced-motion:reduce){.how__st,.how__stn{transition:none}}
+/* ===== google reviews ===== */
+.rvw{position:relative;z-index:5;background:#f4efe3;color:#002c1f;padding:80px 0;display:flex;flex-direction:column;gap:40px;overflow:hidden}
+.rvw__top{padding:0 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.rvw__tag{display:inline-flex;align-items:center;height:30px;padding:0 20px;border-radius:100px;background:#c2a15b;color:#fffdf8;font-size:12px;font-weight:500;line-height:1;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.rvw__title{margin:0 auto;max-width:980px;font-family:Prata,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-.02em}
+.rvw__mid{position:relative;padding:32px 30px 0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:24px}
+.rvw__line{position:absolute;top:0;left:0;width:100%;height:1px;background:#ddd5c2}
+.rvw__lead{margin:0 auto;max-width:720px;font-size:18px;line-height:1.5;color:#55645b}
+.rvw__badge{display:inline-grid;grid-template-columns:auto auto 48px;gap:20px;align-items:center;padding:12px 12px 12px 32px;border-radius:100px;background:#fffdf8;border:1px solid #ece6d8;color:#002c1f;text-decoration:none;text-align:left;box-shadow:0 1px 2px rgba(0,44,31,.05),0 18px 40px -20px rgba(0,44,31,.22);transition:box-shadow .3s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+.rvw__badge:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(0,44,31,.06),0 24px 48px -16px rgba(0,44,31,.28)}
+.rvw__badge:focus-visible{outline:2px solid #1f5240;outline-offset:3px}
+.rvw__score{font-family:Prata,serif;font-size:40px;line-height:1;letter-spacing:-.02em}
+.rvw__sum{display:grid;gap:4px}.rvw__bstars{color:#c2a15b;font-size:18px;letter-spacing:2px;line-height:1.2}.rvw__count{font-size:13px;color:#55645b}.rvw__count strong{color:#002c1f;font-weight:600}
+.rvw__go{aspect-ratio:1/1;border-radius:100px;background:#002c1f;color:#efe3c7;display:grid;place-items:center;transition:background .3s ease}
+.rvw__go svg{transition:transform .45s cubic-bezier(.65,0,.35,1)}.rvw__badge:hover .rvw__go{background:#1f5240}.rvw__badge:hover .rvw__go svg{transform:rotate(45deg) scale(1.15)}
+.rvw__mq{overflow:hidden}
+.rvw__track{display:flex;align-items:flex-start;gap:16px;padding-right:16px;width:max-content;animation:rvwmq 90s linear infinite}
+.rvw__mq:hover .rvw__track,.rvw__mq:focus-within .rvw__track{animation-play-state:paused}
+@keyframes rvwmq{to{transform:translateX(-50%)}}
+.rvw__card{flex:0 0 360px;background:#fffdf8;border:1px solid #ece6d8;border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.rvw__head{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center}
+.rvw__ava{aspect-ratio:1/1;border-radius:100px;display:grid;place-items:center;font-size:14px;font-weight:600}
+.rvw__who{display:grid;gap:4px;min-width:0}.rvw__name{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rvw__meta{font-size:12px;color:#55645b}.rvw__stars{font-size:13px;letter-spacing:1px}.rvw__on{color:#c2a15b}.rvw__off{color:#ddd5c2}
+.rvw__text{margin:0;font-size:14px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.rvw__more{font-size:13px;font-weight:500;color:#1f5240;text-underline-offset:4px}.rvw__more:hover{color:#002c1f}
+.rvw__reply{background:#f6f3ec;border-radius:8px;padding:12px;display:grid;gap:4px;font-size:13px;line-height:1.4}.rvw__reply strong{font-weight:600}
+.rvw__reply span{color:#55645b;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.rvw__track{animation:none}.rvw__mq{overflow-x:auto}.rvw__badge{transition:none}}
+@media (max-width:960px){.rvw{padding:72px 0;gap:32px}.rvw__top,.rvw__mid{padding-left:20px;padding-right:20px}}
+@media (max-width:600px){.rvw{padding:60px 0}.rvw__top,.rvw__mid{padding-left:16px;padding-right:16px}.rvw__lead{font-size:16px}.rvw__badge{gap:12px;padding:8px 8px 8px 20px;grid-template-columns:auto auto 40px}.rvw__score{font-size:32px}.rvw__bstars{font-size:15px}.rvw__card{flex-basis:288px}.rvw__track{animation-duration:70s}}
 </style>
 </head>
 <body>
@@ -352,6 +383,132 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
     </div>
   </div>
 </section>
+
+<!-- ===== Google reviews: centered heading, edge-to-edge line, rating badge, marquee ===== -->
+<section id="reviews" aria-labelledby="h-rev" class="rvw" style="view-timeline-name: --rv">
+  <div class="rvw__top">
+    <span class="rv rvw__tag">Google reviews</span>
+    <h2 id="h-rev" class="h2 wd rvw__title"><span class="w">Rated</span> <span class="w">4.9</span> <span class="w">by</span> <span class="w">Dubai</span> <span class="w">home</span> <span class="w">buyers</span></h2>
+  </div>
+  <div class="rvw__mid">
+    <span aria-hidden="true" class="ln rvw__line"></span>
+    <p class="rv rvw__lead">First-time buyers, non-residents and the self-employed, in their own words. Every review comes straight from our Google Business profile.</p>
+    <div class="rv"><a class="rvw__badge" href="#google-reviews" target="_blank" rel="noopener" aria-label="Rated 4.9 out of 5 from 127 reviews. Read all reviews on Google">
+      <span class="rvw__score">4.9</span>
+      <span class="rvw__sum"><span class="rvw__bstars" aria-hidden="true">★★★★★</span><span class="rvw__count">127 reviews on <strong>Google</strong></span></span>
+      <span class="rvw__go" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+    </a></div>
+  </div>
+  <div class="rvw__mq rv" role="region" aria-label="Client reviews from Google">
+    <div class="rvw__track">
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#c2a15b;color:#002c1f" aria-hidden="true">JW</span><span class="rvw__who"><strong class="rvw__name">James Whitfield</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 3 weeks ago · Google</span></span></header>
+  <p class="rvw__text">I was buying from London and two banks had already told me non-residents needed 50% down. Nazar compared eleven lenders in two days and found one that accepted 40% with my UK payslips. What I valued most was the cost sheet: DLD fee, valuation, broker and bank fees, all in AED before I signed anything.</p>
+  <a class="rvw__more" href="#google-reviews" target="_blank" rel="noopener">Read full review on Google</a>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#1f5240;color:#efe3c7" aria-hidden="true">OS</span><span class="rvw__who"><strong class="rvw__name">Olena Savchenko</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 1 week ago · Google</span></span></header>
+  <p class="rvw__text">Clear numbers, no surprises. Pre-approval in 6 days.</p>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#c2a15b;color:#002c1f" aria-hidden="true">MR</span><span class="rvw__who"><strong class="rvw__name">Marco Rossi</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="4 out of 5 stars"><span class="rvw__on">★★★★</span><span class="rvw__off">★</span></span> · 1 month ago · Google</span></span></header>
+  <p class="rvw__text">Good rate on the refinance and a responsive team. The valuation took longer than promised, which pushed the buyout by a week.</p>
+  <div class="rvw__reply"><strong>Response from Lenty</strong><span>Thank you, Marco. The valuer rescheduled twice; we now book a backup slot for every case.</span></div>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#002c1f;color:#efe3c7" aria-hidden="true">PN</span><span class="rvw__who"><strong class="rvw__name">Priya Nair</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 1 month ago · Google</span></span></header>
+  <p class="rvw__text">As a first-time buyer I had no idea how much cash I needed on day one. Lenty showed me the full figure up front. Got my keys in Dubai Hills in week four.</p>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#c2a15b;color:#002c1f" aria-hidden="true">FH</span><span class="rvw__who"><strong class="rvw__name">Fatima Haddad</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 2 months ago · Google</span></span></header>
+  <p class="rvw__text">Every WhatsApp answered within the hour. Recommended.</p>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#1f5240;color:#efe3c7" aria-hidden="true">AM</span><span class="rvw__who"><strong class="rvw__name">Ahmed Al Mansoori</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 2 months ago · Google</span></span></header>
+  <p class="rvw__text">Self-employed with two trade licenses, so most brokers gave up quickly. They knew which banks accept audited accounts and which want 24 months of statements, and packaged my file accordingly. Approved on the first application.</p>
+  <a class="rvw__more" href="#google-reviews" target="_blank" rel="noopener">Read full review on Google</a>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#e3ece6;color:#1f5240" aria-hidden="true">NR</span><span class="rvw__who"><strong class="rvw__name">Nadia Rahman</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 2 weeks ago · Google</span></span></header>
+  <p class="rvw__text">Explained Islamic home finance options more clearly than my own bank did.</p>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#e3ece6;color:#1f5240" aria-hidden="true">DK</span><span class="rvw__who"><strong class="rvw__name">Dmitry Kovalenko</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 3 months ago · Google</span></span></header>
+  <p class="rvw__text">Our off-plan unit was handed over early and we had to arrange finance fast. Lenty matched us with a bank that values off-plan at the purchase price, handled the developer NOC and kept the timeline on a shared checklist. Calm, precise people.</p>
+  <a class="rvw__more" href="#google-reviews" target="_blank" rel="noopener">Read full review on Google</a>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#1f5240;color:#efe3c7" aria-hidden="true">YT</span><span class="rvw__who"><strong class="rvw__name">Yuki Tanaka</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 6 weeks ago · Google</span></span></header>
+  <p class="rvw__text">Fast, honest, no pressure.</p>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#002c1f;color:#efe3c7" aria-hidden="true">TB</span><span class="rvw__who"><strong class="rvw__name">Tom Becker</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 5 weeks ago · Google</span></span></header>
+  <p class="rvw__text">Second investment flat in JVC. They found a bank that counted my rental income, which nobody else had suggested.</p>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#002c1f;color:#efe3c7" aria-hidden="true">SL</span><span class="rvw__who"><strong class="rvw__name">Sarah Lindqvist</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 4 months ago · Google</span></span></header>
+  <p class="rvw__text">Saved AED 1,140 a month after switching banks. Paperwork was painless.</p>
+</article>
+<article class="rvw__card">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#e3ece6;color:#1f5240" aria-hidden="true">LW</span><span class="rvw__who"><strong class="rvw__name">Li Wei</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 3 months ago · Google</span></span></header>
+  <p class="rvw__text">Commercial unit in Business Bay. The full cost breakdown matched the final figures almost to the dirham.</p>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#c2a15b;color:#002c1f" aria-hidden="true">JW</span><span class="rvw__who"><strong class="rvw__name">James Whitfield</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 3 weeks ago · Google</span></span></header>
+  <p class="rvw__text">I was buying from London and two banks had already told me non-residents needed 50% down. Nazar compared eleven lenders in two days and found one that accepted 40% with my UK payslips. What I valued most was the cost sheet: DLD fee, valuation, broker and bank fees, all in AED before I signed anything.</p>
+  <a class="rvw__more" href="#google-reviews" target="_blank" rel="noopener" tabindex="-1">Read full review on Google</a>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#1f5240;color:#efe3c7" aria-hidden="true">OS</span><span class="rvw__who"><strong class="rvw__name">Olena Savchenko</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 1 week ago · Google</span></span></header>
+  <p class="rvw__text">Clear numbers, no surprises. Pre-approval in 6 days.</p>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#c2a15b;color:#002c1f" aria-hidden="true">MR</span><span class="rvw__who"><strong class="rvw__name">Marco Rossi</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="4 out of 5 stars"><span class="rvw__on">★★★★</span><span class="rvw__off">★</span></span> · 1 month ago · Google</span></span></header>
+  <p class="rvw__text">Good rate on the refinance and a responsive team. The valuation took longer than promised, which pushed the buyout by a week.</p>
+  <div class="rvw__reply"><strong>Response from Lenty</strong><span>Thank you, Marco. The valuer rescheduled twice; we now book a backup slot for every case.</span></div>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#002c1f;color:#efe3c7" aria-hidden="true">PN</span><span class="rvw__who"><strong class="rvw__name">Priya Nair</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 1 month ago · Google</span></span></header>
+  <p class="rvw__text">As a first-time buyer I had no idea how much cash I needed on day one. Lenty showed me the full figure up front. Got my keys in Dubai Hills in week four.</p>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#c2a15b;color:#002c1f" aria-hidden="true">FH</span><span class="rvw__who"><strong class="rvw__name">Fatima Haddad</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 2 months ago · Google</span></span></header>
+  <p class="rvw__text">Every WhatsApp answered within the hour. Recommended.</p>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#1f5240;color:#efe3c7" aria-hidden="true">AM</span><span class="rvw__who"><strong class="rvw__name">Ahmed Al Mansoori</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 2 months ago · Google</span></span></header>
+  <p class="rvw__text">Self-employed with two trade licenses, so most brokers gave up quickly. They knew which banks accept audited accounts and which want 24 months of statements, and packaged my file accordingly. Approved on the first application.</p>
+  <a class="rvw__more" href="#google-reviews" target="_blank" rel="noopener" tabindex="-1">Read full review on Google</a>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#e3ece6;color:#1f5240" aria-hidden="true">NR</span><span class="rvw__who"><strong class="rvw__name">Nadia Rahman</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 2 weeks ago · Google</span></span></header>
+  <p class="rvw__text">Explained Islamic home finance options more clearly than my own bank did.</p>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#e3ece6;color:#1f5240" aria-hidden="true">DK</span><span class="rvw__who"><strong class="rvw__name">Dmitry Kovalenko</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 3 months ago · Google</span></span></header>
+  <p class="rvw__text">Our off-plan unit was handed over early and we had to arrange finance fast. Lenty matched us with a bank that values off-plan at the purchase price, handled the developer NOC and kept the timeline on a shared checklist. Calm, precise people.</p>
+  <a class="rvw__more" href="#google-reviews" target="_blank" rel="noopener" tabindex="-1">Read full review on Google</a>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#1f5240;color:#efe3c7" aria-hidden="true">YT</span><span class="rvw__who"><strong class="rvw__name">Yuki Tanaka</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 6 weeks ago · Google</span></span></header>
+  <p class="rvw__text">Fast, honest, no pressure.</p>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#002c1f;color:#efe3c7" aria-hidden="true">TB</span><span class="rvw__who"><strong class="rvw__name">Tom Becker</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 5 weeks ago · Google</span></span></header>
+  <p class="rvw__text">Second investment flat in JVC. They found a bank that counted my rental income, which nobody else had suggested.</p>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#002c1f;color:#efe3c7" aria-hidden="true">SL</span><span class="rvw__who"><strong class="rvw__name">Sarah Lindqvist</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 4 months ago · Google</span></span></header>
+  <p class="rvw__text">Saved AED 1,140 a month after switching banks. Paperwork was painless.</p>
+</article>
+<article class="rvw__card" aria-hidden="true">
+  <header class="rvw__head"><span class="rvw__ava" style="background:#e3ece6;color:#1f5240" aria-hidden="true">LW</span><span class="rvw__who"><strong class="rvw__name">Li Wei</strong><span class="rvw__meta"><span class="rvw__stars" role="img" aria-label="5 out of 5 stars"><span class="rvw__on">★★★★★</span><span class="rvw__off"></span></span> · 3 months ago · Google</span></span></header>
+  <p class="rvw__text">Commercial unit in Business Bay. The full cost breakdown matched the final figures almost to the dirham.</p>
+</article>
+    </div>
+  </div>
+</section>
+
 
 </div>
 <script>
