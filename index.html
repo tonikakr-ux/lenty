@@ -196,6 +196,42 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 @media (prefers-reduced-motion:reduce){.rvw__track{animation:none}.rvw__mq{overflow-x:auto}.rvw__badge{transition:none}}
 @media (max-width:960px){.rvw{padding:72px 0;gap:32px}.rvw__top,.rvw__mid{padding-left:20px;padding-right:20px}}
 @media (max-width:600px){.rvw{padding:60px 0}.rvw__top,.rvw__mid{padding-left:16px;padding-right:16px}.rvw__lead{font-size:16px}.rvw__badge{gap:12px;padding:8px 8px 8px 20px;grid-template-columns:auto auto 40px}.rvw__score{font-size:32px}.rvw__bstars{font-size:15px}.rvw__card{flex-basis:288px}.rvw__track{animation-duration:70s}}
+/* advisors: team of three, photo cards with a light plate */
+.adv{position:relative;z-index:5;background:#002c1f;color:#fffdf8;padding:64px 30px 56px;display:flex;flex-direction:column;gap:32px;overflow:hidden}
+.adv__top{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
+.adv__tag{display:inline-flex;align-items:center;height:30px;padding:0 20px;border-radius:100px;background:#c2a15b;color:#fffdf8;font-size:12px;font-weight:500;line-height:1;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
+.adv__title{margin:0 auto;max-width:980px;font-family:Prata,serif;font-weight:400;font-size:46px;line-height:1.04;letter-spacing:-.02em;color:#fffdf8}
+.adv__mid{position:relative;padding-top:24px;display:flex;justify-content:center;text-align:center}
+.adv__line{position:absolute;top:0;left:-30px;right:-30px;height:1px;background:#3d5e4f}
+.adv__lead{margin:0 auto;max-width:960px;font-size:18px;line-height:1.5;color:#bcbba3}
+.adv__grid{list-style:none;margin:0 auto;padding:0;width:100%;max-width:1380px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.adv__card{position:relative;aspect-ratio:1/1;border-radius:8px;overflow:hidden;background:#1f5240;transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s ease}
+.adv__ph{position:absolute;inset:0;display:block}.adv__ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 14%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.adv__plate{position:absolute;left:16px;right:16px;bottom:16px;display:grid;grid-template-columns:minmax(0,1fr) 48px;align-items:center;gap:16px;padding:12px 12px 12px 20px;border-radius:8px;background:#fffdf8;color:#002c1f;box-shadow:0 2px 4px rgba(0,44,31,.06),0 24px 48px -16px rgba(0,44,31,.28)}
+.adv__info{display:grid;gap:4px;min-width:0}.adv__row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.adv__name{margin:0;font-family:Prata,serif;font-weight:400;font-size:24px;line-height:1.12;color:#002c1f}
+.adv__langs,.mcard__langs{display:flex;gap:4px}.adv__langs span,.mcard__langs span{padding:4px 8px;border-radius:6px;background:#f4efe3;color:#002c1f;font-size:11px;font-weight:600;letter-spacing:.04em}
+.adv__role{font-size:14px;color:#55645b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv__go{aspect-ratio:1/1;border-radius:100px;background:#002c1f;color:#efe3c7;display:grid;place-items:center;transition:background .3s ease}
+.adv__go svg{transition:transform .45s cubic-bezier(.65,0,.35,1)}.adv__go:focus-visible{outline:2px solid #1f5240;outline-offset:3px}
+@media (hover:hover){.adv__card:hover{transform:translateY(-4px);box-shadow:0 40px 70px -24px rgba(0,0,0,.55)}.adv__card:hover .adv__ph img{transform:scale(1.04)}.adv__card:hover .adv__go{background:#1f5240}.adv__card:hover .adv__go svg{transform:rotate(45deg) scale(1.15)}}
+.adv__item.rv:nth-child(2){animation-range:entry 10% cover 30%}.adv__item.rv:nth-child(3){animation-range:entry 15% cover 34%}
+@media (prefers-reduced-motion:reduce){.adv__card,.adv__ph img,.adv__go,.adv__go svg{transition:none}}
+@media (max-width:960px){.adv{padding:72px 20px;gap:32px}.adv__line{left:-20px;right:-20px}.adv__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.adv{padding:60px 16px}.adv__line{left:-16px;right:-16px}.adv__lead{font-size:16px}.adv__grid{grid-template-columns:minmax(0,1fr)}}
+/* mortgages: Nazar's card, full photo with a light plate */
+.mcard{position:relative;overflow:hidden;display:block;min-height:500px;border-radius:8px;background:#1f5240;color:#002c1f;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
+.mcard__ph{position:absolute;inset:0;display:block;overflow:hidden}.mcard__ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.mcard__plate{position:absolute;left:16px;right:16px;bottom:16px;display:grid;gap:16px;padding:20px;border-radius:8px;background:#fffdf8;color:#002c1f;box-shadow:0 2px 4px rgba(0,44,31,.06),0 24px 48px -16px rgba(0,44,31,.28)}
+.mcard__head{display:grid;gap:4px;padding-bottom:16px;border-bottom:1px solid #ece6d8}
+.mcard__row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mcard__name{margin:0;font-family:Prata,serif;font-weight:400;font-size:26px;line-height:1.12;color:#002c1f}
+.mcard__role{font-size:14px;color:#55645b}
+.mcard__text{margin:0;font-size:15px;line-height:1.5;color:#55645b}
+.mcard__cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;height:50px;padding:0 80px;border-radius:100px;background:#002c1f;color:#efe3c7;font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:color .25s ease}
+.mcard__cta .pdisc{position:absolute;left:4px;top:4px;bottom:4px;width:70px;border-radius:100px;background:#1f5240;color:#efe3c7;display:flex;align-items:center;justify-content:center}
+.mcard__cta:focus-visible{color:transparent;outline:2px solid #c2a15b;outline-offset:3px}.mcard__cta:focus-visible .pdisc{width:calc(100% - 8px)}
+@media (max-width:960px){.split > .photo.mcard{min-height:560px !important}}
 /* CTA + footer (book a call) */
 .lf-mc{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1)}.lf-mc .lf-ti,.lf-mc .lf-ar{transition:background .3s ease,color .3s ease}
 @media (hover:hover){.lf-mc:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(0,44,31,0.05),0 18px 40px -20px rgba(0,44,31,0.22)}.lf-mc:hover .lf-ti{background:#002c1f !important;color:#ffffff !important}.lf-mc:hover .lf-ar{background:#1f5240 !important;color:#ffffff !important}}
@@ -370,14 +406,17 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
         <a href="#" class="mc4 rv" style="position: relative; overflow: hidden; flex: 1; min-height: 84px; display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-radius: 8px; background: #fffdf8; border: 1px solid #ebe4d3; color: #002c1f; text-decoration: none"><span class="mc4-i" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: #f4efe3; color: #1f5240"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Prata, serif; font-size: 20px; line-height: 1.12; letter-spacing: -0.01em">Refinance & buyout</span><span style="position: relative; height: 19px; overflow: hidden"><span class="mc4-s" style="position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.4; color: #55645b">Switch bank, lower your rate</span></span></span><span class="mc4-a" style="position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; color: #1f5240"><span class="mc4-bg" style="position: absolute; inset: 0; border-radius: 50%; background: #1f5240"></span><span class="mc4-a1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span class="mc4-a2" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #efe3c7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></span></a>
         <a href="#" class="mc4 rv" style="position: relative; overflow: hidden; flex: 1; min-height: 84px; display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-radius: 8px; background: #fffdf8; border: 1px solid #ebe4d3; color: #002c1f; text-decoration: none"><span class="mc4-i" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: #f4efe3; color: #1f5240"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 10v4M18 10v4"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Prata, serif; font-size: 20px; line-height: 1.12; letter-spacing: -0.01em">Equity release</span><span style="position: relative; height: 19px; overflow: hidden"><span class="mc4-s" style="position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.4; color: #55645b">Unlock cash from a home you own</span></span></span><span class="mc4-a" style="position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; color: #1f5240"><span class="mc4-bg" style="position: absolute; inset: 0; border-radius: 50%; background: #1f5240"></span><span class="mc4-a1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span class="mc4-a2" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #efe3c7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></span></a>
       </div>
-      <a href="#" class="photo rv" style="position: relative; overflow: hidden; display: flex; flex-direction: column; min-height: 500px; border-radius: 8px; background: #0e3a2c; border: 1px solid rgba(239,227,199,0.14); text-decoration: none; color: #fffdf8; box-shadow: 0 30px 60px -24px rgba(0,0,0,0.5)">
-        <span class="ph mk" style="position: relative; display: block; flex: 1; min-height: 240px; overflow: hidden; background: #1f5240"><img src="images/broker.jpg" alt="Nazar, senior mortgage advisor at Lenty" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 25%"></span>
-        <span style="display: flex; flex-direction: column; gap: 16px; padding: 24px 26px 26px">
-          <span style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px"><span style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Prata, serif; font-size: 26px; line-height: 1.1">Nazar</span><span style="font-size: 14px; color: rgba(239,227,199,0.72)">Senior mortgage advisor</span></span><span style="display: flex; gap: 4px"><span style="padding: 4px 8px; border-radius: 6px; background: rgba(255,253,248,0.1); color: #efe3c7; font-size: 11px; font-weight: 600">EN</span><span style="padding: 4px 8px; border-radius: 6px; background: rgba(255,253,248,0.1); color: #efe3c7; font-size: 11px; font-weight: 600">AR</span><span style="padding: 4px 8px; border-radius: 6px; background: rgba(255,253,248,0.1); color: #efe3c7; font-size: 11px; font-weight: 600">RU</span></span></span>
-          <span style="font-size: 15px; line-height: 1.5; color: rgba(239,227,199,0.8); height: 57px"><div><div></div><div><p>Book a free 15-minute call to find out which banks are most likely to approve you.</p></div></div><div></div></span>
-          <span class="pcta" style="position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 50px; padding: 0 80px; border-radius: 100px; background: #efe3c7; color: #002c1f; font-size: 14px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; transition: color .25s ease"><span class="pdisc" style="position: absolute; left: 4px; top: 4px; bottom: 4px; width: 70px; border-radius: 100px; background: #1f5240; color: #efe3c7; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>Book a call</span>
-        </span>
-      </a>
+      <div class="photo rv mcard">
+        <span class="ph mk mcard__ph"><img src="images/nazar.jpg" alt="Nazar, senior mortgage advisor at Lenty in Dubai" loading="lazy"></span>
+        <div class="mcard__plate">
+          <div class="mcard__head">
+            <div class="mcard__row"><h3 class="mcard__name">Nazar</h3><span class="mcard__langs" aria-label="Speaks English, Arabic, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">AR</span><span aria-hidden="true">RU</span></span></div>
+            <span class="mcard__role">Senior mortgage advisor</span>
+          </div>
+          <p class="mcard__text">Book a free 15-minute call to find out which banks are most likely to approve you.</p>
+          <a href="#" class="pcta mcard__cta" aria-label="Book a free call with Nazar"><span class="pdisc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>Book a call</a>
+        </div>
+      </div>
       <div style="display: flex; flex-direction: column; gap: 12px">
         <a href="#" class="mc4 rv" style="position: relative; overflow: hidden; flex: 1; min-height: 84px; display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-radius: 8px; background: #fffdf8; border: 1px solid #ebe4d3; color: #002c1f; text-decoration: none"><span class="mc4-i" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: #f4efe3; color: #1f5240"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9zM17.5 4.5l.5 1.2 1.2.5-1.2.5-.5 1.2-.5-1.2-1.2-.5 1.2-.5z"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Prata, serif; font-size: 20px; line-height: 1.12; letter-spacing: -0.01em">Islamic home finance</span><span style="position: relative; height: 19px; overflow: hidden"><span class="mc4-s" style="position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.4; color: #55645b">Sharia-compliant options</span></span></span><span class="mc4-a" style="position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; color: #1f5240"><span class="mc4-bg" style="position: absolute; inset: 0; border-radius: 50%; background: #1f5240"></span><span class="mc4-a1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span class="mc4-a2" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #efe3c7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></span></a>
         <a href="#" class="mc4 rv" style="position: relative; overflow: hidden; flex: 1; min-height: 84px; display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-radius: 8px; background: #fffdf8; border: 1px solid #ebe4d3; color: #002c1f; text-decoration: none"><span class="mc4-i" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: #f4efe3; color: #1f5240"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21V9h6v12M12 13h6v8M8 13h2M8 17h2M14 17h2M6 9l3-5 3 5"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Prata, serif; font-size: 20px; line-height: 1.12; letter-spacing: -0.01em">Off-plan & handover</span><span style="position: relative; height: 19px; overflow: hidden"><span class="mc4-s" style="position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.4; color: #55645b">Finance the handover payment</span></span></span><span class="mc4-a" style="position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; color: #1f5240"><span class="mc4-bg" style="position: absolute; inset: 0; border-radius: 50%; background: #1f5240"></span><span class="mc4-a1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span class="mc4-a2" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #efe3c7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></span></a>
@@ -554,6 +593,56 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 </article>
     </div>
   </div>
+</section>
+
+<!-- ===== ADVISORS ===== -->
+<section id="advisors" aria-labelledby="h-adv" class="adv">
+  <div class="adv__top">
+    <span class="rv adv__tag wv">Your advisors</span>
+    <h2 id="h-adv" class="h2 wd adv__title"><span class="w">Meet</span> <span class="w">your</span> <span class="w">mortgage</span> <span class="w">advisors</span> <span class="w">in</span> <span class="w">Dubai</span></h2>
+  </div>
+  <div class="adv__mid">
+    <span aria-hidden="true" class="ln adv__line"></span>
+    <p class="rv adv__lead">A named person, not a call centre. Your advisor runs the case from the first message to the keys, in your language.</p>
+  </div>
+  <ul class="adv__grid">
+    <li class="adv__item rv">
+      <article class="adv__card">
+        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="Nazar, senior mortgage advisor at Lenty in Dubai" loading="lazy"></span>
+        <div class="adv__plate">
+          <div class="adv__info">
+            <div class="adv__row"><h3 class="adv__name">Nazar</h3><span class="adv__langs" aria-label="Speaks English, Arabic, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">AR</span><span aria-hidden="true">RU</span></span></div>
+            <span class="adv__role">Senior mortgage advisor</span>
+          </div>
+          <a href="#" class="adv__go" aria-label="Book a free call with Nazar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+        </div>
+      </article>
+    </li>
+    <li class="adv__item rv">
+      <article class="adv__card">
+        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="John, first-time buyer specialist at Lenty in Dubai" loading="lazy"></span>
+        <div class="adv__plate">
+          <div class="adv__info">
+            <div class="adv__row"><h3 class="adv__name">John</h3><span class="adv__langs" aria-label="Speaks English, Ukrainian"><span aria-hidden="true">EN</span><span aria-hidden="true">UA</span></span></div>
+            <span class="adv__role">First-time buyer specialist</span>
+          </div>
+          <a href="#" class="adv__go" aria-label="Book a free call with John"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+        </div>
+      </article>
+    </li>
+    <li class="adv__item rv">
+      <article class="adv__card">
+        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="Alex, refinance &amp; buyout advisor at Lenty in Dubai" loading="lazy"></span>
+        <div class="adv__plate">
+          <div class="adv__info">
+            <div class="adv__row"><h3 class="adv__name">Alex</h3><span class="adv__langs" aria-label="Speaks English, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">RU</span></span></div>
+            <span class="adv__role">Refinance &amp; buyout advisor</span>
+          </div>
+          <a href="#" class="adv__go" aria-label="Book a free call with Alex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+        </div>
+      </article>
+    </li>
+  </ul>
 </section>
 
 
