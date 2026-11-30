@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('wv-js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lenty — mortgage broker in Dubai</title>
 <meta name="description" content="We compare UAE banks for you, show the full cash you need on day one and handle the paperwork until the keys are yours.">
@@ -195,6 +196,15 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 @media (prefers-reduced-motion:reduce){.rvw__track{animation:none}.rvw__mq{overflow-x:auto}.rvw__badge{transition:none}}
 @media (max-width:960px){.rvw{padding:72px 0;gap:32px}.rvw__top,.rvw__mid{padding-left:20px;padding-right:20px}}
 @media (max-width:600px){.rvw{padding:60px 0}.rvw__top,.rvw__mid{padding-left:16px;padding-right:16px}.rvw__lead{font-size:16px}.rvw__badge{gap:12px;padding:8px 8px 8px 20px;grid-template-columns:auto auto 40px}.rvw__score{font-size:32px}.rvw__bstars{font-size:15px}.rvw__card{flex-basis:288px}.rvw__track{animation-duration:70s}}
+/* ===== Wave fill: badges fill with gold from the bottom when they appear on screen ===== */
+.wv{background:#c2a15b;color:#fffdf8}
+.how__tag.wv{color:#002c1f}
+.wv-js .wv{position:relative;isolation:isolate;overflow:hidden;border-radius:100px;clip-path:inset(0 round 100px);background:transparent;color:#c2a15b;box-shadow:inset 0 0 0 1px #c2a15b;transition:color .8s ease}
+.wv-js .wv::before{content:"";position:absolute;inset:0;z-index:-1;background:#c2a15b;border-radius:50% 50% 0 0/40% 40% 0 0;transform:translateY(101%);transition:transform .8s cubic-bezier(.7,0,.2,1),border-radius .8s cubic-bezier(.7,0,.2,1)}
+.wv-js .wv.is-filled{color:#fffdf8}
+.wv-js .how__tag.wv.is-filled{color:#002c1f}
+.wv-js .wv.is-filled::before{transform:translateY(0);border-radius:inherit}
+@media (prefers-reduced-motion:reduce){.wv-js .wv,.wv-js .wv::before{transition:none}}
 </style>
 </head>
 <body>
@@ -234,7 +244,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
   <div class="hcopy" style="position: absolute; left: 59px; bottom: 60px; width: 777px; display: flex; flex-direction: column; gap: 25px">
     <div style="position: relative; display: flex; align-items: center">
       <span aria-hidden="true" class="l-ln" style="position: absolute; left: -59px; top: 50%; width: 300vw; height: 1px; background: rgba(239,227,199,0.45); animation-delay: 100ms"></span>
-      <span class="l-up" style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 16px; border-radius: 100px; background: #c2a15b; color: #fffdf8; font-size: 12px; font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; animation-delay: 600ms"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6"></path></svg>Free for UAE residents</span>
+      <span class="l-up wv" data-wv-delay="1300" style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 16px; border-radius: 100px; font-size: 12px; font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; animation-delay: 600ms"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6"></path></svg>Free for UAE residents</span>
     </div>
     <h1 class="l-wd" style="margin: 0; font-family: Prata, 'Times New Roman', Georgia, serif; font-weight: 400; font-size: 58px; line-height: 1; letter-spacing: -1.41px; color: #efe3c7; width: 777px"><span class="w" style="animation-delay: 350ms">Mortgage</span> <span class="w" style="animation-delay: 390ms">broker</span> <span class="w" style="animation-delay: 430ms">in</span> <span class="w" style="animation-delay: 470ms">Dubai:</span> <span class="w" style="animation-delay: 510ms">know</span> <span class="w" style="animation-delay: 550ms">your</span> <span class="w" style="animation-delay: 610ms">full</span> <span class="w" style="animation-delay: 650ms">cost</span> <span class="w" style="animation-delay: 690ms">upfront</span></h1>
     <p class="l-up" style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.5; color: #efe3c7; animation-delay: 900ms">We compare UAE banks for you, show the full cash you need on day one and handle the paperwork until the keys are yours.</p>
@@ -276,7 +286,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 <section id="about" aria-labelledby="h-about" class="pad" style="position: relative; z-index: 2; padding: 80px 30px; background: #f4efe3; box-shadow: 0 -30px 60px -20px rgba(0,0,0,0.35); view-timeline-name: --ab">
   <div style="max-width: 1380px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
     <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px">
-      <span class="rv" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 20px; border-radius: 100px; background: #c2a15b; color: #fffdf8; font-size: 12px; font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap">About</span>
+      <span class="rv wv" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 20px; border-radius: 100px; font-size: 12px; font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap">About</span>
       <h2 id="h-about" class="h2 wd" style="margin: 0 auto; max-width: 980px; font-family: Prata, serif; font-weight: 400; font-size: 46px; line-height: 1.04; letter-spacing: -0.02em"><span class="w">From</span> <span class="w">discovery</span> <span class="w">to</span> <span class="w">disbursal,</span> <span class="w">we</span> <span class="w">turn</span> <span class="w">home</span> <span class="w">buying</span> <span class="w">into</span> <span class="w">a</span> <span class="w">guided</span> <span class="w">experience.</span></h2>
     </div>
     <div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-top: 32px">
@@ -316,7 +326,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 <section id="mortgages" aria-labelledby="h-mort" style="position: relative; z-index: 3; background: #002c1f; padding: 80px 30px">
   <div style="max-width: 1380px; margin: 0 auto">
     <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 15px; margin-bottom: 36px">
-      <span class="rv" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 20px; border-radius: 100px; background: #c2a15b; color: #fffdf8; font-size: 12px; font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap">Mortgages</span>
+      <span class="rv wv" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 20px; border-radius: 100px; font-size: 12px; font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap">Mortgages</span>
       <h2 id="h-mort" class="h2 wd" style="margin: 0; font-family: Prata, serif; font-weight: 400; font-size: 46px; line-height: 1.04; letter-spacing: -0.02em; color: #fffdf8"><span class="w">Mortgage</span> <span class="w">solutions&nbsp;</span><span class="w">for</span> <span class="w">every</span> <span class="w">buyer</span></h2>
       <p class="rv" style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.5; color: var(--surface, #fffdf8); width: 612px">Pick the situation that sounds like yours. Each page explains what banks ask for and what it costs.</p>
     </div>
@@ -353,7 +363,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
     <div class="how__in">
       <div class="how__copy">
         <div class="how__head">
-          <span class="how__tag">How it works</span>
+          <span class="how__tag wv">How it works</span>
           <h2 id="h-how" class="how__title">How to get a mortgage in Dubai in 4 steps</h2>
         </div>
         <ol class="how__stack" style="margin:0;padding:0;list-style:none">
@@ -387,7 +397,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 <!-- ===== Google reviews: centered heading, edge-to-edge line, rating badge, marquee ===== -->
 <section id="reviews" aria-labelledby="h-rev" class="rvw" style="view-timeline-name: --rv">
   <div class="rvw__top">
-    <span class="rv rvw__tag">Google reviews</span>
+    <span class="rv rvw__tag wv">Google reviews</span>
     <h2 id="h-rev" class="h2 wd rvw__title"><span class="w">Rated</span> <span class="w">4.9</span> <span class="w">by</span> <span class="w">Dubai</span> <span class="w">home</span> <span class="w">buyers</span></h2>
   </div>
   <div class="rvw__mid">
@@ -589,6 +599,23 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
     });
   });
   update();
+})();
+</script>
+<script>
+/* Wave fill: each .wv badge fills once, when it is fully on screen */
+(function () {
+  var bs = document.querySelectorAll('.wv');
+  if (!bs.length) return;
+  if (!('IntersectionObserver' in window)) { bs.forEach(function (b) { b.classList.add('is-filled'); }); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var b = e.target;
+      io.unobserve(b);
+      setTimeout(function () { b.classList.add('is-filled'); }, parseInt(b.getAttribute('data-wv-delay'), 10) || 300);
+    });
+  }, { threshold: 1, rootMargin: '0px 0px -10% 0px' });
+  bs.forEach(function (b) { io.observe(b); });
 })();
 </script>
 </body>
