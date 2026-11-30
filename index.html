@@ -195,6 +195,22 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 @media (prefers-reduced-motion:reduce){.rvw__track{animation:none}.rvw__mq{overflow-x:auto}.rvw__badge{transition:none}}
 @media (max-width:960px){.rvw{padding:72px 0;gap:32px}.rvw__top,.rvw__mid{padding-left:20px;padding-right:20px}}
 @media (max-width:600px){.rvw{padding:60px 0}.rvw__top,.rvw__mid{padding-left:16px;padding-right:16px}.rvw__lead{font-size:16px}.rvw__badge{gap:12px;padding:8px 8px 8px 20px;grid-template-columns:auto auto 40px}.rvw__score{font-size:32px}.rvw__bstars{font-size:15px}.rvw__card{flex-basis:288px}.rvw__track{animation-duration:70s}}
+/* CTA + footer (book a call) */
+.lf-tag{background-image:linear-gradient(110deg,#c2a15b 0%,#c2a15b 40%,#e6d3a3 50%,#c2a15b 60%,#c2a15b 100%);background-size:250% 100%;background-position:100% 0;background-repeat:no-repeat}
+@media (prefers-reduced-motion:no-preference){.lf-tag{animation:lfSheen 6s cubic-bezier(.22,1,.36,1) 1.2s infinite}}@keyframes lfSheen{0%{background-position:100% 0}28%,100%{background-position:0 0}}
+.lf-mc{transition:transform .4s cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1)}.lf-mc .lf-ti,.lf-mc .lf-ar{transition:background .3s ease,color .3s ease}
+@media (hover:hover){.lf-mc:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(0,44,31,0.05),0 18px 40px -20px rgba(0,44,31,0.22)}.lf-mc:hover .lf-ti{background:#002c1f !important;color:#ffffff !important}.lf-mc:hover .lf-ar{background:#1f5240 !important;color:#ffffff !important}}
+.lf-mc:focus-visible .lf-ti{background:#002c1f !important;color:#ffffff !important}.lf-mc:focus-visible .lf-ar{background:#1f5240 !important;color:#ffffff !important}
+.lf-nl{justify-self:start;color:#55645b;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:2px;transition:color .3s ease,background-size .5s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.lf-nl:hover{color:#002c1f;background-size:100% 1px}}.lf-nl:focus-visible{color:#002c1f;background-size:100% 1px}
+.lf-soc,.lf-round{transition:background .25s ease,color .25s ease,border-color .25s ease}.lf-soc:hover,.lf-round:hover{background:#002c1f !important;border-color:#002c1f !important;color:#efe3c7 !important}
+.lf-up{transition:background .25s ease}.lf-up:hover{background:#1f5240 !important}.lf-up svg{transition:transform .3s ease}.lf-up:hover svg{transform:translateY(-4px)}
+#fLangList[hidden]{display:none !important}
+.lf-lang{display:flex;justify-content:space-between;gap:12px;width:100%;padding:12px 16px;border:0;border-radius:12px;background:#fffdf8;color:#002c1f;font:inherit;font-size:14px;cursor:pointer}.lf-lang:hover,.lf-lang[aria-selected="true"]{background:#f4efe3}
+@media (prefers-reduced-motion:reduce){.lf-mc,.lf-mc .lf-ti,.lf-mc .lf-ar,.lf-nl{transition:none}}
+@media (max-width:1100px){.lf-mid{grid-template-columns:minmax(0,1fr) !important}.lf-ct{grid-template-columns:minmax(0,1fr) !important}}
+@media (max-width:960px){.lf-cta .h2{font-size:34px !important}.lf-wm{font-size:48px !important}.lf-nv{grid-template-columns:repeat(2,minmax(0,1fr)) !important;padding:0 !important}}
+@media (max-width:600px){.lf-cta{padding:80px 0 140px !important}.lf-cta .h2{font-size:30px !important}.lf-nv{grid-template-columns:minmax(0,1fr) !important}.lf-card{padding:24px !important}footer.lf-foot{padding:0 16px 40px !important}}
 </style>
 </head>
 <body>
@@ -510,6 +526,77 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 </section>
 
 
+<section id="book" aria-labelledby="h-book" class="lf-cta" style="position: relative; z-index: 6; overflow: hidden; min-height: 760px; display: grid; align-content: center; padding: 80px 0 160px; background: #070908; color: #efe3c7">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: url(images/cta.jpg) 50% 30% / cover no-repeat; filter: saturate(0.8) brightness(0.5) contrast(1.15); -webkit-mask-image: linear-gradient(180deg, #000000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000000 70%, transparent 100%)"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse 55% 50% at 50% 50%, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.35) 100%)"></div>
+  <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 0 30px 36px; text-align: center">
+    <span class="rv lf-tag" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 16px; border-radius: 100px; background-color: #c2a15b; color: #fffdf8; font-size: 12px; font-weight: 500; line-height: 1; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"></path><path d="M5 10v10h14V10"></path></svg>Free · No credit check</span>
+    <h2 id="h-book" class="h2 wd" style="margin: 0 auto; max-width: 980px; font-family: Prata, serif; font-weight: 400; font-size: 46px; line-height: 1.04; letter-spacing: -0.02em; color: #efe3c7"><span class="w">You</span> <span class="w">bring</span> <span class="w">the</span> <span class="w">case.</span><br><span class="w">We</span> <span class="w">bring</span> <span class="w">the</span> <span class="w">bank</span> <span class="w">that</span> <span class="w">says</span> <span class="w">yes.</span></h2>
+  </div>
+  <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 32px 30px 0; text-align: center">
+    <span aria-hidden="true" class="ln" style="position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #6b6355"></span>
+    <p class="rv" style="margin: 0 auto; max-width: 720px; font-size: 18px; line-height: 1.5; color: #d6ccb4">A named advisor compares 18 UAE banks and shows your full upfront cost before you commit.</p>
+    <a href="#" class="cta rv" style="background: #efe3c7; color: #002c1f">Book a call <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+  </div>
+</section>
+
+<footer aria-label="Site footer" class="lf-foot" style="position: relative; z-index: 7; margin-top: -104px; padding: 0 20px 60px; background: linear-gradient(180deg, transparent 0, transparent 104px, #070908 104px)">
+  <div class="lf-card rv" style="max-width: 1320px; margin: 0 auto; display: grid; gap: 32px; padding: 40px; border-radius: 24px; background: #fffdf8; color: #002c1f; box-shadow: 0 30px 60px -24px rgba(0,0,0,0.5)">
+
+    <address class="lf-ct" style="font-style: normal; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+      <a href="tel:+971542449656" class="lf-mc" style="display: grid; grid-template-columns: 48px minmax(0, 1fr) 40px; align-items: center; gap: 16px; padding: 24px; border-radius: 16px; background: #f4efe3; color: #002c1f; text-decoration: none">
+        <span class="lf-ti" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 12px; background: #fffdf8; color: #002c1f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span>
+        <span style="display: grid; gap: 4px"><span style="font-size: 14px; color: #55645b">Call an advisor</span><span style="font-family: Prata, serif; font-size: 20px">+971 54 244 9656</span></span>
+        <span class="lf-ar" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 50%; color: #002c1f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+      </a>
+      <a href="https://wa.me/971542449656" class="lf-mc" style="display: grid; grid-template-columns: 48px minmax(0, 1fr) 40px; align-items: center; gap: 16px; padding: 24px; border-radius: 16px; background: #f4efe3; color: #002c1f; text-decoration: none">
+        <span class="lf-ti" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 12px; background: #fffdf8; color: #002c1f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg></span>
+        <span style="display: grid; gap: 4px"><span style="font-size: 14px; color: #55645b">WhatsApp</span><span style="font-family: Prata, serif; font-size: 20px">Message us</span></span>
+        <span class="lf-ar" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 50%; color: #002c1f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+      </a>
+      <a href="https://maps.google.com/?q=Tameem+House+Barsha+Heights+Dubai" class="lf-mc" style="display: grid; grid-template-columns: 48px minmax(0, 1fr) 40px; align-items: center; gap: 16px; padding: 24px; border-radius: 16px; background: #f4efe3; color: #002c1f; text-decoration: none">
+        <span class="lf-ti" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 12px; background: #fffdf8; color: #002c1f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"></path><circle cx="12" cy="9" r="2.5"></circle></svg></span>
+        <span style="display: grid; gap: 4px"><span style="font-size: 14px; color: #55645b">Visit our office</span><span style="font-family: Prata, serif; font-size: 20px">Barsha Heights, Dubai</span></span>
+        <span class="lf-ar" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 50%; color: #002c1f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+      </a>
+    </address>
+
+    <div class="lf-mid" style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 48px; padding: 24px 0">
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px">
+        <a href="#top" aria-label="Lenty — home" class="lf-wm" style="font-family: Prata, serif; font-size: 56px; line-height: 1; letter-spacing: -0.03em; color: #002c1f; text-decoration: none">Lenty</a>
+        <p style="margin: 0; max-width: 280px; line-height: 1.4; color: #55645b">Mortgage broker in Dubai for complex cases.</p>
+        <div style="padding-top: 12px; display: flex; gap: 8px">
+          <a href="#" aria-label="Lenty on Instagram" class="lf-soc" style="display: grid; place-items: center; width: 48px; aspect-ratio: 1 / 1; border-radius: 50%; border: 1px solid #ddd5c2; color: #002c1f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle></svg></a>
+          <a href="#" aria-label="Lenty on Facebook" class="lf-soc" style="display: grid; place-items: center; width: 48px; aspect-ratio: 1 / 1; border-radius: 50%; border: 1px solid #ddd5c2; color: #002c1f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"></path></svg></a>
+          <a href="#" aria-label="Lenty on LinkedIn" class="lf-soc" style="display: grid; place-items: center; width: 48px; aspect-ratio: 1 / 1; border-radius: 50%; border: 1px solid #ddd5c2; color: #002c1f"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4"></path></svg></a>
+        </div>
+      </div>
+      <div class="lf-nv" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; padding: 0 24px">
+        <nav aria-labelledby="f-m" style="display: grid; gap: 20px"><h3 id="f-m" style="margin: 0; font-family: Prata, serif; font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em">Mortgages</h3><div style="display: grid; gap: 12px"><a href="#mortgages" class="lf-nl">First-time buyers</a><a href="#mortgages" class="lf-nl">Non-residents</a><a href="#mortgages" class="lf-nl">Self-employed</a><a href="#mortgages" class="lf-nl">Islamic home finance</a><a href="#mortgages" class="lf-nl">Off-plan &amp; handover</a></div></nav>
+        <nav aria-labelledby="f-t" style="display: grid; gap: 20px"><h3 id="f-t" style="margin: 0; font-family: Prata, serif; font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em">Tools &amp; guides</h3><div style="display: grid; gap: 12px"><a href="#top" class="lf-nl">Mortgage calculator</a><a href="#" class="lf-nl">Full cost breakdown</a><a href="#" class="lf-nl">Pre-approval</a><a href="#" class="lf-nl">Blog</a></div></nav>
+        <nav aria-labelledby="f-c" style="display: grid; gap: 20px"><h3 id="f-c" style="margin: 0; font-family: Prata, serif; font-weight: 400; font-size: 24px; line-height: 1.15; letter-spacing: -0.01em">Company</h3><div style="display: grid; gap: 12px"><a href="#about" class="lf-nl">About Lenty</a><a href="#how" class="lf-nl">How it works</a><a href="#reviews" class="lf-nl">Client reviews</a><a href="#" class="lf-nl">Partner programme</a></div></nav>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid #ddd5c2; font-size: 14px; color: #55645b">
+      <span>© 2026 Lenty Mortgage Consultant L.L.C. · Licence No. [LICENCE NO.]</span>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+        <a href="#" class="lf-nl">Terms</a>
+        <a href="#" class="lf-nl">Privacy</a>
+        <div style="position: relative">
+          <button type="button" class="lf-round" id="fLangBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="Language" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 100px; border: 1px solid #ddd5c2; background: #fffdf8; color: #002c1f; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9M12 3C9.5 5.5 8.2 8.5 8.2 12s1.3 6.5 3.8 9"></path></svg><span id="fLangCur">EN</span></button>
+          <div role="listbox" id="fLangList" aria-label="Language" hidden style="position: absolute; right: 0; bottom: 56px; z-index: 5; display: grid; gap: 4px; min-width: 200px; padding: 8px; border-radius: 16px; border: 1px solid #ddd5c2; background: #fffdf8; box-shadow: 0 24px 48px -16px rgba(0,44,31,0.3)">
+            <button type="button" role="option" aria-selected="true" class="lf-lang" data-code="EN"><span>English</span><span style="color: #55645b">EN</span></button>
+            <button type="button" role="option" aria-selected="false" class="lf-lang" data-code="AR"><span>العربية</span><span style="color: #55645b">AR</span></button>
+            <button type="button" role="option" aria-selected="false" class="lf-lang" data-code="RU"><span>Русский</span><span style="color: #55645b">RU</span></button>
+          </div>
+        </div>
+        <a href="#top" aria-label="Back to top" class="lf-up" style="display: grid; place-items: center; width: 48px; aspect-ratio: 1 / 1; border-radius: 50%; background: #002c1f; color: #efe3c7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
 </div>
 <script>
 (function () {
@@ -589,6 +676,20 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
     });
   });
   update();
+})();
+</script>
+<script>
+(function () {
+  // footer language dropdown
+  var b = document.getElementById('fLangBtn'), l = document.getElementById('fLangList'), cur = document.getElementById('fLangCur');
+  if (!b || !l) return;
+  b.addEventListener('click', function (e) { e.stopPropagation(); var o = l.hidden; l.hidden = !o; b.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  l.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-code]'); if (!o) return;
+    l.querySelectorAll('[data-code]').forEach(function (x) { x.setAttribute('aria-selected', x === o ? 'true' : 'false'); });
+    cur.textContent = o.getAttribute('data-code'); l.hidden = true; b.setAttribute('aria-expanded', 'false');
+  });
+  document.addEventListener('click', function (e) { if (!l.hidden && !l.contains(e.target)) { l.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
 })();
 </script>
 </body>
