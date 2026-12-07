@@ -65,7 +65,7 @@
 @font-face{font-family:Fixel;src:url(fonts/Fixel-700.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
 body{margin:0;background:#f4efe3}*{box-sizing:border-box}a{color:#002c1f}input,button{font:inherit}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f5240;outline-offset:2px}
-.cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;flex:none;white-space:nowrap;height:50px;padding:0 28px 0 88px;border-radius:100px;font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(255,253,248,.14),0 0 0 3px rgba(0,0,0,.06);transition:color .25s ease}
+.cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;flex:none;white-space:nowrap;height:50px;padding:0 28px 0 88px;border-radius:100px;font-size:14px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;transition:color .25s ease}
 .cta .disc{position:absolute;left:4px;top:4px;bottom:4px;width:70px;border-radius:100px;background:#1f5240;color:#efe3c7;display:flex;align-items:center;justify-content:center;transition:width .45s cubic-bezier(.65,0,.35,1)}
 .cta .disc svg{transition:transform .45s cubic-bezier(.65,0,.35,1)}@media (hover:hover){.cta:hover{color:transparent !important}.cta:hover .disc{width:calc(100% - 8px)}.cta:hover .disc svg{transform:rotate(45deg) scale(1.15)}}
 .round{border:1px solid rgba(239,227,199,.45);background:rgba(255,253,248,.14);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);color:inherit;transition:background .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
@@ -359,7 +359,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 .vs-grow .vs__mark-line{animation:bkLn 1.6s cubic-bezier(.22,1,.36,1) .2s backwards}
 .vs-grow .vs__ok{animation:bkOk .8s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--d)}
 @keyframes bkUp{from{opacity:0;transform:translateY(24px)}}@keyframes bkLn{from{transform:scaleX(0)}}@keyframes bkOk{from{opacity:0;transform:scale(.4)}}
-@media (min-width:961px){.vs__card--lenty .vs__head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 48px}.vs__card--lenty .vs__mark{flex:0 0 100%}.vs__card--lenty .vs__sub{flex:0 1 320px;padding-bottom:4px}}
+@media (min-width:961px){.vs__name{font-size:clamp(24px,2.2vw,32px)}}
 @media (max-width:960px){.vs{padding:72px 20px}.vs__line{left:-20px;right:-20px}.vs__cols{grid-template-columns:minmax(0,1fr)}.vs__title{font-size:34px}}
 @media (max-width:600px){.vs{padding:60px 16px}.vs__line{left:-16px;right:-16px}.vs__title{font-size:30px}.vs__card{padding:24px}.vs__name{font-size:28px}.vs__lead{font-size:16px}}
 @media (prefers-reduced-motion:reduce){.vs__card{transition:none}}
@@ -825,6 +825,12 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 .mcard.is-live .mcard__ph img,.adv__card.is-live .adv__ph img{transform:scale(1.08);transition:transform 7s cubic-bezier(.2,.6,.3,1)}
 @media (prefers-reduced-motion:reduce){.lv-play,.lv-ring circle,.lv-cap,.mcard.is-live .mcard__ph img,.adv__card.is-live .adv__ph img{transition:none}.is-live .lv-play::after,.lv-eq i{animation:none}}
 
+/* ---------- Nazar card: while the greeting plays, only name + subtitles + button stay ---------- */
+.mcard__role,.mcard__text{display:block;max-height:5em;overflow:hidden;transition:max-height .6s cubic-bezier(.22,1,.36,1),opacity .4s ease,margin .6s cubic-bezier(.22,1,.36,1)}
+.mcard.is-live .mcard__role{max-height:0;opacity:0}
+.mcard.is-live .mcard__text{max-height:0;opacity:0;margin-top:-16px}
+.mcard .lv-cap__t{margin-top:4px;padding-top:0;border-top:0;min-height:2.8em;font-size:16px}
+@media (prefers-reduced-motion:reduce){.mcard__role,.mcard__text{transition:none}}
 /* ---------- calculator numbers: digits roll into place (layout and type stay as they are) ---------- */
 .od{display:inline-block;clip-path:inset(0 -.25em);white-space:nowrap}
 .od-d{position:relative;display:inline-block}
@@ -983,7 +989,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
           <div class="mcard__head lv-head">
             <button type="button" class="lv-play" aria-label="Play Nazar’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
             <div class="lv-info">
-              <div class="mcard__row"><h3 class="mcard__name">Nazar</h3><span class="mcard__langs" aria-label="Speaks English, Arabic, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">AR</span><span aria-hidden="true">RU</span></span></div>
+              <div class="mcard__row"><h3 class="mcard__name">Nazar</h3></div>
               <span class="mcard__role">Senior mortgage advisor</span>
             </div>
             <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
@@ -1387,7 +1393,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
       <div class="vs__card vs__card--bank">
         <div class="vs__head">
           <span class="vs__eyebrow">Going direct</span>
-          <h3 class="vs__name">One bank.<br>One decision.</h3>
+          <h3 class="vs__name">One bank. One decision.</h3>
           <p class="vs__sub">Your options are limited to a single lender.</p>
         </div>
         <ul class="vs__list">
@@ -1399,7 +1405,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
       <div class="vs__card vs__card--lenty">
         <div class="vs__head">
           <span class="vs__mark"><span class="vs__mark-line" aria-hidden="true"></span>With Lenty</span>
-          <h3 class="vs__name"><span id="vsCount">20</span>+ banks.<br>One smarter choice.</h3>
+          <h3 class="vs__name"><span id="vsCount">20</span>+ banks. One smarter choice.</h3>
           <p class="vs__sub">We compare lenders to find the right fit for your profile.</p>
         </div>
         <ul class="vs__list">
