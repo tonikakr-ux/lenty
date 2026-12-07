@@ -796,6 +796,43 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 }
 @keyframes wdIn{from{opacity:0;transform:translateY(60%)}to{opacity:1;transform:none}}
 </style>
+<style>
+/* ---------- live advisor: play button on the plate, greeting captions, slow photo zoom ---------- */
+.lv-play{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1/1;padding:0;border:0;border-radius:100px;background:#002c1f;color:#efe3c7;cursor:pointer;transition:background .3s ease,transform .45s cubic-bezier(.65,0,.35,1)}
+.lv-play:hover{background:#1f5240;transform:scale(1.06)}
+.lv-play:focus-visible{outline:2px solid #c2a15b;outline-offset:8px}
+.lv-ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);transform:rotate(-90deg);overflow:visible;pointer-events:none}
+.lv-ring circle{fill:none;stroke:#c2a15b;stroke-width:1.5;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2.4s cubic-bezier(.22,1,.36,1)}
+.is-live .lv-ring circle{stroke-dashoffset:0}
+.is-live .lv-play::after{content:"";position:absolute;inset:-6px;border-radius:100px;box-shadow:0 0 0 1px #c2a15b;animation:lvPulse 2.4s cubic-bezier(.22,1,.36,1) 2.4s infinite}
+@keyframes lvPulse{to{transform:scale(1.35);box-shadow:0 0 0 1px #fffdf8}}
+.lv-tri{width:0;height:0;margin-left:3px;border-style:solid;border-width:7px 0 7px 12px;border-color:transparent transparent transparent #efe3c7}
+.lv-eq{display:none;gap:3px;align-items:center;height:18px}
+.lv-eq i{width:3px;height:6px;border-radius:2px;background:#c2a15b;animation:lvEq .9s ease-in-out infinite alternate}
+.lv-eq i:nth-child(2){animation-delay:-.3s}.lv-eq i:nth-child(3){animation-delay:-.6s}.lv-eq i:nth-child(4){animation-delay:-.15s}
+@keyframes lvEq{to{height:18px}}
+.is-live .lv-tri{display:none}.is-live .lv-eq{display:flex}
+.lv-info{display:grid;gap:4px;min-width:0}
+.lv-cap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1)}
+.is-live .lv-cap{grid-template-rows:1fr}
+.lv-cap>span{overflow:hidden;min-height:0}
+.lv-cap__t{display:block;margin-top:8px;padding-top:8px;border-top:1px solid #ece6d8;min-height:calc(2.8em + 8px);font-size:14px;line-height:140%;color:#002c1f}
+.lv-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.mcard__head.lv-head{grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:0;align-items:center}
+.lv-head .lv-cap{grid-column:2}
+.adv__plate.lv-plate{grid-template-columns:48px minmax(0,1fr) 48px;padding:12px}
+@media (max-width:600px){.adv__plate.lv-plate{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;padding:8px}.lv-plate .lv-info{padding-left:4px}}
+.mcard.is-live .mcard__ph img,.adv__card.is-live .adv__ph img{transform:scale(1.08);transition:transform 7s cubic-bezier(.2,.6,.3,1)}
+@media (prefers-reduced-motion:reduce){.lv-play,.lv-ring circle,.lv-cap,.mcard.is-live .mcard__ph img,.adv__card.is-live .adv__ph img{transition:none}.is-live .lv-play::after,.lv-eq i{animation:none}}
+
+/* ---------- calculator numbers: digits roll into place (layout and type stay as they are) ---------- */
+.od{display:inline-block;clip-path:inset(0 -.25em);white-space:nowrap}
+.od-d{position:relative;display:inline-block}
+.od-p{visibility:hidden}
+.od-s{position:absolute;left:0;top:0;display:flex;flex-direction:column;transition:transform 1s cubic-bezier(.22,1,.36,1)}
+.od-s b{display:block;font-weight:inherit}
+.od-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can expats get a mortgage in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With a UAE residence visa you can borrow up to 80% of the price of a first home under AED 5M, for up to 25 years. Banks check your salary, employer and existing debts."}}, {"@type": "Question", "name": "How much down payment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "20% for a first home up to AED 5M, 30% above that, and 35–40% for a second property. Non-residents usually put down 40–50%, depending on the bank."}}, {"@type": "Question", "name": "What fees do I pay on top?", "acceptedAnswer": {"@type": "Answer", "text": "4% DLD transfer fee, 0.25% of the loan + AED 290 for mortgage registration, AED 2,500–3,500 valuation, up to 1% bank arrangement fee, plus trustee and agent fees. We show the exact total before you sign."}}, {"@type": "Question", "name": "How long does pre-approval take?", "acceptedAnswer": {"@type": "Answer", "text": "About 7 days once your documents are in. From the first call to the keys usually takes 3–6 weeks."}}, {"@type": "Question", "name": "Do I pay for your service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free for UAE residents: the call, the bank comparison and the paperwork."}}]}</script>
 </head>
 <body>
@@ -940,12 +977,16 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
         <a href="#" class="mc4 rv" style="position: relative; overflow: hidden; flex: 1; min-height: 84px; display: flex; align-items: center; gap: 20px; padding: 16px 24px; border-radius: 8px; background: #fffdf8; border: 1px solid #ebe4d3; color: #002c1f; text-decoration: none"><span class="mc4-i" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: #f4efe3; color: #1f5240"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3-3M20 15H7l3 3"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Prata, serif; font-size: 20px; line-height: 112%; letter-spacing: -0.01em">Refinance & buyout</span><span style="position: relative; height: 19px; overflow: hidden"><span class="mc4-s" style="position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 140%; color: #55645b">Switch bank, lower your rate</span></span></span><span class="mc4-a" style="position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; color: #1f5240"><span class="mc4-bg" style="position: absolute; inset: 0; border-radius: 50%; background: #1f5240"></span><span class="mc4-a1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span class="mc4-a2" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #efe3c7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></span></a>
         <a href="#" class="mc4 rv" style="position: relative; overflow: hidden; flex: 1; min-height: 84px; display: flex; align-items: center; gap: 20px; padding: 16px 24px; border-radius: 8px; background: #fffdf8; border: 1px solid #ebe4d3; color: #002c1f; text-decoration: none"><span class="mc4-i" style="flex: none; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 12px; background: #f4efe3; color: #1f5240"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6 10v4M18 10v4"></path></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-family: Prata, serif; font-size: 20px; line-height: 112%; letter-spacing: -0.01em">Equity release</span><span style="position: relative; height: 19px; overflow: hidden"><span class="mc4-s" style="position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; line-height: 140%; color: #55645b">Unlock cash from a home you own</span></span></span><span class="mc4-a" style="position: relative; flex: none; width: 38px; height: 38px; border-radius: 50%; overflow: hidden; color: #1f5240"><span class="mc4-bg" style="position: absolute; inset: 0; border-radius: 50%; background: #1f5240"></span><span class="mc4-a1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span><span class="mc4-a2" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #efe3c7"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></span></span></a>
       </div>
-      <div class="photo rv mcard">
+      <div class="photo rv mcard" data-live="Hi, I’m Nazar. In fifteen minutes I’ll tell you which banks are most likely to say yes.">
         <span class="ph mk mcard__ph"><img src="images/nazar.jpg" alt="Nazar, senior mortgage advisor at Lenty in Dubai" loading="lazy"></span>
         <div class="mcard__plate">
-          <div class="mcard__head">
-            <div class="mcard__row"><h3 class="mcard__name">Nazar</h3><span class="mcard__langs" aria-label="Speaks English, Arabic, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">AR</span><span aria-hidden="true">RU</span></span></div>
-            <span class="mcard__role">Senior mortgage advisor</span>
+          <div class="mcard__head lv-head">
+            <button type="button" class="lv-play" aria-label="Play Nazar’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+            <div class="lv-info">
+              <div class="mcard__row"><h3 class="mcard__name">Nazar</h3><span class="mcard__langs" aria-label="Speaks English, Arabic, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">AR</span><span aria-hidden="true">RU</span></span></div>
+              <span class="mcard__role">Senior mortgage advisor</span>
+            </div>
+            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
           </div>
           <p class="mcard__text">Book a free 15-minute call to find out which banks are most likely to approve you.</p>
           <a href="#" class="pcta mcard__cta" aria-label="Book a free call with Nazar"><span class="pdisc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>Book a call</a>
@@ -1160,36 +1201,42 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
   </div>
   <ul class="adv__grid">
     <li class="adv__item rv">
-      <article class="adv__card">
+      <article class="adv__card" data-live="Hi, I’m Nazar. In fifteen minutes I’ll tell you which banks are most likely to say yes.">
         <span class="adv__ph mk"><img src="images/nazar.jpg" alt="Nazar, senior mortgage advisor at Lenty in Dubai" loading="lazy"></span>
-        <div class="adv__plate">
-          <div class="adv__info">
+        <div class="adv__plate lv-plate">
+          <button type="button" class="lv-play" aria-label="Play Nazar’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <div class="adv__info lv-info">
             <div class="adv__row"><h3 class="adv__name">Nazar</h3><span class="adv__langs" aria-label="Speaks English, Arabic, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">AR</span><span aria-hidden="true">RU</span></span></div>
             <span class="adv__role">Senior mortgage advisor</span>
+            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
           </div>
           <a href="#" class="adv__go" aria-label="Book a free call with Nazar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
         </div>
       </article>
     </li>
     <li class="adv__item rv">
-      <article class="adv__card">
+      <article class="adv__card" data-live="Hi, I’m John. Buying your first home in Dubai? I’ll walk you through every step.">
         <span class="adv__ph mk"><img src="images/nazar.jpg" alt="John, first-time buyer specialist at Lenty in Dubai" loading="lazy"></span>
-        <div class="adv__plate">
-          <div class="adv__info">
+        <div class="adv__plate lv-plate">
+          <button type="button" class="lv-play" aria-label="Play John’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <div class="adv__info lv-info">
             <div class="adv__row"><h3 class="adv__name">John</h3><span class="adv__langs" aria-label="Speaks English, Ukrainian"><span aria-hidden="true">EN</span><span aria-hidden="true">UA</span></span></div>
             <span class="adv__role">First-time buyer specialist</span>
+            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
           </div>
           <a href="#" class="adv__go" aria-label="Book a free call with John"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
         </div>
       </article>
     </li>
     <li class="adv__item rv">
-      <article class="adv__card">
+      <article class="adv__card" data-live="Hi, I’m Alex. I’ll check whether switching banks can lower your rate.">
         <span class="adv__ph mk"><img src="images/nazar.jpg" alt="Alex, refinance &amp; buyout advisor at Lenty in Dubai" loading="lazy"></span>
-        <div class="adv__plate">
-          <div class="adv__info">
+        <div class="adv__plate lv-plate">
+          <button type="button" class="lv-play" aria-label="Play Alex’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <div class="adv__info lv-info">
             <div class="adv__row"><h3 class="adv__name">Alex</h3><span class="adv__langs" aria-label="Speaks English, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">RU</span></span></div>
             <span class="adv__role">Refinance &amp; buyout advisor</span>
+            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
           </div>
           <a href="#" class="adv__go" aria-label="Book a free call with Alex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
         </div>
@@ -1470,6 +1517,63 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 
 </div>
 <script>
+/* Calculator numbers: big figures roll digit by digit, small ones count. Text, fonts and layout stay as written. */
+window.lentyNum = (function () {
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
+  var io = !RM && seen && 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { seen.add(e.target); io.unobserve(e.target); if (e.target._odv) apply(e.target); else if (e.target._ctv) count(e.target, e.target._ctv, true); } });
+  }, { threshold: 0 }) : null;
+  var NUM = /\d[\d,]*(?:\.\d+)?/g;
+  var esc = function (c) { return c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '&' ? '&amp;' : c; };
+  function isSeen(el) { if (!io) return true; if (seen.has(el)) return true; io.observe(el); return false; }
+  function apply(el) {
+    var d = el._odv.replace(/\D/g, '');
+    Array.prototype.forEach.call(el.querySelectorAll('.od-s'), function (s, i) {
+      s.style.transitionDelay = (i * 40) + 'ms'; s.style.transform = 'translateY(-' + (+d[i] * 10) + '%)';
+    });
+  }
+  function roll(el, v) {
+    if (!el) return; v = String(v);
+    if (!io) { el.textContent = v; return; }
+    if (el._odv === v) return;
+    var shape = v.replace(/\d/g, '0');
+    if (el._ods !== shape) {
+      el.innerHTML = '<span class="od-sr"></span><span class="od" aria-hidden="true">' + v.split('').map(function (c) {
+        return /\d/.test(c) ? '<span class="od-d"><span class="od-p"></span><span class="od-s"><b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b></span></span>' : esc(c);
+      }).join('') + '</span>';
+      el._ods = shape;
+    }
+    el.firstChild.textContent = v;
+    var ps = el.querySelectorAll('.od-p'), d = v.replace(/\D/g, '');
+    Array.prototype.forEach.call(ps, function (p, i) { p.textContent = d[i]; });
+    el._odv = v;
+    if (isSeen(el)) requestAnimationFrame(function () { requestAnimationFrame(function () { if (el._odv === v) apply(el); }); });
+  }
+  function fmtLike(n, sample) {
+    var dec = (sample.split('.')[1] || '').length;
+    return sample.indexOf(',') > -1 || n >= 1000 ? n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) : n.toFixed(dec);
+  }
+  function count(el, v, fromZero) {
+    if (!el) return; v = String(v);
+    var from = fromZero ? null : el._ctv;
+    el._ctv = v;
+    if (!io || (!fromZero && !isSeen(el))) { el.textContent = v; return; }
+    var to = v.match(NUM) || [], tpl = v.replace(NUM, '#');
+    var a = fromZero ? to.map(function () { return 0; }) : from && from.replace(NUM, '#') === tpl ? from.match(NUM).map(function (x) { return +x.replace(/,/g, ''); }) : null;
+    if (!a || !to.length) { el.textContent = v; return; }
+    var b = to.map(function (x) { return +x.replace(/,/g, ''); }), t0 = performance.now(), id = (el._ctid = (el._ctid || 0) + 1);
+    (function step(now) {
+      if (el._ctid !== id) return;
+      var k = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3), i = 0;
+      el.textContent = k >= 1 ? v : tpl.replace(/#/g, function () { var n = a[i] + (b[i] - a[i]) * e, s = to[i]; i++; return fmtLike(s.indexOf('.') > -1 ? n : Math.round(n), s); });
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  return { roll: roll, count: count };
+})();
+</script>
+<script>
 (function () {
   // language dropdown
   var btn = document.getElementById('langBtn'), list = document.getElementById('langList');
@@ -1490,9 +1594,9 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
       var down = price > 5e6 ? 30 : 20, loan = price * (1 - down / 100), r = 0.0375 / 12, n = 300;
       var pay = loan > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : 0;
       var cash = price - loan + price * 0.04 + 580 + loan * 0.0025 + 290 + price * 0.021 + loan * 0.0105 + (price > 0 ? 3000 : 0);
-      $('hqMon').textContent = fmt(pay); $('hqMon2').textContent = fmt(pay);
-      $('hqUsd').textContent = (Math.round(pay / 3.6725 / 10) * 10).toLocaleString('en-US');
-      $('hqCash').textContent = fmt(cash); $('hqDown').textContent = down;
+      lentyNum.roll($('hqMon'), fmt(pay)); lentyNum.roll($('hqMon2'), fmt(pay));
+      lentyNum.count($('hqUsd'), (Math.round(pay / 3.6725 / 10) * 10).toLocaleString('en-US'));
+      lentyNum.roll($('hqCash'), fmt(cash)); $('hqDown').textContent = down;
       chips.forEach(function (c) { c.setAttribute('aria-pressed', +c.getAttribute('data-hq-price') === price ? 'true' : 'false'); });
     }
     inp.addEventListener('input', function () { var d = inp.value.replace(/[^0-9]/g, '').slice(0, 10); price = +d || 0; inp.value = d ? fmt(price) : ''; render(); });
@@ -1607,6 +1711,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
   var short = function (n) { return n >= 1e6 ? (Math.round(n / 1e5) / 10) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : fmt(n); };
   var digits = function (v) { return +String(v).replace(/[^0-9]/g, '') || 0; };
   var txt = function (id, v) { var el = $(id); if (el) el.textContent = v; };
+  var roll = function (id, v) { lentyNum.roll($(id), v); }, num = function (id, v) { lentyNum.count($(id), v); };
   var cap = function (p) { return S.status === 'non' ? 0.6 : S.status === 'nat' ? (p > 5e6 ? 0.75 : 0.85) : (p > 5e6 ? 0.7 : 0.8); };
   var minDown = function (p) { return Math.round((1 - cap(p)) * 100); };
 
@@ -1637,7 +1742,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
     var c = compute(), byP = S.mode === 'price', rate = Math.max(0.1, S.rate);
     var big = byP ? c.pay : Math.floor(c.price / 10000) * 10000;
     txt('rLab', byP ? 'You’ll pay each month' : 'You could buy a home up to');
-    txt('rBig', fmt(big)); txt('rUsd', usd(big));
+    roll('rBig', fmt(big)); num('rUsd', usd(big));
     var facts = byP
       ? ['Bank lends AED ' + fmt(c.loan) + ' (' + (100 - c.dp) + '%)', S.term + ' years', rate + '% interest']
       : ['AED ' + fmt(c.pay) + ' a month', 'Bank lends AED ' + fmt(c.loan), S.term + ' years'];
@@ -1645,18 +1750,18 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
     facts.forEach(function (f) { var s = document.createElement('span'); s.className = 'calc__fact'; s.textContent = f; box.appendChild(s); });
     txt('rLine', '≈ $' + usd(big) + ' · ' + (byP ? 'bank lends ' + (100 - c.dp) + '% over ' + S.term + ' years' : 'AED ' + fmt(c.pay) + ' a month'));
 
-    txt('rCash', fmt(c.cash)); txt('rCashUsd', usd(c.cash));
+    roll('rCash', fmt(c.cash)); num('rCashUsd', usd(c.cash));
     var seg = [c.price - c.loan, c.gov, c.fees - c.gov];
-    seg.forEach(function (v, i) { $('b' + (i + 1)).style.flexGrow = Math.max(0.02, v / c.cash).toFixed(3); txt('l' + (i + 1), 'AED ' + fmt(v)); });
-    txt('h1', 'AED ' + fmt(c.price * 0.04 + 580)); txt('h2', 'AED ' + fmt(c.loan * 0.0025 + 290));
-    txt('h3', 'AED ' + fmt(c.price * 0.021)); txt('h4', 'AED ' + fmt(c.loan * 0.0105 + 3000));
-    txt('h5k', 'Interest over ' + S.term + ' years'); txt('h5', 'AED ' + fmt(c.pay * c.N - c.loan));
+    seg.forEach(function (v, i) { $('b' + (i + 1)).style.flexGrow = Math.max(0.02, v / c.cash).toFixed(3); num('l' + (i + 1), 'AED ' + fmt(v)); });
+    num('h1', 'AED ' + fmt(c.price * 0.04 + 580)); num('h2', 'AED ' + fmt(c.loan * 0.0025 + 290));
+    num('h3', 'AED ' + fmt(c.price * 0.021)); num('h4', 'AED ' + fmt(c.loan * 0.0105 + 3000));
+    txt('h5k', 'Interest over ' + S.term + ' years'); num('h5', 'AED ' + fmt(c.pay * c.N - c.loan));
 
     txt('t1k', byP ? 'Income you need' : 'Income check');
-    txt('t1v', byP ? 'AED ' + fmt(c.need) : 'Passed'); txt('t1n', byP ? '/mo' : '');
+    num('t1v', byP ? 'AED ' + fmt(c.need) : 'Passed'); txt('t1n', byP ? '/mo' : '');
     var plain = !c.big5 && !c.save25;
     txt('t2k', c.big5 ? 'Above AED 5M' : c.save25 ? 'Put 25% down, save' : 'Your deposit');
-    txt('t2v', c.big5 ? 'Bank lends ' + Math.round(cap(c.price) * 100) + '%' : c.save25 ? 'AED ' + fmt(c.save25) : c.dp + '%');
+    num('t2v', c.big5 ? 'Bank lends ' + Math.round(cap(c.price) * 100) + '%' : c.save25 ? 'AED ' + fmt(c.save25) : c.dp + '%');
     txt('t2n', c.big5 ? 'max' : c.save25 ? '/mo' : '');
     $('t2').classList.toggle('is-plain', plain);
 
@@ -1666,7 +1771,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 
     txt('cRateBtn', $('cRateFld').hidden ? 'at ' + rate + '% interest · Change' : 'Hide interest');
     txt('rCta', short(c.price));
-    txt('sLab', byP ? 'Each month' : 'Home up to'); txt('sBig', fmt(big)); txt('sCash', short(c.cash));
+    txt('sLab', byP ? 'Each month' : 'Home up to'); roll('sBig', fmt(big)); num('sCash', short(c.cash));
 
     var msg = 'Hi Lenty, my estimate from lenty.com:\n' +
       (byP ? 'Monthly payment: AED ' + fmt(c.pay) + '\nPrice AED ' + fmt(c.price) : 'I could buy a home up to: AED ' + fmt(big) + '\nIncome AED ' + fmt(S.income) + '/mo · payment ≈ AED ' + fmt(c.pay)) +
@@ -1812,6 +1917,42 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
     if (e.isIntersecting && e.intersectionRatio >= 0.6) { row.classList.remove('is-pre'); row.classList.add('is-on'); }
     else if (!e.isIntersecting) { row.classList.remove('is-on'); row.classList.add('is-pre'); }
   }, { threshold: [0, 0.6] }).observe(row);
+})();
+</script>
+<script>
+/* Live advisor: the play button on the plate starts a greeting (video if data-video is set), captions type in, the photo slowly zooms */
+(function () {
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches, HOVER = window.matchMedia('(hover: hover)').matches;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-live]'), function (card) {
+    var btn = card.querySelector('.lv-play'), cap = card.querySelector('.lv-cap__t'), line = card.getAttribute('data-live');
+    var src = card.getAttribute('data-video'), vid = null, timer = 0, hoverAt = 0, label = btn.getAttribute('aria-label');
+    function set(on) {
+      if (on === card.classList.contains('is-live')) return;
+      card.classList.toggle('is-live', on); clearInterval(timer); cap.textContent = '';
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? label.replace('Play', 'Pause') : label);
+      if (src) {
+        if (!vid) { vid = document.createElement('video'); vid.className = 'lv-video'; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = src; card.querySelector('.mk').appendChild(vid); }
+        if (on) vid.play().catch(function () {}); else vid.pause();
+      }
+      if (!on) return;
+      if (RM) { cap.textContent = line; return; }
+      var w = line.split(' '), i = 0;
+      timer = setInterval(function () { cap.textContent = w.slice(0, ++i).join(' '); if (i >= w.length) clearInterval(timer); }, 240);
+    }
+    if (HOVER) {
+      card.addEventListener('mouseenter', function () { hoverAt = Date.now(); set(true); });
+      card.addEventListener('mouseleave', function () { set(false); });
+    }
+    btn.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (Date.now() - hoverAt < 900) return;
+      set(!card.classList.contains('is-live'));
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+      var r = es[es.length - 1].intersectionRatio;
+      if (!HOVER && r >= 0.7) set(true); else if (r < 0.3) set(false);
+    }, { threshold: [0, 0.3, 0.7] }).observe(card);
+  });
 })();
 </script>
 </body>
