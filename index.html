@@ -1105,6 +1105,28 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 .faq__wa{border:0;background:#002c1f;color:#efe3c7;transition:background .45s cubic-bezier(.65,0,.35,1)}
 @media (hover:hover){.faq__wa:hover{background:#1f5240;border-color:transparent;box-shadow:none}}
 .rvw__go,.adv__go,.faq__wa{transition:background .45s cubic-bezier(.65,0,.35,1)}
+
+/* How it works (09.12): the deck plays in a loop, the section is no longer pinned to the scroll */
+.hw--js{height:auto}
+.hw--js .hw__pin{position:relative;height:auto;min-height:0;overflow:visible;padding-top:80px;padding-bottom:80px}
+@media (max-width:960px){.hw--js .hw__pin{padding-top:72px;padding-bottom:72px}}
+@media (max-width:600px){.hw--js .hw__pin{padding-top:60px;padding-bottom:60px}}
+
+/* Hero calculator (09.12): no price presets; down payment, term and rate fold under one summary row */
+.hq__adj{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 0;border-top:1px solid #ece6d8;border-bottom:1px solid #ece6d8;cursor:pointer;font-size:14px;line-height:120%;color:#55645b}
+.hq__sum{font-variant-numeric:tabular-nums}
+.hq__adj-t{display:inline-flex;align-items:center;gap:4px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#002c1f}
+.hq__adj-t svg{transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.hq__adj[aria-expanded="true"] .hq__adj-t svg{transform:rotate(180deg)}
+.hq__adj:focus-visible{outline:2px solid #1f5240;outline-offset:4px;border-radius:4px}
+@media (hover:hover){.hq__adj:hover .hq__adj-t{color:#1f5240}}
+.hq__opts[hidden]{display:none !important}
+.hq__opts:not([hidden]){animation:hqOpen .5s cubic-bezier(.22,1,.36,1)}
+@keyframes hqOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.hq__opts:not([hidden]){animation:none}}
+
+/* Titles in one colour (09.12): no lighter second half in any heading */
+h1 [class*="h-soft"],.h2 [class*="h-soft"],h2 [class*="h-soft"]{color:inherit !important}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can expats get a mortgage in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With a UAE residence visa you can borrow up to 80% of the price of a first home under AED 5M, for up to 25 years. Banks check your salary, employer and existing debts."}}, {"@type": "Question", "name": "How much down payment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "20% for a first home up to AED 5M, 30% above that, and 35–40% for a second property. Non-residents usually put down 40–50%, depending on the bank."}}, {"@type": "Question", "name": "What fees do I pay on top?", "acceptedAnswer": {"@type": "Answer", "text": "4% DLD transfer fee, 0.25% of the loan + AED 290 for mortgage registration, AED 2,500–3,500 valuation, up to 1% bank arrangement fee, plus trustee and agent fees. We show the exact total before you sign."}}, {"@type": "Question", "name": "How long does pre-approval take?", "acceptedAnswer": {"@type": "Answer", "text": "About 7 days once your documents are in. From the first call to the keys usually takes 3–6 weeks."}}, {"@type": "Question", "name": "Do I pay for your service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free for UAE residents: the call, the bank comparison and the paperwork."}}]}</script>
 </head>
@@ -1172,12 +1194,13 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
       </ul>
     </div>
     <div class="hq__price">
-      <div class="hq__prow hq__d"><label for="hqPrice" class="hq__lab">Purchase price</label><div class="hq__pre hq__d" role="group" aria-label="Quick prices"><button type="button" class="hq__pc" data-hq-price="1000000" aria-pressed="true">1M</button><button type="button" class="hq__pc" data-hq-price="1500000" aria-pressed="false">1.5M</button><button type="button" class="hq__pc" data-hq-price="2000000" aria-pressed="false">2M</button><button type="button" class="hq__pc" data-hq-price="2500000" aria-pressed="false">2.5M</button></div></div>
+      <label for="hqPrice" class="hq__lab hq__d">Purchase price</label>
       <span class="hq__fld hq__d"><span class="hq__unit">AED</span><input id="hqPrice" class="hq__in" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="1,000,000"></span>
       <span class="hq__mnum hq__m" aria-live="polite">AED <span id="hqMon2">4,113</span><span class="hq__per">/mo</span></span>
       <div class="hq__chips hq__m" role="group" aria-label="Purchase price"><button type="button" class="hq__chip" data-hq-price="1000000" aria-pressed="true">1M</button><button type="button" class="hq__chip" data-hq-price="1500000" aria-pressed="false">1.5M</button><button type="button" class="hq__chip" data-hq-price="2000000" aria-pressed="false">2M</button><button type="button" class="hq__chip" data-hq-price="2500000" aria-pressed="false">2.5M</button></div>
     </div>
-    <div class="hq__opts hq__d">
+    <button type="button" class="hq__adj hq__d" id="hqAdj" aria-expanded="false" aria-controls="hqOpts"><span class="hq__sum" id="hqSum">20% down · 25 years · 3.75%</span><span class="hq__adj-t">Change<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span></button>
+    <div class="hq__opts hq__d" id="hqOpts" hidden>
       <div class="hq__opt hq__opt--down">
         <span class="hq__olab"><label for="hqDownIn">Down payment</label><span class="hq__ou" role="group" aria-label="Down payment in"><button type="button" data-hq-unit="pct" aria-pressed="true">%</button><button type="button" data-hq-unit="aed" aria-pressed="false">AED</button></span></span>
         <span class="hq__ofld"><input id="hqDownIn" class="hq__oin" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="20"><span class="hq__ounit" id="hqDownU">%</span></span>
@@ -1209,7 +1232,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
   <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
     <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
       <span class="rv wv tag">About</span>
-      <h2 id="h-about" class="h2 wd h2--about" style="margin: 0 auto; max-width: 900px; font-family: Prata, serif; font-weight: 400; font-size: 40px; line-height: 104%; letter-spacing: -0.02em"><span class="w">From</span> <span class="w">discovery</span> <span class="w">to</span> <span class="w">disbursal,</span> <span class="h-soft"><span class="w">fully</span> <span class="w">guided</span></span></h2>
+      <h2 id="h-about" class="h2 wd h2--about" style="margin: 0 auto; max-width: 900px; font-family: Prata, serif; font-weight: 400; font-size: 40px; line-height: 104%; letter-spacing: -0.02em"><span class="w">Your</span> <span class="w">trusted</span> <span class="w">mortgage</span> <span class="w">partner</span></h2>
     </div>
     <div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-top: 32px">
       <span aria-hidden="true" class="ln" style="position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 1px; background: #ddd5c2"></span>
@@ -1325,7 +1348,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 <section id="calculator" aria-labelledby="h-calc" class="calc">
   <div class="calc__top">
     <span class="rv calc__tag wv tag">Calculator</span>
-    <h2 id="h-calc" class="h2 wd calc__title"><span class="w">Run</span> <span class="w">your</span> <span class="w">numbers</span> <span class="h-soft"><span class="w">before</span> <span class="w">you</span> <span class="w">talk</span> <span class="w">to</span> <span class="w">a</span> <span class="w">bank</span></span></h2>
+    <h2 id="h-calc" class="h2 wd calc__title"><span class="w">Mortgage</span> <span class="w">Calculator</span></h2>
   </div>
   <div class="calc__mid">
     <span aria-hidden="true" class="ln calc__line"></span>
@@ -1591,7 +1614,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 <section id="reviews" aria-labelledby="h-rev" class="rvw" style="view-timeline-name: --rv">
   <div class="rvw__top">
     <span class="rv rvw__tag wv tag">Google reviews</span>
-    <h2 id="h-rev" class="h2 wd rvw__title"><span class="w">Rated</span> <span class="w">4.9</span> <span class="h-soft"><span class="w">by</span> <span class="w">Dubai</span> <span class="w">home</span> <span class="w">buyers</span></span></h2>
+    <h2 id="h-rev" class="h2 wd rvw__title"><span class="w">Real</span> <span class="w">Client</span> <span class="w">Experiences</span></h2>
   </div>
   <div class="rvw__mid">
     <span aria-hidden="true" class="ln rvw__line"></span>
@@ -1718,7 +1741,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
     <div>
       <div class="vs__top">
         <span class="rv vs__tag wv tag">Why a broker</span>
-        <h2 id="h-broker" class="h2 wd vs__title"><span class="w">Broker</span> <span class="w">or</span> <span class="w">your</span> <span class="w">bank?</span> <span class="h-soft"><span class="w">One</span> <span class="w">file,</span> <span class="w">two</span> <span class="w">answers</span></span></h2>
+        <h2 id="h-broker" class="h2 wd vs__title"><span class="w">Broker</span> <span class="w">or</span> <span class="w">Bank?</span> <span class="w">What’s</span> <span class="w">Better?</span></h2>
       </div>
       <div class="vs__mid" style="margin-top: 32px">
         <span aria-hidden="true" class="ln vs__line"></span>
@@ -1945,6 +1968,7 @@ window.lentyNum = (function () {
       var pay = loan > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : 0;
       lentyNum.roll($('hqMon'), fmt(pay)); lentyNum.roll($('hqMon2'), fmt(pay));
       lentyNum.count($('hqLoan'), fmt(loan));
+      var sm = $('hqSum'); if (sm) sm.textContent = (H.unit === 'pct' ? Math.round(H.down * 100) / 100 + '%' : 'AED ' + fmt(H.price * H.down / 100)) + ' down · ' + H.years + ' years · ' + H.rate + '%';
       chips.forEach(function (c) { c.setAttribute('aria-pressed', +c.getAttribute('data-hq-price') === H.price ? 'true' : 'false'); });
     }
     function writeDown() { dIn.value = H.unit === 'pct' ? String(H.down) : fmt(H.price * H.down / 100); }
@@ -1963,12 +1987,16 @@ window.lentyNum = (function () {
           H.unit = b.getAttribute('data-hq-unit');
           if ($('hqDownU')) $('hqDownU').textContent = H.unit === 'pct' ? '%' : 'AED';
           document.querySelectorAll('[data-hq-unit]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-          H.down = Math.round(H.down * 100) / 100; writeDown();
+          H.down = Math.round(H.down * 100) / 100; writeDown(); render();
         });
       });
       $('hqYears').addEventListener('change', function (e) { H.years = +e.target.value; render(); });
       $('hqRate').addEventListener('input', function (e) { var v = e.target.value.replace(/[^0-9.]/g, ''); e.target.value = v; H.rate = parseFloat(v) || 3.75; render(); });
     }
+    var adj = $('hqAdj');
+    if (adj) adj.addEventListener('click', function () {
+      var o = $('hqOpts'), open = o.hidden; o.hidden = !open; adj.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
     render();
   })();
 
@@ -1983,7 +2011,7 @@ window.lentyNum = (function () {
 })();
 </script>
 <script>
-// how it works: cards are dealt onto a pile as you scroll; a step or a card click jumps there
+// how it works: cards are dealt onto a pile in a loop; a step or a card click jumps there
 (function () {
   var sec = document.getElementById('how'); if (!sec) return;
   var cards = sec.querySelectorAll('.hw-card'), btns = sec.querySelectorAll('[data-hw-go]'), cur = -1, timer = null;
@@ -2008,22 +2036,29 @@ window.lentyNum = (function () {
       timer = setTimeout(function () { timer = setInterval(function () { t++; tm.textContent = pad(Math.floor(t / 60)) + ':' + pad(t % 60); }, 1000); }, RM ? 0 : 1700);
     }
   }
-  function range() { return Math.max(1, sec.offsetHeight - window.innerHeight); }
-  function update() {
-    var p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / range()));
-    sec.style.setProperty('--hw-p', p.toFixed(4));
-    setStep(Math.min(3, Math.floor(p * 4)));
+  // 09.12: the deck plays on its own in a loop while the section is on screen; a step or a card click jumps there
+  var STEP = 4500, play = null, onScreen = false, rail = sec.querySelector('.hw__rail i');
+  function fill(n, animate) {
+    if (!rail) return;
+    rail.style.transition = 'none';
+    sec.style.setProperty('--hw-p', (n / 4).toFixed(4));
+    void rail.offsetWidth;
+    if (animate && !RM) { rail.style.transition = 'height ' + STEP + 'ms linear, width ' + STEP + 'ms linear'; sec.style.setProperty('--hw-p', ((n + 1) / 4).toFixed(4)); }
+    else sec.style.setProperty('--hw-p', ((n + 1) / 4).toFixed(4));
   }
-  function go(i) {
-    var top = sec.getBoundingClientRect().top + window.pageYOffset + range() * (i / 4 + 0.04);
-    window.scrollTo({ top: top, behavior: RM ? 'auto' : 'smooth' });
+  function show(n) { setStep(n); fill(n, onScreen); }
+  function loop() { clearTimeout(play); if (!onScreen || RM) return; play = setTimeout(function () { show((cur + 1) % 4); loop(); }, STEP); }
+  function go(i) { cur = -1; show(i); loop(); }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      var v = es[0].isIntersecting;
+      if (v === onScreen) return; onScreen = v;
+      if (v) { cur = -1; show(0); loop(); } else clearTimeout(play);
+    }, { threshold: 0.35 }).observe(sec);
   }
-  var ticking = false;
-  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }, { passive: true });
-  window.addEventListener('resize', update);
   btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-hw-go')); }); });
   cards.forEach(function (c) { c.addEventListener('click', function () { if (!c.classList.contains('is-on')) go(+c.getAttribute('data-i')); }); });
-  update();
+  setStep(0); fill(0, false);
 })();
 </script>
 <script>
