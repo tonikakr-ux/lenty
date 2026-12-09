@@ -266,7 +266,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 @media (prefers-reduced-motion:reduce){.adv__card,.adv__ph img,.adv__go,.adv__go svg{transition:none}}
 @media (max-width:960px){.adv{padding:72px 20px;gap:32px}.adv__line{left:-20px;right:-20px}.adv__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.adv{padding:60px 16px}.adv__line{left:-16px;right:-16px}.adv__lead{font-size:16px}.adv__br{display:none}
-.calc__lead,.adv__lead,.rvw__lead,.vs__lead,.faq__lead,.mort__lead,#about p.rv{text-wrap:balance}
+.calc__lead,.adv__lead,.rvw__lead,.vs__lead,.faq__lead,.mort__lead,#about p.rv{text-wrap:pretty}
 @media (min-width:601px) and (max-width:768px){.calc__sticky{left:max(8px,calc(50% - 280px));right:max(8px,calc(50% - 280px))}}.adv__grid{grid-template-columns:minmax(0,1fr)}}
 /* mortgages: Nazar's card, full photo with a light plate */
 .mcard{position:relative;overflow:hidden;display:block;min-height:500px;border-radius:8px;background:#1f5240;color:#002c1f;box-shadow:0 30px 60px -24px rgba(0,0,0,.5)}
@@ -308,7 +308,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 <style>
 /* bank logo marquee — bottom of #mortgages */
 .bk{display:grid;gap:24px;margin-top:64px}
-.bk__t{margin:0;padding:0 16px;font-size:14px;line-height:120%;color:#8aa597;text-align:center;text-wrap:balance}
+.bk__t{margin:0;padding:0 16px;font-size:14px;line-height:120%;color:#8aa597;text-align:center;text-wrap:pretty}
 .bk__mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000000 12%,#000000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000000 12%,#000000 88%,transparent)}
 .bk__run{display:flex;width:max-content;animation:bk-run 50s linear infinite}
 .bk__mq:hover .bk__run{animation-play-state:paused}
@@ -777,19 +777,26 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 .lf-soc:hover svg:not(.lf-ring){transform:scale(1.08)}
 .lf-socs{gap:12px !important}
 
-/* ---------- v2.1: FAQ — heading on the left on desktop, centred below 961px ---------- */
-.faq__l1,.faq__l2{display:block}
-@media (min-width:961px){
-.faq__in{max-width:1320px !important;grid-template-columns:minmax(0,5fr) minmax(0,7fr) !important;grid-template-rows:auto auto minmax(0,1fr);column-gap:96px !important}
-.faq__head{grid-column:1;grid-row:1;justify-items:start !important;text-align:left}
-.faq__title{margin:0}
-.faq__mid{grid-column:1;grid-row:2;margin-top:24px !important;padding-top:0 !important;justify-items:start;text-align:left}
-.faq__line{display:none}
-.faq__lead{margin:0 !important;max-width:440px;text-wrap:pretty}
-.faq__list{grid-column:2;grid-row:1 / span 3;margin-top:0}
-.faq__card{grid-column:1;grid-row:3;align-self:end;margin-top:48px;max-width:440px !important;grid-template-columns:minmax(0,1fr) !important;gap:24px !important;padding:32px !important}
-.faq__card .cta{width:100% !important;justify-content:center !important;padding:0 88px !important}
-}
+/* ---------- v2.5 (09.12): FAQ — centred, title in one line, lead in two (first line longer),
+   "All questions" as a thread link, WhatsApp next to Book a call ---------- */
+.faq__l1,.faq__l2{display:inline}
+#faq .faq__lead{max-width:560px}
+.faq__all{justify-self:center;display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:8px 0;font-size:14px;font-weight:500;line-height:120%;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#002c1f;background:linear-gradient(#002c1f,#002c1f) 0 100%/0% 1px no-repeat,linear-gradient(#c9bfa8,#c9bfa8) 0 100%/100% 1px no-repeat;transition:background-size .6s cubic-bezier(.22,1,.36,1)}
+.faq__all svg{transition:transform .45s cubic-bezier(.65,0,.35,1)}
+@media (hover:hover){.faq__all:hover{background-size:100% 1px,100% 1px}.faq__all:hover svg{transform:translateX(4px)}}
+.faq__acts{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:8px;align-items:center}
+.faq__wa{display:grid;place-items:center;aspect-ratio:1 / 1;border-radius:100px;border:1px solid #002c1f;color:#002c1f;transition:background .25s ease,border-color .25s ease,box-shadow .25s ease}
+@media (hover:hover){.faq__wa:hover{background:#ffffff;border-color:#ffffff;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}}
+@media (max-width:600px){.faq__acts .cta{padding:0 16px 0 72px !important}}
+
+/* ---------- WhatsApp everywhere: outline icon turns into the real WhatsApp logo on hover (as in the header) ---------- */
+.wai{position:relative;display:inline-grid;place-items:center;flex:none}
+.wai > svg{grid-area:1 / 1}
+.wai .wa-line{transition:opacity .2s ease}
+.wai .wa-color{opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+a:hover > .wai .wa-line,a:hover .lf-ti .wa-line,a:focus-visible .wai .wa-line{opacity:0}
+a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.wai .wa-line,.wai .wa-color{transition:none}}
 
 /* ---------- v2.1: titles appear by time, word by word, once (works in every browser) ---------- */
 @media (prefers-reduced-motion:no-preference){
@@ -895,7 +902,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
   </nav>
   <div class="mnav__foot">
     <div class="mnav__langs" role="group" aria-label="Language"><button type="button" class="mnav__lang is-on" aria-pressed="true">EN</button><button type="button" class="mnav__lang" aria-pressed="false">AR</button><button type="button" class="mnav__lang" aria-pressed="false">RU</button></div>
-    <a href="https://wa.me/971542449656" class="mnav__wa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg>WhatsApp</a>
+    <a href="https://wa.me/971542449656" class="mnav__wa"><span class="wai" aria-hidden="true"><svg class="wa-line" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><svg class="wa-color" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2z"></path><path fill="#ffffff" d="M8.6 7.1c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.5-.3.7-1.5 1.4-2.1 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5z"></path></svg></span>WhatsApp</a>
   </div>
 </div>
 
@@ -1200,7 +1207,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 
       <div class="calc__acts">
         <a href="#" class="cta calc__cta">Check my chances<span class="calc__cta-for">&nbsp;for AED <span id="rCta">1M</span></span> <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
-        <a href="https://wa.me/971542449656" class="calc__wa" id="cWa" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"></path></svg><span>Send this estimate to WhatsApp</span></a>
+        <a href="https://wa.me/971542449656" class="calc__wa" id="cWa" target="_blank" rel="noopener"><span class="wai" aria-hidden="true"><svg class="wa-line" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><svg class="wa-color" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2z"></path><path fill="#ffffff" d="M8.6 7.1c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.5-.3.7-1.5 1.4-2.1 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5z"></path></svg></span><span>Send this estimate to WhatsApp</span></a>
       </div>
     </div>
   </div>
@@ -1445,7 +1452,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
   <div class="faq__in">
     <div class="faq__head">
       <span class="rv faq__tag wv tag">FAQ</span>
-      <h2 id="h-faq" class="h2 wd faq__title"><span class="faq__l1"><span class="w">Clear</span> <span class="w">answers</span></span><span class="h-soft faq__l2"><span class="w">before</span> <span class="w">you</span> <span class="w">sign</span></span></h2>
+      <h2 id="h-faq" class="h2 wd faq__title"><span class="faq__l1"><span class="w">Clear</span> <span class="w">answers</span></span> <span class="h-soft faq__l2"><span class="w">before</span> <span class="w">you</span> <span class="w">sign</span></span></h2>
     </div>
     <div class="faq__mid">
       <span aria-hidden="true" class="ln faq__line"></span>
@@ -1457,13 +1464,17 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
       <details class="faq__item" name="faq"><summary class="faq__q"><span>What fees do I pay on top?</span><span class="faq__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14"></path><path class="faq__v" d="M12 5v14"></path></svg></span></summary><p class="faq__a">4% DLD transfer fee, 0.25% of the loan + AED 290 for mortgage registration, AED 2,500–3,500 valuation, up to 1% bank arrangement fee, plus trustee and agent fees. We show the exact total before you sign.</p></details>
       <details class="faq__item" name="faq"><summary class="faq__q"><span>How long does pre-approval take?</span><span class="faq__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14"></path><path class="faq__v" d="M12 5v14"></path></svg></span></summary><p class="faq__a">About 7 days once your documents are in. From the first call to the keys usually takes 3–6 weeks.</p></details>
       <details class="faq__item" name="faq"><summary class="faq__q"><span>Do I pay for your service?</span><span class="faq__ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 12h14"></path><path class="faq__v" d="M12 5v14"></path></svg></span></summary><p class="faq__a">No. It is free for UAE residents: the call, the bank comparison and the paperwork.</p></details>
+      <a href="https://lenty.com/faq" class="faq__all">All questions <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></a>
     </div>
     <div class="rv faq__card">
       <div class="faq__card-txt">
         <h3 class="faq__card-t">Still have questions?</h3>
         <p class="faq__card-d">A free 15-minute call with your advisor. No documents needed yet.</p>
       </div>
-      <a href="#book" class="cta" style="background: #002c1f; color: #efe3c7">Book a call <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+      <div class="faq__acts">
+        <a href="#book" class="cta" style="background: #002c1f; color: #efe3c7">Book a call <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
+        <a href="https://wa.me/971542449656" class="faq__wa" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><span class="wai" aria-hidden="true"><svg class="wa-line" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><svg class="wa-color" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2z"></path><path fill="#ffffff" d="M8.6 7.1c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.5-.3.7-1.5 1.4-2.1 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5z"></path></svg></span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -1494,7 +1505,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
         <span class="lf-ar" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 50%; color: #002c1f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg></span>
       </a>
       <a href="https://wa.me/971542449656" class="lf-mc" style="display: grid; grid-template-columns: 48px minmax(0,1fr) 40px; align-items: center; gap: 16px; padding: 24px; border-radius: 16px; background: #f4efe3; color: #002c1f; text-decoration: none">
-        <span class="lf-ti" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 12px; background: #fffdf8; color: #002c1f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 0 1-.923 1.785A5.969 5.969 0 0 0 6 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337Z"></path></svg></span>
+        <span class="lf-ti" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 12px; background: #fffdf8; color: #002c1f"><span class="wai" aria-hidden="true"><svg class="wa-line" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><svg class="wa-color" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2z"></path><path fill="#ffffff" d="M8.6 7.1c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.5-.3.7-1.5 1.4-2.1 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5z"></path></svg></span></span>
         <span style="display: grid; gap: 4px"><span style="font-size: 14px; color: #55645b">WhatsApp</span><span style="font-family: Prata, serif; font-size: 20px">Message us</span></span>
         <span class="lf-ar" style="display: grid; place-items: center; aspect-ratio: 1 / 1; border-radius: 50%; color: #002c1f"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25"></path></svg></span>
       </a>
