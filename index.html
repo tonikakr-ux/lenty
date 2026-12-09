@@ -213,7 +213,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 @media (max-width:600px){.how__title{font-size:30px}.how__stn{width:44px}.how__stn--1,.how__stn--3{left:calc(50% - 22px)}.how__stn--1{top:-22px}.how__stn--3{bottom:-22px}.how__stn--2{right:-22px;top:calc(50% - 22px)}.how__stn--4{left:-22px;top:calc(50% - 22px)}}
 @media (prefers-reduced-motion:reduce){.how__st,.how__stn{transition:none}}
 /* ===== google reviews ===== */
-.rvw{position:relative;z-index:5;background:#f4efe3;color:#002c1f;padding:80px 0;display:flex;flex-direction:column;gap:40px;overflow:hidden}
+.rvw{position:relative;z-index:5;background:#e3ece6;color:#002c1f;padding:80px 0;display:flex;flex-direction:column;gap:40px;overflow:hidden}
 .rvw__top{padding:0 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .rvw__tag{display:inline-flex;align-items:center;height:30px;padding:0 20px;border-radius:100px;background:#c2a15b;color:#fffdf8;font-size:12px;font-weight:500;line-height:100%;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 .rvw__title{margin:0 auto;max-width:980px;font-family:Prata,serif;font-weight:400;font-size:40px;line-height:104%;letter-spacing:-.02em}
@@ -841,11 +841,11 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 .mcard .lv-cap__t{margin-top:4px;padding-top:0;border-top:0;min-height:2.8em;font-size:16px}
 @media (prefers-reduced-motion:reduce){.mcard__role,.mcard__text{transition:none}}
 /* ---------- calculator numbers: digits roll into place (layout and type stay as they are) ---------- */
-.od{display:inline-block;clip-path:inset(0 -.25em);white-space:nowrap}
-.od-d{position:relative;display:inline-block}
+.od{display:inline-block;white-space:nowrap}
+.od-d{position:relative;display:inline-block;clip-path:inset(0 -.12em)}
 .od-p{visibility:hidden}
 .od-s{position:absolute;left:0;top:0;display:flex;flex-direction:column;transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.od-s b{display:block;font-weight:inherit}
+.od-s b{display:block;font-weight:inherit;line-height:inherit}
 .od-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Broker card in Mortgages: the button reacts to its own hover only, not to the whole card ---------- */
@@ -865,6 +865,52 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 @media (max-width:600px){.vs__mq{margin:0 -24px -4px}}
 @media (prefers-reduced-motion:reduce){.vs__run{animation:none}}
 @media (max-width:600px){#broker .vs__title{font-size:30px}}
+/* ---------- v2.2: hero calculator — price, down payment (% or AED), loan period and rate, as on lenty.com ---------- */
+.hq__opts{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.hq__opt{display:grid;gap:8px;align-content:start}
+.hq__olab{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:24px;font-size:14px;font-weight:500;line-height:120%;color:#55645b}
+.hq__ou{display:inline-flex;gap:0;padding:2px;border-radius:9999px;background:#f6f3ec;box-shadow:inset 0 0 0 1px #ece6d8}
+.hq__ou button{padding:2px 8px;border:0;border-radius:9999px;background:transparent;color:#55645b;font:inherit;font-size:12px;line-height:120%;cursor:pointer}
+.hq__ou button[aria-pressed="true"]{background:#002c1f;color:#efe3c7}
+.hq__ofld{position:relative;display:flex;align-items:center;gap:4px;padding:12px;border-radius:12px;background:#f6f3ec;box-shadow:inset 0 0 0 1px #ece6d8;transition:box-shadow .2s ease}
+.hq__ofld:focus-within{box-shadow:inset 0 0 0 2px #1f5240,0 0 0 4px #cfe0d6}
+.hq__oin{flex:1;min-width:0;width:100%;padding:0;border:0;outline:0;background:transparent;color:#002c1f;font:inherit;font-size:16px;font-weight:500;line-height:120%;font-variant-numeric:tabular-nums}
+.hq__osel{appearance:none;-webkit-appearance:none;padding-right:20px;cursor:pointer}
+.hq__chev{position:absolute;right:12px;pointer-events:none;color:#1f5240}
+.hq__ounit{font-size:14px;color:#55645b}
+.hq__ofld{min-height:48px;padding-top:0 !important;padding-bottom:0 !important}
+.hq__ofld--down{padding-right:8px}
+.hq__ou{flex:none;background:#fffdf8}
+@media (min-width:601px){.hq .hq__chips{display:none}}
+@media (max-width:600px){.hq .hq__chips{display:grid}}
+
+/* ---------- v2.2: calculator — three tabs as on lenty.com ---------- */
+.calc__ms{display:none}
+.calc__mode{padding:12px 24px}
+.calc__chips--keep{display:flex !important}
+.calc__pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.calc__pair[hidden],.calc__tiles[hidden],.calc__cash[hidden]{display:none !important}
+.calc__units--wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.calc__units--wide .calc__u{padding:8px 12px;font-size:14px}
+.calc__opt{display:grid;gap:16px;padding-top:8px}
+.calc__opt[hidden]{display:none}
+.calc__say{margin:0;font-size:14px;line-height:140%;color:#bcbca4}
+.calc__cash > .calc__warn{background:#002c1f}
+.calc__cash[data-show="cash"] .calc__cash-v{display:none}
+.calc__fine{margin:0;text-align:center;font-size:12px;line-height:120%;color:#8f9b8c}
+@media (max-width:600px){
+.calc__ml{display:none}.calc__ms{display:inline}
+.calc__mode{padding:16px 8px}
+.calc__units--wide .calc__u{padding:12px 8px;font-size:16px}
+.calc__pair{grid-template-columns:minmax(0,1fr)}
+.calc__cash[data-show="cash"] .calc__link--inv{display:none}
+.calc__cash[data-show="pay"] .calc__link--inv{display:block}
+.calc__say{font-size:16px}
+}
+
+
+/* ---------- 09.12: reviews — title on one line, light green background like How it works ---------- */
+@media (min-width:601px){.rvw__title{max-width:none;white-space:nowrap}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can expats get a mortgage in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With a UAE residence visa you can borrow up to 80% of the price of a first home under AED 5M, for up to 25 years. Banks check your salary, employer and existing debts."}}, {"@type": "Question", "name": "How much down payment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "20% for a first home up to AED 5M, 30% above that, and 35–40% for a second property. Non-residents usually put down 40–50%, depending on the bank."}}, {"@type": "Question", "name": "What fees do I pay on top?", "acceptedAnswer": {"@type": "Answer", "text": "4% DLD transfer fee, 0.25% of the loan + AED 290 for mortgage registration, AED 2,500–3,500 valuation, up to 1% bank arrangement fee, plus trustee and agent fees. We show the exact total before you sign."}}, {"@type": "Question", "name": "How long does pre-approval take?", "acceptedAnswer": {"@type": "Answer", "text": "About 7 days once your documents are in. From the first call to the keys usually takes 3–6 weeks."}}, {"@type": "Question", "name": "Do I pay for your service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free for UAE residents: the call, the bank comparison and the paperwork."}}]}</script>
 </head>
@@ -935,11 +981,25 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
       <label for="hqPrice" class="hq__lab hq__d">Home price</label>
       <span class="hq__fld hq__d"><span class="hq__unit">AED</span><input id="hqPrice" class="hq__in" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="1,000,000"></span>
       <span class="hq__mnum hq__m" aria-live="polite">AED <span id="hqMon2">4,113</span><span class="hq__per">/mo</span></span>
-      <div class="hq__chips" role="group" aria-label="Home price"><button type="button" class="hq__chip" data-hq-price="1000000" aria-pressed="true">1M</button><button type="button" class="hq__chip" data-hq-price="2000000" aria-pressed="false">2M</button><button type="button" class="hq__chip" data-hq-price="3000000" aria-pressed="false">3M</button><button type="button" class="hq__chip" data-hq-price="5000000" aria-pressed="false">5M</button></div>
+      <div class="hq__chips hq__m" role="group" aria-label="Home price"><button type="button" class="hq__chip" data-hq-price="1000000" aria-pressed="true">1M</button><button type="button" class="hq__chip" data-hq-price="2000000" aria-pressed="false">2M</button><button type="button" class="hq__chip" data-hq-price="3000000" aria-pressed="false">3M</button><button type="button" class="hq__chip" data-hq-price="5000000" aria-pressed="false">5M</button></div>
+    </div>
+    <div class="hq__opts hq__d">
+      <div class="hq__opt hq__opt--down">
+        <label for="hqDownIn" class="hq__olab">Down payment</label>
+        <span class="hq__ofld hq__ofld--down"><input id="hqDownIn" class="hq__oin" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="20"><span class="hq__ou" role="group" aria-label="Down payment in"><button type="button" data-hq-unit="pct" aria-pressed="true">%</button><button type="button" data-hq-unit="aed" aria-pressed="false">AED</button></span></span>
+      </div>
+      <div class="hq__opt">
+        <label for="hqYears" class="hq__olab">Loan period</label>
+        <span class="hq__ofld"><select id="hqYears" class="hq__oin hq__osel"><option value="25">25 yrs</option><option value="20">20 yrs</option><option value="15">15 yrs</option><option value="10">10 yrs</option><option value="5">5 yrs</option></select><svg class="hq__chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+      </div>
+      <div class="hq__opt">
+        <label for="hqRate" class="hq__olab">Interest rate</label>
+        <span class="hq__ofld"><input id="hqRate" class="hq__oin" inputmode="decimal" autocomplete="off" enterkeyhint="done" value="3.75"><span class="hq__ounit">%</span></span>
+      </div>
     </div>
     <div class="hq__res hq__d" aria-live="polite">
-      <div class="hq__row"><span class="hq__cap">Each month</span><span class="hq__pill"><span id="hqDown">20</span>% down · 25 yrs · 3.75%</span></div>
-      <span class="hq__num"><span class="hq__amt">AED <span id="hqMon">4,113</span></span><span class="hq__usd">≈ $<span id="hqUsd">1,120</span></span></span>
+      <div class="hq__row"><span class="hq__cap">Monthly repayment</span><span class="hq__pill">Loan AED <span id="hqLoan">800,000</span></span></div>
+      <span class="hq__num"><span class="hq__amt">AED <span id="hqMon">4,113</span></span></span>
       <div class="hq__cash"><span class="hq__cash-k">Cash to buy</span><span class="hq__cash-v">AED <span id="hqCash">275,270</span></span></div>
     </div>
     <div class="hq__act">
@@ -1086,10 +1146,11 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
   </div>
   <div class="calc__mid">
     <span aria-hidden="true" class="ln calc__line"></span>
-    <p class="rv calc__lead">What you’ll pay each month and the cash you need on the day the home becomes yours.</p>
-    <div class="calc__modes" role="tablist" aria-label="Calculate by">
-      <button type="button" role="tab" class="calc__mode is-on" aria-selected="true" data-mode="price">I know the price</button>
-      <button type="button" role="tab" class="calc__mode" aria-selected="false" data-mode="income">I know my income</button>
+    <p class="rv calc__lead">What you’ll pay each month, how much a bank could lend you and the cash you need on the day the home becomes yours.</p>
+    <div class="calc__modes" role="tablist" aria-label="Calculator">
+      <button type="button" role="tab" class="calc__mode is-on" aria-selected="true" data-mode="pay"><span class="calc__ml">Monthly payment</span><span class="calc__ms">Monthly</span></button>
+      <button type="button" role="tab" class="calc__mode" aria-selected="false" data-mode="borrow"><span class="calc__ml">How much can I borrow</span><span class="calc__ms">Borrow</span></button>
+      <button type="button" role="tab" class="calc__mode" aria-selected="false" data-mode="cash"><span class="calc__ml">Cash to close</span><span class="calc__ms">Cash</span></button>
     </div>
   </div>
 
@@ -1107,7 +1168,14 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
         <span class="calc__fld calc__fld--status"><select id="cStatus" class="calc__sel" aria-labelledby="cStatusLab"><option value="res">UAE resident (expat)</option><option value="nat">UAE national</option><option value="non">Non-resident</option></select><svg class="calc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
       </div>
 
-      <div class="calc__f" data-show="price">
+      <div class="calc__f" data-show="borrow">
+        <span class="calc__lab" id="cEmpLab">Your income</span>
+        <div class="calc__chips calc__chips--keep" role="radiogroup" aria-labelledby="cEmpLab">
+          <button type="button" role="radio" class="calc__chip is-on" aria-checked="true" data-emp="sal">Salaried</button>
+          <button type="button" role="radio" class="calc__chip" aria-checked="false" data-emp="self">Self-employed</button>
+        </div>
+      </div>
+      <div class="calc__f" data-show="pay cash">
         <label for="cHome" class="calc__lab">Home price</label>
         <span class="calc__fld"><span class="calc__unit">AED</span><input id="cHome" class="calc__in" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="1,000,000"></span>
         <div class="calc__presets" role="group" aria-label="Quick prices">
@@ -1117,14 +1185,17 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
           <button type="button" class="calc__chip calc__chip--sm" data-price="5000000" aria-pressed="false">5M</button>
         </div>
       </div>
-      <div class="calc__f" data-show="income" hidden>
-        <label for="cIncome" class="calc__lab">Your monthly income</label>
-        <span class="calc__fld"><span class="calc__unit">AED</span><input id="cIncome" class="calc__in" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="20,000"></span>
-        <span class="calc__hint calc__hint--m">Your salary, or average monthly income if you run a business.</span>
+      <div class="calc__f" data-show="borrow">
+        <label for="cIncome" class="calc__lab">Monthly income</label>
+        <span class="calc__fld"><span class="calc__unit">AED</span><input id="cIncome" class="calc__in" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="15,000"></span>
+        <span class="calc__hint calc__hint--m" id="cIncHint">Your salary before deductions.</span>
       </div>
-
-      <div class="calc__f">
-        <span class="calc__lab calc__lab--row"><label for="cDown">Your deposit</label>
+      <div class="calc__f" data-show="borrow" data-emp-only="self" hidden>
+        <label for="cBiz" class="calc__lab">Years in business</label>
+        <span class="calc__fld"><select id="cBiz" class="calc__sel"><option value="2">2 years or more</option><option value="1">1–2 years</option><option value="0">Under 1 year</option></select><svg class="calc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+      </div>
+      <div class="calc__f" data-show="pay cash">
+        <span class="calc__lab calc__lab--row"><label for="cDown">Down payment</label>
           <span class="calc__units" role="group" aria-label="Deposit in"><button type="button" class="calc__u is-on" data-unit="pct" aria-pressed="true">%</button><button type="button" class="calc__u" data-unit="aed" aria-pressed="false">AED</button></span>
         </span>
         <div class="calc__step">
@@ -1132,11 +1203,20 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
           <span class="calc__fld"><span class="calc__unit" id="cDownPre" hidden>AED</span><input id="cDown" class="calc__in" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="20" aria-describedby="cDownHint"><span class="calc__unit" id="cDownSuf">%</span></span>
           <button type="button" class="calc__pm" data-step="5" aria-label="More deposit">+</button>
         </div>
-        <span class="calc__hint calc__hint--dep" id="cDownHint">The part of the price you pay yourself. At least 20% with a residence visa.</span>
+        <span class="calc__hint calc__hint--dep" id="cDownHint">Set automatically from your status. Change it if you want.</span>
       </div>
-
+      <div class="calc__pair" data-show="cash">
+        <div class="calc__f">
+          <span class="calc__lab" id="cHomeLab">Property</span>
+          <span class="calc__units calc__units--wide" role="group" aria-labelledby="cHomeLab"><button type="button" class="calc__u is-on" data-home="first" aria-pressed="true">First home</button><button type="button" class="calc__u" data-home="second" aria-pressed="false">Second home</button></span>
+        </div>
+        <div class="calc__f">
+          <span class="calc__lab" id="cStageLab">Stage</span>
+          <span class="calc__units calc__units--wide" role="group" aria-labelledby="cStageLab"><button type="button" class="calc__u is-on" data-stage="ready" aria-pressed="true">Ready</button><button type="button" class="calc__u" data-stage="offplan" aria-pressed="false">Off-plan</button></span>
+        </div>
+      </div>
       <div class="calc__f">
-        <span class="calc__lab calc__lab--row"><label for="cYears">Pay back over</label><button type="button" class="calc__link" id="cRateBtn" aria-expanded="false" aria-controls="cRateFld">at 3.75% interest · Change</button></span>
+        <span class="calc__lab calc__lab--row"><label for="cYears">Term</label><button type="button" class="calc__link" id="cRateBtn" aria-expanded="false" aria-controls="cRateFld">at 3.75% interest · Change</button></span>
         <div class="calc__term">
           <span class="calc__fld calc__fld--years"><select id="cYears" class="calc__sel"><option value="25">25 years</option><option value="20">20 years</option><option value="15">15 years</option><option value="10">10 years</option><option value="5">5 years</option></select><svg class="calc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
           <div class="calc__seg" role="radiogroup" aria-label="Pay back over, years">
@@ -1150,7 +1230,26 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
         </div>
       </div>
 
-      <div class="calc__tiles">
+      <div class="calc__f" data-show="borrow">
+        <button type="button" class="calc__link" id="cOptBtn" aria-expanded="false" aria-controls="cOpt">Age, loans and cards (optional) ▾</button>
+        <div class="calc__opt" id="cOpt" hidden>
+          <div class="calc__f">
+            <label for="cDob" class="calc__lab">Date of birth</label>
+            <span class="calc__fld"><input id="cDob" class="calc__in" inputmode="numeric" autocomplete="bday" placeholder="DD / MM / YYYY" maxlength="14"></span>
+          </div>
+          <div class="calc__pair">
+            <div class="calc__f">
+              <label for="cLoans" class="calc__lab">Loan payments a month</label>
+              <span class="calc__fld"><span class="calc__unit">AED</span><input id="cLoans" class="calc__in" inputmode="numeric" autocomplete="off" placeholder="0"></span>
+            </div>
+            <div class="calc__f">
+              <label for="cCards" class="calc__lab">Credit card limits</label>
+              <span class="calc__fld"><span class="calc__unit">AED</span><input id="cCards" class="calc__in" inputmode="numeric" autocomplete="off" placeholder="0"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="calc__tiles" data-show="pay">
         <div class="calc__tile">
           <span class="calc__ti"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
           <span class="calc__tt">
@@ -1172,42 +1271,63 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 
     <div class="calc__res" id="calcRes" aria-live="polite">
       <div class="calc__big">
-        <span class="calc__cap" id="rLab">You’ll pay each month</span>
-        <div class="calc__num"><span class="calc__amt">AED <span id="rBig">4,113</span></span><span class="calc__usd">≈ $<span id="rUsd">1,120</span></span></div>
+        <span class="calc__cap" id="rLab">Monthly payment</span>
+        <div class="calc__num"><span class="calc__amt">AED <span id="rBig">4,113</span></span></div>
         <div class="calc__facts" id="rFacts"></div>
         <span class="calc__factline" id="rLine"></span>
       </div>
 
-      <div class="calc__cash">
+      <div class="calc__cash" data-show="pay">
         <div class="calc__cash-top">
-          <span class="calc__cap">Cash you need to buy
+          <span class="calc__cap">At the bank’s stress rate ≈7.5%
+            <span class="calc__tip calc__tip--inv"><button type="button" class="calc__tip-btn" aria-label="What is the stress rate" aria-describedby="tipStress">i</button><span class="calc__tip-box" role="tooltip" id="tipStress">Banks check your income against a higher test rate, so you can still pay if rates go up later.</span></span>
+          </span>
+          <span class="calc__cash-v"><span class="calc__cash-amt">AED <span id="rStress">5,912</span></span></span>
+        </div>
+        <p class="calc__say">This is the payment the bank tests against your income.</p>
+        <button type="button" class="calc__link calc__link--inv" data-go="cash">How much cash do you need on day one? →</button>
+      </div>
+
+      <div class="calc__cash" data-show="borrow">
+        <div class="calc__cash-top">
+          <span class="calc__cap" id="rMoreLab">How banks count it</span>
+          <span class="calc__cash-v" id="rMoreV" hidden><span class="calc__cash-amt">AED <span id="rMore">0</span></span></span>
+        </div>
+        <p class="calc__say" id="rMoreTxt">Your loan and card payments, with the new mortgage, stay under 50% of your income at a ≈7.5% stress rate.</p>
+        <div class="calc__warn" id="rBiz" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2a15b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>Business under 2 years: many banks want 2 years of accounts, some accept less.</span></div>
+      </div>
+
+      <div class="calc__cash" data-show="cash">
+        <div class="calc__cash-top">
+          <span class="calc__cap">Where it goes
             <span class="calc__tip calc__tip--inv"><button type="button" class="calc__tip-btn" aria-label="What is included" aria-describedby="tipCash">i</button><span class="calc__tip-box" role="tooltip" id="tipCash">Your deposit plus one-off fees: 4% to the Dubai Land Department, mortgage registration, the agent and the bank. You pay it on the day the home is transferred to you.</span></span>
           </span>
-          <span class="calc__cash-v"><span class="calc__usd">≈ $<span id="rCashUsd">74,950</span></span><span class="calc__cash-amt">AED <span id="rCash">275,270</span></span></span>
+          <span class="calc__cash-v"><span class="calc__cash-amt">AED <span id="rCash">275,270</span></span></span>
         </div>
         <div class="calc__bar" aria-hidden="true"><span class="calc__b1" id="b1"></span><span class="calc__b2" id="b2"></span><span class="calc__b3" id="b3"></span></div>
         <ul class="calc__legend">
-          <li class="calc__li"><span class="calc__dot calc__b1"></span><span class="calc__lk">Your deposit</span><span class="calc__lv" id="l1">AED 200,000</span></li>
-          <li class="calc__li"><span class="calc__dot calc__b2"></span><span class="calc__lk">Dubai Land Department</span><span class="calc__lv" id="l2">AED 42,870</span></li>
-          <li class="calc__li"><span class="calc__dot calc__b3"></span><span class="calc__lk">Agent &amp; bank</span><span class="calc__lv" id="l3">AED 32,400</span></li>
+          <li class="calc__li"><span class="calc__dot calc__b1"></span><span class="calc__lk">Down payment</span><span class="calc__lv" id="l1">AED 200,000</span></li>
+          <li class="calc__li"><span class="calc__dot calc__b2"></span><span class="calc__lk">Land Department &amp; registration</span><span class="calc__lv" id="l2">AED 42,870</span></li>
+          <li class="calc__li"><span class="calc__dot calc__b3"></span><span class="calc__lk">Agent, bank &amp; valuation</span><span class="calc__lv" id="l3">AED 32,400</span></li>
         </ul>
         <button type="button" class="calc__link calc__link--inv" id="cHowBtn" aria-expanded="false" aria-controls="cHow">What’s inside ▾</button>
         <div class="calc__how" id="cHow" hidden>
           <div class="calc__rows">
-            <div class="calc__row"><span>Dubai Land Department 4% + admin</span><span id="h1"></span></div>
-            <div class="calc__row"><span>Mortgage registration</span><span id="h2"></span></div>
+            <div class="calc__row"><span>DLD transfer fee 4% + AED 580</span><span id="h1"></span></div>
+            <div class="calc__row"><span>Mortgage registration 0.25% + AED 290</span><span id="h2"></span></div>
             <div class="calc__row"><span>Agent 2% + VAT</span><span id="h3"></span></div>
-            <div class="calc__row"><span>Bank fee and valuation</span><span id="h4"></span></div>
-            <div class="calc__row"><span id="h5k">Interest over 25 years</span><span id="h5"></span></div>
+            <div class="calc__row"><span>Bank arrangement fee up to 1% + VAT</span><span id="h4"></span></div>
+            <div class="calc__row"><span>Valuation</span><span id="h6">AED 3,000</span></div>
+            <div class="calc__row"><span id="h5k">Monthly payment over 25 years</span><span id="h5"></span></div>
           </div>
           <div class="calc__warn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#c2a15b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v5M12 8h.01"></path></svg><span>Typical Dubai figures. <strong>Your advisor confirms the exact numbers for your bank.</strong></span></div>
         </div>
-        <p class="calc__note">Deposit plus one-off fees, paid on the day the home is transferred to you. Your advisor confirms the exact numbers.</p>
       </div>
 
       <div class="calc__acts">
         <a href="#" class="cta calc__cta">Check my chances<span class="calc__cta-for">&nbsp;for AED <span id="rCta">1M</span></span> <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
-        <a href="https://wa.me/971542449656" class="calc__wa" id="cWa" target="_blank" rel="noopener"><span class="wai" aria-hidden="true"><svg class="wa-line" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><svg class="wa-color" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2z"></path><path fill="#ffffff" d="M8.6 7.1c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.5-.3.7-1.5 1.4-2.1 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5z"></path></svg></span><span>Send this estimate to WhatsApp</span></a>
+        <a href="https://wa.me/971542449656" class="calc__wa" id="cWa" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.2A8.5 8.5 0 1 1 20 11.5Z"></path></svg><span>Send me this estimate</span></a>
+        <p class="calc__fine">Rates from 3.75% · your advisor confirms your rate and fees</p>
       </div>
     </div>
   </div>
@@ -1215,7 +1335,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
   <div class="calc__sticky" id="calcSticky" inert>
     <button type="button" class="calc__sgo" id="sGo" aria-label="See full result">
       <span class="calc__sk"><span class="calc__cap" id="sLab">Each month</span><span class="calc__sv">AED <span id="sBig">4,113</span></span></span>
-      <span class="calc__sc"><span class="calc__scl">Cash to buy</span><span class="calc__scv">AED <span id="sCash">275k</span></span></span>
+      <span class="calc__sc"><span class="calc__scl" id="sCashL">Loan</span><span class="calc__scv">AED <span id="sCash">275k</span></span></span>
       <span class="calc__sar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg></span>
     </button>
     <a href="#" class="cta calc__cta calc__scta">Check my chances <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
@@ -1223,66 +1343,11 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 </section>
 
 <!-- ===== ADVISORS ===== -->
-<section id="advisors" aria-labelledby="h-adv" class="adv">
-  <div class="adv__top">
-    <span class="rv adv__tag wv tag">Your advisors</span>
-    <h2 id="h-adv" class="h2 wd adv__title"><span class="w">Meet</span> <span class="w">your</span> <span class="w">mortgage</span> <span class="w">advisors</span><br><span class="h-soft"><span class="w">in</span> <span class="w">Dubai</span></span></h2>
-  </div>
-  <div class="adv__mid">
-    <span aria-hidden="true" class="ln adv__line"></span>
-    <p class="rv adv__lead">A named person, not a call centre. Your advisor runs the case from<br class="adv__br"> the first message to the keys, in your language.</p>
-  </div>
-  <ul class="adv__grid">
-    <li class="adv__item rv">
-      <article class="adv__card" data-live="Hi, I’m Nazar. In fifteen minutes I’ll tell you which banks are most likely to say yes.">
-        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="Nazar, senior mortgage advisor at Lenty in Dubai" loading="lazy"></span>
-        <div class="adv__plate lv-plate">
-          <button type="button" class="lv-play" aria-label="Play Nazar’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-          <div class="adv__info lv-info">
-            <div class="adv__row"><h3 class="adv__name">Nazar</h3><span class="adv__langs" aria-label="Speaks English, Arabic, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">AR</span><span aria-hidden="true">RU</span></span></div>
-            <span class="adv__role">Senior mortgage advisor</span>
-            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
-          </div>
-          <a href="#" class="adv__go" aria-label="Book a free call with Nazar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
-        </div>
-      </article>
-    </li>
-    <li class="adv__item rv">
-      <article class="adv__card" data-live="Hi, I’m John. Buying your first home in Dubai? I’ll walk you through every step.">
-        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="John, first-time buyer specialist at Lenty in Dubai" loading="lazy"></span>
-        <div class="adv__plate lv-plate">
-          <button type="button" class="lv-play" aria-label="Play John’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-          <div class="adv__info lv-info">
-            <div class="adv__row"><h3 class="adv__name">John</h3><span class="adv__langs" aria-label="Speaks English, Ukrainian"><span aria-hidden="true">EN</span><span aria-hidden="true">UA</span></span></div>
-            <span class="adv__role">First-time buyer specialist</span>
-            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
-          </div>
-          <a href="#" class="adv__go" aria-label="Book a free call with John"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
-        </div>
-      </article>
-    </li>
-    <li class="adv__item rv">
-      <article class="adv__card" data-live="Hi, I’m Alex. I’ll check whether switching banks can lower your rate.">
-        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="Alex, refinance &amp; buyout advisor at Lenty in Dubai" loading="lazy"></span>
-        <div class="adv__plate lv-plate">
-          <button type="button" class="lv-play" aria-label="Play Alex’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
-          <div class="adv__info lv-info">
-            <div class="adv__row"><h3 class="adv__name">Alex</h3><span class="adv__langs" aria-label="Speaks English, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">RU</span></span></div>
-            <span class="adv__role">Refinance &amp; buyout advisor</span>
-            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
-          </div>
-          <a href="#" class="adv__go" aria-label="Book a free call with Alex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
-        </div>
-      </article>
-    </li>
-  </ul>
-</section>
-
 <!-- ===== Google reviews: centered heading, edge-to-edge line, rating badge, marquee ===== -->
 <section id="reviews" aria-labelledby="h-rev" class="rvw" style="view-timeline-name: --rv">
   <div class="rvw__top">
     <span class="rv rvw__tag wv tag">Google reviews</span>
-    <h2 id="h-rev" class="h2 wd rvw__title"><span class="w">Rated</span> <span class="w">4.9</span><br><span class="h-soft"><span class="w">by</span> <span class="w">Dubai</span> <span class="w">home</span> <span class="w">buyers</span></span></h2>
+    <h2 id="h-rev" class="h2 wd rvw__title"><span class="w">Rated</span> <span class="w">4.9</span> <span class="h-soft"><span class="w">by</span> <span class="w">Dubai</span> <span class="w">home</span> <span class="w">buyers</span></span></h2>
   </div>
   <div class="rvw__mid">
     <span aria-hidden="true" class="ln rvw__line"></span>
@@ -1623,27 +1688,46 @@ window.lentyNum = (function () {
   });
   document.addEventListener('click', function (e) { if (!list.hidden && !list.contains(e.target)) { list.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
 
-  // hero quick calculator: home price only, 20% down (30% above AED 5M), 25 years, 3.75%
+  // hero calculator (lenty.com logic): price, down payment in % or AED, loan period, interest rate -> monthly repayment and loan
   var $ = function (id) { return document.getElementById(id); };
   var fmt = function (v) { return Math.round(v).toLocaleString('en-US'); };
   (function () {
-    var inp = $('hqPrice'), chips = document.querySelectorAll('[data-hq-price]'), price = 1000000;
+    var inp = $('hqPrice'); if (!inp) return;
+    var chips = document.querySelectorAll('[data-hq-price]'), dIn = $('hqDownIn'), H = { price: 1000000, down: 20, unit: 'pct', years: 25, rate: 3.75 };
     function render() {
-      var down = price > 5e6 ? 30 : 20, loan = price * (1 - down / 100), r = 0.0375 / 12, n = 300;
+      var loan = Math.max(0, H.price * (1 - H.down / 100)), r = Math.max(0.1, H.rate) / 1200, n = H.years * 12;
       var pay = loan > 0 ? loan * r / (1 - Math.pow(1 + r, -n)) : 0;
-      var cash = price - loan + price * 0.04 + 580 + loan * 0.0025 + 290 + price * 0.021 + loan * 0.0105 + (price > 0 ? 3000 : 0);
+      var cash = H.price - loan + H.price * 0.04 + 580 + loan * 0.0025 + 290 + H.price * 0.021 + loan * 0.0105 + (H.price > 0 ? 3000 : 0);
       lentyNum.roll($('hqMon'), fmt(pay)); lentyNum.roll($('hqMon2'), fmt(pay));
-      lentyNum.count($('hqUsd'), (Math.round(pay / 3.6725 / 10) * 10).toLocaleString('en-US'));
-      lentyNum.roll($('hqCash'), fmt(cash)); $('hqDown').textContent = down;
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', +c.getAttribute('data-hq-price') === price ? 'true' : 'false'); });
+      lentyNum.roll($('hqCash'), fmt(cash)); lentyNum.count($('hqLoan'), fmt(loan));
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', +c.getAttribute('data-hq-price') === H.price ? 'true' : 'false'); });
     }
-    inp.addEventListener('input', function () { var d = inp.value.replace(/[^0-9]/g, '').slice(0, 10); price = +d || 0; inp.value = d ? fmt(price) : ''; render(); });
-    chips.forEach(function (c) { c.addEventListener('click', function () { price = +c.getAttribute('data-hq-price'); inp.value = fmt(price); render(); }); });
+    function writeDown() { dIn.value = H.unit === 'pct' ? String(H.down) : fmt(H.price * H.down / 100); }
+    inp.addEventListener('input', function () { var d = inp.value.replace(/[^0-9]/g, '').slice(0, 10); H.price = +d || 0; inp.value = d ? fmt(H.price) : ''; render(); });
+    chips.forEach(function (c) { c.addEventListener('click', function () { H.price = +c.getAttribute('data-hq-price'); inp.value = fmt(H.price); render(); }); });
+    if (dIn) {
+      dIn.addEventListener('input', function () {
+        var v = +dIn.value.replace(/[^0-9]/g, '') || 0;
+        H.down = H.unit === 'pct' ? Math.min(100, v) : Math.min(100, v / Math.max(1, H.price) * 100);
+        if (H.unit === 'aed') dIn.value = v ? v.toLocaleString('en-US') : '';
+        render();
+      });
+      dIn.addEventListener('blur', writeDown);
+      document.querySelectorAll('[data-hq-unit]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          H.unit = b.getAttribute('data-hq-unit');
+          document.querySelectorAll('[data-hq-unit]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+          H.down = Math.round(H.down * 100) / 100; writeDown();
+        });
+      });
+      $('hqYears').addEventListener('change', function (e) { H.years = +e.target.value; render(); });
+      $('hqRate').addEventListener('input', function (e) { var v = e.target.value.replace(/[^0-9.]/g, ''); e.target.value = v; H.rate = parseFloat(v) || 3.75; render(); });
+    }
     render();
   })();
 
   // stats: numbers count up and rings draw each time the block comes into view
-  var st = $('stats');
+  var st = $('stats'); if (!st) return;
   if (!('IntersectionObserver' in window)) { st.className = 'g4 st-on'; return; }
   new IntersectionObserver(function (es) {
     var e = es[es.length - 1];
@@ -1738,138 +1822,176 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
 })();
 </script>
 <script>
-/* Calculator section: monthly payment, cash to buy and, on phones, a live result bar */
+/* Calculator section (lenty.com logic): Monthly payment, How much can I borrow, Cash to close; on phones a live result bar */
 (function () {
   var sec = document.getElementById('calculator'); if (!sec) return;
   var $ = function (id) { return document.getElementById(id); };
   var all = function (s) { return Array.prototype.slice.call(sec.querySelectorAll(s)); };
-  var S = { mode: 'price', status: 'res', price: 1000000, income: 20000, down: 20, unit: 'pct', term: 25, rate: 3.75 };
-  var USD = 3.6725, STRESS = 0.075 / 12, WA = '971542449656';
-  var MIN = { res: 20, nat: 15, non: 40 };
-  var WHO = { res: 'with a residence visa', nat: 'for UAE citizens', non: 'without a UAE visa' };
+  var S = { mode: 'pay', status: 'res', emp: 'sal', biz: 2, price: 1000000, income: 15000, down: 20, unit: 'pct', term: 25, rate: 3.75, home: 'first', stage: 'ready', dob: null, loans: 0, cards: 0, downTouched: false };
+  var USD = 3.6725, STRESS = 0.075 / 12, DBR = 0.5, CARD = 0.05, WA = '971542449656';
+  var WHO = { res: 'UAE resident (expat)', nat: 'UAE national', non: 'Non-resident' };
   var fmt = function (n) { return Math.round(n).toLocaleString('en-US'); };
   var usd = function (n) { return (Math.round(n / USD / 10) * 10).toLocaleString('en-US'); };
   var short = function (n) { return n >= 1e6 ? (Math.round(n / 1e5) / 10) + 'M' : n >= 1e3 ? Math.round(n / 1e3) + 'k' : fmt(n); };
   var digits = function (v) { return +String(v).replace(/[^0-9]/g, '') || 0; };
   var txt = function (id, v) { var el = $(id); if (el) el.textContent = v; };
   var roll = function (id, v) { lentyNum.roll($(id), v); }, num = function (id, v) { lentyNum.count($(id), v); };
-  var cap = function (p) { return S.status === 'non' ? 0.6 : S.status === 'nat' ? (p > 5e6 ? 0.75 : 0.85) : (p > 5e6 ? 0.7 : 0.8); };
-  var minDown = function (p) { return Math.round((1 - cap(p)) * 100); };
+  var pf = function (r, n) { return (1 - Math.pow(1 + r, -n)) / r; };
 
-  function compute() {
-    var N = S.term * 12, r = Math.max(0.1, S.rate) / 1200;
-    var pf = function (rr) { return (1 - Math.pow(1 + rr, -N)) / rr; };
-    var price = S.price;
-    if (S.mode === 'income') {
-      var maxLoan = S.income * 0.5 * pf(STRESS);
-      price = maxLoan / (1 - Math.max(S.down, minDown(maxLoan / 0.8)) / 100);
-    }
-    var md = minDown(price), dp = Math.max(S.down, md), loan = price * (1 - dp / 100), pay = loan / pf(r);
-    var gov = price * 0.04 + 580 + loan * 0.0025 + 290, fees = gov + price * 0.021 + loan * 0.0105 + 3000;
-    return {
-      N: N, price: price, md: md, dp: dp, loan: loan, pay: pay, gov: gov, fees: fees, cash: price - loan + fees,
-      need: Math.round(loan / pf(STRESS) * 2 / 100) * 100,
-      big5: price > 5e6 && S.status !== 'non',
-      save25: dp < 25 && cap(price) >= 0.75 ? pay - price * 0.75 / pf(r) : 0
-    };
+  // minimum down payment, % of the price (UAE Central Bank caps, as used on lenty.com)
+  function minDown(p, home, stage) {
+    if (stage === 'offplan') return 50;
+    var big = p > 5e6;
+    if (S.status === 'non') return home === 'second' ? 50 : 40;
+    if (S.status === 'nat') return home === 'second' ? (big ? 35 : 25) : (big ? 25 : 15);
+    return home === 'second' ? (big ? 45 : 35) : (big ? 30 : 20);
+  }
+  function age() {
+    if (!S.dob) return null;
+    var n = new Date(), a = n.getFullYear() - S.dob.y;
+    if (n.getMonth() + 1 < S.dob.m || (n.getMonth() + 1 === S.dob.m && n.getDate() < S.dob.d)) a--;
+    return a > 17 && a < 80 ? a : null;
   }
 
-  function writeDown(c) {
-    var inp = $('cDown');
-    inp.value = S.unit === 'pct' ? String(S.down) : fmt((c || compute()).price * S.down / 100);
+  function compute() {
+    var rate = Math.max(0.1, S.rate), r = rate / 1200;
+    var c = { rate: rate };
+    if (S.mode === 'borrow') {
+      var maxAge = S.emp === 'self' || S.status === 'nat' ? 70 : 65, a = age();
+      var yrs = a === null ? S.term : Math.max(0, Math.min(S.term, maxAge - a)), N = yrs * 12;
+      var room = S.income * DBR, debts = S.loans + S.cards * CARD;
+      c.years = yrs;
+      c.loan = N > 0 ? Math.max(0, room - debts) * pf(STRESS, N) : 0;
+      c.loanFree = N > 0 ? room * pf(STRESS, N) : 0;
+      c.more = debts > 0 && c.loanFree > c.loan ? c.loanFree : 0;
+      var ltv = 1 - minDown(c.loan / 0.8, 'first', 'ready') / 100;
+      c.price = c.loan / (1 - minDown(c.loan / ltv, 'first', 'ready') / 100);
+      c.pay = N > 0 && c.loan > 0 ? c.loan / pf(r, N) : 0;
+      return c;
+    }
+    var home = S.mode === 'cash' ? S.home : 'first', stage = S.mode === 'cash' ? S.stage : 'ready';
+    var N = S.term * 12;
+    c.md = minDown(S.price, home, stage);
+    c.dp = Math.max(S.down, c.md);
+    c.price = S.price; c.loan = S.price * (1 - c.dp / 100); c.down = S.price - c.loan;
+    c.pay = c.loan > 0 ? c.loan / pf(r, N) : 0;
+    c.stress = c.loan > 0 ? c.loan / pf(STRESS, N) : 0;
+    c.interest = c.pay * N - c.loan;
+    c.need = Math.round(c.stress / DBR / 100) * 100;
+    c.dld = S.price * 0.04 + 580; c.reg = c.loan * 0.0025 + 290; c.agent = S.price * 0.021; c.bank = c.loan * 0.0105; c.val = S.price > 0 ? 3000 : 0;
+    c.fees = c.dld + c.reg + c.agent + c.bank + c.val; c.cash = c.down + c.fees;
+    c.save25 = c.dp < 25 && S.mode === 'pay' ? c.pay - S.price * 0.75 / pf(r, N) : 0;
+    return c;
+  }
+
+  function writeDown() {
+    $('cDown').value = S.unit === 'pct' ? String(S.down) : fmt(S.price * S.down / 100);
+  }
+  function facts(list) {
+    var box = $('rFacts'); box.textContent = '';
+    list.forEach(function (f) { var el = document.createElement('span'); el.className = 'calc__fact'; el.textContent = f; box.appendChild(el); });
   }
 
   function render() {
-    var c = compute(), byP = S.mode === 'price', rate = Math.max(0.1, S.rate);
-    var big = byP ? c.pay : Math.floor(c.price / 10000) * 10000;
-    txt('rLab', byP ? 'You’ll pay each month' : 'You could buy a home up to');
-    roll('rBig', fmt(big)); num('rUsd', usd(big));
-    var facts = byP
-      ? ['Bank lends AED ' + fmt(c.loan) + ' (' + (100 - c.dp) + '%)', S.term + ' years', rate + '% interest']
-      : ['AED ' + fmt(c.pay) + ' a month', 'Bank lends AED ' + fmt(c.loan), S.term + ' years'];
-    var box = $('rFacts'); box.textContent = '';
-    facts.forEach(function (f) { var s = document.createElement('span'); s.className = 'calc__fact'; s.textContent = f; box.appendChild(s); });
-    txt('rLine', '≈ $' + usd(big) + ' · ' + (byP ? 'bank lends ' + (100 - c.dp) + '% over ' + S.term + ' years' : 'AED ' + fmt(c.pay) + ' a month'));
+    var c = compute(), m = S.mode, big, lab, msg, line;
+    if (m === 'pay') {
+      big = c.pay; lab = 'Monthly payment';
+      facts(['Loan AED ' + fmt(c.loan) + ' · ' + (100 - c.dp) + '% LTV', 'Total interest AED ' + fmt(c.interest)]);
+      line = 'Loan AED ' + fmt(c.loan) + ' over ' + S.term + ' years';
+      roll('rStress', fmt(c.stress));
+      num('t1v', 'AED ' + fmt(c.need));
+      txt('t2k', c.save25 > 0 ? 'Put 25% down, save' : 'Your down payment'); num('t2v', c.save25 > 0 ? 'AED ' + fmt(c.save25) : c.dp + '%'); txt('t2n', c.save25 > 0 ? '/mo' : '');
+      $('t2').classList.toggle('is-plain', !(c.save25 > 0));
+      msg = 'Monthly payment: AED ' + fmt(c.pay) + '\nPrice AED ' + fmt(c.price) + ' · down AED ' + fmt(c.down) + ' · ' + S.term + ' years · ' + c.rate + '%';
+    } else if (m === 'borrow') {
+      big = c.loan; lab = 'You could borrow up to';
+      facts(['Property up to AED ' + fmt(c.price), 'Payment ≈ AED ' + fmt(c.pay) + ' over ' + c.years + ' years']);
+      line = 'Property up to AED ' + fmt(c.price) + ' · ≈ AED ' + fmt(c.pay) + '/mo';
+      $('rMoreV').hidden = !c.more;
+      txt('rMoreLab', c.more ? 'You could borrow more' : 'How banks count it');
+      if (c.more) roll('rMore', fmt(c.more));
+      txt('rMoreTxt', c.more ? 'Without your current loans and card limits. Closing a card or a loan before you apply raises the amount.' : 'Your loan and card payments, with the new mortgage, stay under 50% of your income at a ≈7.5% stress rate.');
+      $('rBiz').hidden = !(S.emp === 'self' && S.biz < 2);
+      msg = 'You could borrow up to: AED ' + fmt(c.loan) + '\nProperty up to AED ' + fmt(c.price) + ' · payment ≈ AED ' + fmt(c.pay) + ' over ' + c.years + ' years\n' + WHO[S.status] + ' · ' + (S.emp === 'self' ? 'self-employed' : 'salaried') + ' · income AED ' + fmt(S.income) + '/mo' +
+        (S.emp === 'self' ? '\nYears in business: ' + ['Under 1 year', '1–2 years', '2 years or more'][S.biz] : '') + (c.more ? '\nWithout my loans and card limits: up to AED ' + fmt(c.more) : '');
+    } else {
+      big = c.cash; lab = 'Cash on day one';
+      facts([Math.round(c.cash / Math.max(1, c.price) * 100) + '% of the price', 'Loan AED ' + fmt(c.loan) + ' · ' + (100 - c.dp) + '% LTV']);
+      line = Math.round(c.cash / Math.max(1, c.price) * 100) + '% of the price · fees AED ' + fmt(c.fees);
+      roll('rCash', fmt(c.cash));
+      var seg = [c.down, c.dld + c.reg, c.agent + c.bank + c.val];
+      seg.forEach(function (v, i) { $('b' + (i + 1)).style.flexGrow = Math.max(0.02, v / Math.max(1, c.cash)).toFixed(3); num('l' + (i + 1), 'AED ' + fmt(v)); });
+      num('h1', 'AED ' + fmt(c.dld)); num('h2', 'AED ' + fmt(c.reg)); num('h3', 'AED ' + fmt(c.agent)); num('h4', 'AED ' + fmt(c.bank)); num('h6', 'AED ' + fmt(c.val));
+      txt('h5k', 'Monthly payment over ' + S.term + ' years'); num('h5', 'AED ' + fmt(c.pay));
+      msg = 'Cash on day one: AED ' + fmt(c.cash) + ' (' + Math.round(c.cash / Math.max(1, c.price) * 100) + '% of the price)\nPrice AED ' + fmt(c.price) + ' · ' + WHO[S.status] + ' · ' + (S.home === 'first' ? 'first home' : 'second home') + ' · ' + (S.stage === 'ready' ? 'ready' : 'off-plan') +
+        '\nDown payment AED ' + fmt(c.down) + ' + fees AED ' + fmt(c.fees) + ' · loan AED ' + fmt(c.loan) + ' (' + (100 - c.dp) + '% LTV)\nMonthly payment ≈ AED ' + fmt(c.pay) + ' over ' + S.term + ' years';
+    }
+    txt('rLab', lab); roll('rBig', fmt(big)); txt('rLine', line);
 
-    roll('rCash', fmt(c.cash)); num('rCashUsd', usd(c.cash));
-    var seg = [c.price - c.loan, c.gov, c.fees - c.gov];
-    seg.forEach(function (v, i) { $('b' + (i + 1)).style.flexGrow = Math.max(0.02, v / c.cash).toFixed(3); num('l' + (i + 1), 'AED ' + fmt(v)); });
-    num('h1', 'AED ' + fmt(c.price * 0.04 + 580)); num('h2', 'AED ' + fmt(c.loan * 0.0025 + 290));
-    num('h3', 'AED ' + fmt(c.price * 0.021)); num('h4', 'AED ' + fmt(c.loan * 0.0105 + 3000));
-    txt('h5k', 'Interest over ' + S.term + ' years'); num('h5', 'AED ' + fmt(c.pay * c.N - c.loan));
-
-    txt('t1k', byP ? 'Income you need' : 'Income check');
-    num('t1v', byP ? 'AED ' + fmt(c.need) : 'Passed'); txt('t1n', byP ? '/mo' : '');
-    var plain = !c.big5 && !c.save25;
-    txt('t2k', c.big5 ? 'Above AED 5M' : c.save25 ? 'Put 25% down, save' : 'Your deposit');
-    num('t2v', c.big5 ? 'Bank lends ' + Math.round(cap(c.price) * 100) + '%' : c.save25 ? 'AED ' + fmt(c.save25) : c.dp + '%');
-    txt('t2n', c.big5 ? 'max' : c.save25 ? '/mo' : '');
-    $('t2').classList.toggle('is-plain', plain);
-
-    var below = S.down < c.md, hint = $('cDownHint');
-    hint.textContent = below ? 'The minimum is ' + c.md + '% ' + WHO[S.status] + ' at this price, so we count ' + c.md + '%.' : 'The part of the price you pay yourself. At least ' + c.md + '% ' + WHO[S.status] + '.';
-    hint.classList.toggle('is-warn', below);
-
-    txt('cRateBtn', $('cRateFld').hidden ? 'at ' + rate + '% interest · Change' : 'Hide interest');
-    txt('rCta', short(c.price));
-    txt('sLab', byP ? 'Each month' : 'Home up to'); roll('sBig', fmt(big)); num('sCash', short(c.cash));
-
-    var msg = 'Hi Lenty, my estimate from lenty.com:\n' +
-      (byP ? 'Monthly payment: AED ' + fmt(c.pay) + '\nPrice AED ' + fmt(c.price) : 'I could buy a home up to: AED ' + fmt(big) + '\nIncome AED ' + fmt(S.income) + '/mo · payment ≈ AED ' + fmt(c.pay)) +
-      ' · deposit ' + c.dp + '% · ' + S.term + ' years · ' + rate + '%\nCash to buy: AED ' + fmt(c.cash) + '\nCan you check it for my case?';
-    $('cWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-
+    if (m !== 'borrow') {
+      var below = S.down < c.md, hint = $('cDownHint');
+      hint.textContent = below ? 'The minimum here is ' + c.md + '%, so we count ' + c.md + '%.' : 'Set automatically from your status. Change it if you want.';
+      hint.classList.toggle('is-warn', below);
+    }
+    txt('cRateBtn', $('cRateFld').hidden ? 'at ' + c.rate + '% interest · Change' : 'Hide interest');
+    txt('rCta', short(m === 'borrow' ? c.price : c.price));
+    txt('sLab', m === 'pay' ? 'Each month' : m === 'borrow' ? 'Borrow up to' : 'Cash on day one'); roll('sBig', fmt(big));
+    txt('sCashL', m === 'pay' ? 'Loan' : m === 'borrow' ? 'Property up to' : 'Fees'); num('sCash', short(m === 'pay' ? c.loan : m === 'borrow' ? c.price : c.fees));
+    $('cWa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Lenty, my estimate from lenty.com:\n' + msg + '\nCan you check it for my case?');
     all('[data-price]').forEach(function (b) { var on = +b.getAttribute('data-price') === S.price; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
 
   function pick(list, attr, val, aria) {
     all(list).forEach(function (b) { var on = b.getAttribute(attr) === String(val); b.classList.toggle('is-on', on); b.setAttribute(aria, on ? 'true' : 'false'); });
   }
+  function autoDown() { if (!S.downTouched) { S.down = minDown(S.price, S.mode === 'cash' ? S.home : 'first', S.mode === 'cash' ? S.stage : 'ready'); writeDown(); } }
+  function setMode(md) {
+    S.mode = md; pick('[data-mode]', 'data-mode', md, 'aria-selected');
+    all('[data-show]').forEach(function (f) { f.hidden = f.getAttribute('data-show').split(' ').indexOf(md) < 0; });
+    all('[data-emp-only]').forEach(function (f) { f.hidden = md !== 'borrow' || f.getAttribute('data-emp-only') !== S.emp; });
+    autoDown(); render();
+  }
   function setStatus(id) {
-    S.status = id; S.down = Math.max(S.down, MIN[id]);
-    pick('[data-status]', 'data-status', id, 'aria-checked'); $('cStatus').value = id;
-    writeDown(); render();
+    S.status = id; pick('[data-status]', 'data-status', id, 'aria-checked'); $('cStatus').value = id;
+    S.downTouched = false; autoDown(); render();
   }
-  function setTerm(y) {
-    S.term = +y; pick('[data-years]', 'data-years', y, 'aria-checked'); $('cYears').value = String(y); render();
-  }
-  function money(inp, key) {
-    inp.addEventListener('input', function () {
-      var v = digits(inp.value); S[key] = v; inp.value = v ? v.toLocaleString('en-US') : ''; render();
-    });
+  function setTerm(y) { S.term = +y; pick('[data-years]', 'data-years', y, 'aria-checked'); $('cYears').value = String(y); render(); }
+  function money(inp, key, after) {
+    inp.addEventListener('input', function () { var v = digits(inp.value); S[key] = v; inp.value = v ? v.toLocaleString('en-US') : ''; if (after) after(); render(); });
   }
 
-  all('[data-mode]').forEach(function (b) {
+  all('[data-mode]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-mode')); }); });
+  all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { setMode(b.getAttribute('data-go')); sec.querySelector('.calc__modes').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); }); });
+  all('[data-status]').forEach(function (b) { b.addEventListener('click', function () { setStatus(b.getAttribute('data-status')); }); });
+  $('cStatus').addEventListener('change', function (e) { setStatus(e.target.value); });
+  all('[data-emp]').forEach(function (b) {
     b.addEventListener('click', function () {
-      S.mode = b.getAttribute('data-mode'); pick('[data-mode]', 'data-mode', S.mode, 'aria-selected');
-      all('[data-show]').forEach(function (f) { f.hidden = f.getAttribute('data-show') !== S.mode; });
+      S.emp = b.getAttribute('data-emp'); pick('[data-emp]', 'data-emp', S.emp, 'aria-checked');
+      txt('cIncHint', S.emp === 'self' ? 'Average monthly income your business pays you, as in your bank statements.' : 'Your salary before deductions.');
+      all('[data-emp-only]').forEach(function (f) { f.hidden = f.getAttribute('data-emp-only') !== S.emp; });
       render();
     });
   });
-  all('[data-status]').forEach(function (b) { b.addEventListener('click', function () { setStatus(b.getAttribute('data-status')); }); });
-  $('cStatus').addEventListener('change', function (e) { setStatus(e.target.value); });
-  money($('cHome'), 'price'); money($('cIncome'), 'income');
-  all('[data-price]').forEach(function (b) {
-    b.addEventListener('click', function () { S.price = +b.getAttribute('data-price'); $('cHome').value = fmt(S.price); render(); });
-  });
+  $('cBiz').addEventListener('change', function (e) { S.biz = +e.target.value; render(); });
+  all('[data-home]').forEach(function (b) { b.addEventListener('click', function () { S.home = b.getAttribute('data-home'); pick('[data-home]', 'data-home', S.home, 'aria-pressed'); S.downTouched = false; autoDown(); render(); }); });
+  all('[data-stage]').forEach(function (b) { b.addEventListener('click', function () { S.stage = b.getAttribute('data-stage'); pick('[data-stage]', 'data-stage', S.stage, 'aria-pressed'); S.downTouched = false; autoDown(); render(); }); });
+  money($('cHome'), 'price', function () { autoDown(); }); money($('cIncome'), 'income'); money($('cLoans'), 'loans'); money($('cCards'), 'cards');
+  all('[data-price]').forEach(function (b) { b.addEventListener('click', function () { S.price = +b.getAttribute('data-price'); $('cHome').value = fmt(S.price); autoDown(); render(); }); });
   all('[data-unit]').forEach(function (b) {
     b.addEventListener('click', function () {
       S.unit = b.getAttribute('data-unit'); pick('[data-unit]', 'data-unit', S.unit, 'aria-pressed');
-      $('cDownPre').hidden = S.unit !== 'aed'; $('cDownSuf').hidden = S.unit !== 'pct';
-      writeDown(); render();
+      $('cDownPre').hidden = S.unit !== 'aed'; $('cDownSuf').hidden = S.unit !== 'pct'; writeDown(); render();
     });
   });
   $('cDown').addEventListener('input', function (e) {
-    var v = digits(e.target.value), price = compute().price;
-    S.down = S.unit === 'pct' ? Math.min(90, v) : Math.min(90, Math.round(v / Math.max(1, price) * 100));
+    var v = digits(e.target.value); S.downTouched = true;
+    S.down = S.unit === 'pct' ? Math.min(90, v) : Math.min(90, Math.round(v / Math.max(1, S.price) * 100));
     if (S.unit === 'aed') e.target.value = v ? v.toLocaleString('en-US') : '';
     render();
   });
   $('cDown').addEventListener('blur', function () { writeDown(); });
   all('[data-step]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var c = compute(); S.down = Math.min(90, Math.max(c.md, c.dp + +b.getAttribute('data-step'))); writeDown(); render();
-    });
+    b.addEventListener('click', function () { var c = compute(); S.downTouched = true; S.down = Math.min(90, Math.max(c.md || 0, (c.dp || S.down) + +b.getAttribute('data-step'))); writeDown(); render(); });
   });
   $('cYears').addEventListener('change', function (e) { setTerm(e.target.value); });
   all('[data-years]').forEach(function (b) { b.addEventListener('click', function () { setTerm(b.getAttribute('data-years')); }); });
@@ -1877,8 +1999,17 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
     var f = $('cRateFld'); f.hidden = !f.hidden; $('cRateBtn').setAttribute('aria-expanded', f.hidden ? 'false' : 'true'); render();
     if (!f.hidden) $('cRateIn').focus();
   });
-  $('cRateIn').addEventListener('input', function (e) {
-    var v = e.target.value.replace(/[^0-9.]/g, ''); e.target.value = v; S.rate = parseFloat(v) || 3.75; render();
+  $('cRateIn').addEventListener('input', function (e) { var v = e.target.value.replace(/[^0-9.]/g, ''); e.target.value = v; S.rate = parseFloat(v) || 3.75; render(); });
+  $('cOptBtn').addEventListener('click', function () {
+    var o = $('cOpt'); o.hidden = !o.hidden; this.setAttribute('aria-expanded', o.hidden ? 'false' : 'true');
+    this.textContent = 'Age, loans and cards (optional) ' + (o.hidden ? '▾' : '▴');
+  });
+  // date of birth typed day first, as in the UAE: DD / MM / YYYY
+  $('cDob').addEventListener('input', function (e) {
+    var d = e.target.value.replace(/\D/g, '').slice(0, 8), out = d.slice(0, 2);
+    if (d.length > 2) out += ' / ' + d.slice(2, 4); if (d.length > 4) out += ' / ' + d.slice(4);
+    e.target.value = out;
+    S.dob = d.length === 8 ? { d: +d.slice(0, 2), m: +d.slice(2, 4), y: +d.slice(4) } : null; render();
   });
   $('cHowBtn').addEventListener('click', function () {
     var h = $('cHow'); h.hidden = !h.hidden; this.setAttribute('aria-expanded', h.hidden ? 'false' : 'true');
@@ -1886,22 +2017,18 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
   });
 
   // phones: while the form is on screen and the result is not, the bar at the bottom shows it live
-  var form = sec.querySelector('.calc__form'), res = $('calcRes'), bar = $('calcSticky');
-  var vis = { f: false, r: false };
+  var form = sec.querySelector('.calc__form'), res = $('calcRes'), bar = $('calcSticky'), vis = { f: false, r: false };
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.target === form) vis.f = e.isIntersecting; else vis.r = e.isIntersecting; });
-      var on = vis.f && !vis.r;
-      bar.classList.toggle('is-on', on);
+      var on = vis.f && !vis.r; bar.classList.toggle('is-on', on);
       if (on) bar.removeAttribute('inert'); else bar.setAttribute('inert', '');
     }, { threshold: 0.12, rootMargin: '0px 0px -160px 0px' });
     io.observe(form); io.observe(res);
   }
-  $('sGo').addEventListener('click', function () {
-    res.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  });
+  $('sGo').addEventListener('click', function () { res.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 
-  render();
+  setMode('pay');
 })();
 </script>
 <script>
