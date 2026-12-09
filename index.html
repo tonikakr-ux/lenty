@@ -1136,6 +1136,21 @@ h1 [class*="h-soft"],.h2 [class*="h-soft"],h2 [class*="h-soft"]{color:inherit !i
 .hq{top:var(--hq-top,auto);bottom:var(--hq-bot,48px)}
 }
 @media (min-width:1280px) and (max-height:820px){.hq{gap:14px;padding:20px}.hq__amt{font-size:40px}}
+
+/* Why a broker (09.12, v2): clearer card heads — small uppercase marker, bigger title;
+   on desktop the wide Lenty card lays its three points out as tall tiles that fill the card */
+.vs__head{gap:0}
+.vs__mark{grid-template-columns:24px auto;gap:12px;font-family:inherit;font-size:12px;font-weight:500;line-height:100%;letter-spacing:.08em;text-transform:uppercase}
+.vs__name{margin-top:20px;font-size:clamp(28px,2.5vw,36px);line-height:108%}
+.vs__sub{margin-top:12px}
+@media (min-width:961px){
+.vs__card--lenty .vs__list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-self:stretch}
+.vs__card--lenty .vs__item{grid-template-columns:none;grid-template-rows:auto 1fr;align-content:space-between;gap:24px;padding:24px 20px;border-radius:16px}
+.vs__card--lenty .vs__ic{width:28px}
+.vs__card--lenty .vs__t{font-size:18px;line-height:130%}
+.vs__card--lenty .vs__txt{gap:8px;align-self:end}
+}
+@media (max-width:600px){.vs__name{font-size:28px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can expats get a mortgage in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With a UAE residence visa you can borrow up to 80% of the price of a first home under AED 5M, for up to 25 years. Banks check your salary, employer and existing debts."}}, {"@type": "Question", "name": "How much down payment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "20% for a first home up to AED 5M, 30% above that, and 35–40% for a second property. Non-residents usually put down 40–50%, depending on the bank."}}, {"@type": "Question", "name": "What fees do I pay on top?", "acceptedAnswer": {"@type": "Answer", "text": "4% DLD transfer fee, 0.25% of the loan + AED 290 for mortgage registration, AED 2,500–3,500 valuation, up to 1% bank arrangement fee, plus trustee and agent fees. We show the exact total before you sign."}}, {"@type": "Question", "name": "How long does pre-approval take?", "acceptedAnswer": {"@type": "Answer", "text": "About 7 days once your documents are in. From the first call to the keys usually takes 3–6 weeks."}}, {"@type": "Question", "name": "Do I pay for your service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free for UAE residents: the call, the bank comparison and the paperwork."}}]}</script>
 </head>
@@ -2046,7 +2061,10 @@ window.lentyNum = (function () {
     if (n === cur) return; cur = n;
     cards.forEach(function (c) {
       var d = +c.getAttribute('data-i') - n;
-      c.classList.toggle('is-on', d === 0); c.classList.toggle('is-past', d < 0); c.classList.toggle('is-fin', d !== 0);
+      c.classList.toggle('is-past', d < 0); c.classList.toggle('is-fin', d < 0);
+      // 09.12: the scene inside a card restarts every time the card comes to the top
+      if (d === 0) { c.classList.remove('is-on', 'is-fin'); void c.offsetWidth; c.classList.add('is-on'); }
+      else c.classList.remove('is-on');
       c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
     });
     btns.forEach(function (b) {
@@ -2063,10 +2081,11 @@ window.lentyNum = (function () {
   // 09.12 v2: the section is pinned; scrolling through it deals the next card, the gold rail follows the scroll
   var rail = sec.querySelector('.hw__rail i'), raf = 0;
   function range() { return Math.max(1, sec.offsetHeight - innerHeight); }
+  var seen = !('IntersectionObserver' in window);
   function update() {
     raf = 0;
     var p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / range()));
-    setStep(Math.min(3, Math.floor(p * 4)));
+    if (seen) setStep(Math.min(3, Math.floor(p * 4)));
     if (rail) rail.style.transition = 'none';
     sec.style.setProperty('--hw-p', p.toFixed(4));
   }
@@ -2078,7 +2097,11 @@ window.lentyNum = (function () {
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-hw-go')); }); });
   cards.forEach(function (c) { c.addEventListener('click', function () { if (!c.classList.contains('is-on')) go(+c.getAttribute('data-i')); }); });
-  setStep(0); update();
+  // the first card's scene waits until the section is actually on screen; leaving and coming back replays it
+  if (!seen) new IntersectionObserver(function (es) {
+    if (es[0].isIntersecting) { seen = true; cur = -1; update(); } else { seen = false; }
+  }, { threshold: 0.3 }).observe(sec.querySelector('.hw__pin') || sec);
+  update();
 })();
 </script>
 <script>
