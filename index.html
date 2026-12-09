@@ -324,7 +324,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 @media (prefers-reduced-motion:reduce){.hw-card,.hw__dot,.hw__name,.hw__when{transition:none}.hw-sc *,.hw-sc *::before,.hw-sc *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
 .hw:not(.hw--js) .hw-card[data-i="0"]{opacity:1;transform:none;pointer-events:auto}
 /* ===== google reviews ===== */
-.rvw{position:relative;z-index:5;background:#e3ece6;color:#002c1f;padding:80px 0;display:flex;flex-direction:column;gap:40px;overflow:hidden}
+.rvw{position:relative;z-index:5;background:#f4efe3;color:#002c1f;padding:80px 0;display:flex;flex-direction:column;gap:40px;overflow:hidden}
 .rvw__top{padding:0 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
 .rvw__tag{display:inline-flex;align-items:center;height:30px;padding:0 20px;border-radius:100px;background:#c2a15b;color:#fffdf8;font-size:12px;font-weight:500;line-height:100%;text-transform:uppercase;letter-spacing:.08em;white-space:nowrap}
 .rvw__title{margin:0 auto;max-width:980px;font-family:Prata,serif;font-weight:400;font-size:40px;line-height:104%;letter-spacing:-.02em}
@@ -1019,7 +1019,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 }
 
 
-/* ---------- 09.12: reviews — title on one line, light green background like How it works ---------- */
+/* ---------- 09.12: reviews — title on one line (background back to cream) ---------- */
 @media (min-width:601px){.rvw__title{max-width:none;white-space:nowrap}}
 
 /* About stats (09.12): AED stacked above the number, one-line descriptions on wide screens */
@@ -1514,6 +1514,61 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 </section>
 
 <!-- ===== ADVISORS ===== -->
+<section id="advisors" aria-labelledby="h-adv" class="adv">
+  <div class="adv__top">
+    <span class="rv adv__tag wv tag">Your advisors</span>
+    <h2 id="h-adv" class="h2 wd adv__title"><span class="w">Meet</span> <span class="w">your</span> <span class="w">mortgage</span> <span class="w">advisors</span><br><span class="h-soft"><span class="w">in</span> <span class="w">Dubai</span></span></h2>
+  </div>
+  <div class="adv__mid">
+    <span aria-hidden="true" class="ln adv__line"></span>
+    <p class="rv adv__lead">A named person, not a call centre. Your advisor runs the case from<br class="adv__br"> the first message to the keys, in your language.</p>
+  </div>
+  <ul class="adv__grid">
+    <li class="adv__item rv">
+      <article class="adv__card" data-live="Hi, I’m Nazar. In fifteen minutes I’ll tell you which banks are most likely to say yes.">
+        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="Nazar, senior mortgage advisor at Lenty in Dubai" loading="lazy"></span>
+        <div class="adv__plate lv-plate">
+          <button type="button" class="lv-play" aria-label="Play Nazar’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <div class="adv__info lv-info">
+            <div class="adv__row"><h3 class="adv__name">Nazar</h3><span class="adv__langs" aria-label="Speaks English, Arabic, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">AR</span><span aria-hidden="true">RU</span></span></div>
+            <span class="adv__role">Senior mortgage advisor</span>
+            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
+          </div>
+          <a href="#" class="adv__go" aria-label="Book a free call with Nazar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+        </div>
+      </article>
+    </li>
+    <li class="adv__item rv">
+      <article class="adv__card" data-live="Hi, I’m John. Buying your first home in Dubai? I’ll walk you through every step.">
+        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="John, first-time buyer specialist at Lenty in Dubai" loading="lazy"></span>
+        <div class="adv__plate lv-plate">
+          <button type="button" class="lv-play" aria-label="Play John’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <div class="adv__info lv-info">
+            <div class="adv__row"><h3 class="adv__name">John</h3><span class="adv__langs" aria-label="Speaks English, Ukrainian"><span aria-hidden="true">EN</span><span aria-hidden="true">UA</span></span></div>
+            <span class="adv__role">First-time buyer specialist</span>
+            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
+          </div>
+          <a href="#" class="adv__go" aria-label="Book a free call with John"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+        </div>
+      </article>
+    </li>
+    <li class="adv__item rv">
+      <article class="adv__card" data-live="Hi, I’m Alex. I’ll check whether switching banks can lower your rate.">
+        <span class="adv__ph mk"><img src="images/nazar.jpg" alt="Alex, refinance &amp; buyout advisor at Lenty in Dubai" loading="lazy"></span>
+        <div class="adv__plate lv-plate">
+          <button type="button" class="lv-play" aria-label="Play Alex’s greeting" aria-pressed="false"><svg class="lv-ring" viewBox="0 0 68 68" aria-hidden="true"><circle cx="34" cy="34" r="33" pathLength="100"></circle></svg><span class="lv-tri" aria-hidden="true"></span><span class="lv-eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+          <div class="adv__info lv-info">
+            <div class="adv__row"><h3 class="adv__name">Alex</h3><span class="adv__langs" aria-label="Speaks English, Russian"><span aria-hidden="true">EN</span><span aria-hidden="true">RU</span></span></div>
+            <span class="adv__role">Refinance &amp; buyout advisor</span>
+            <div class="lv-cap"><span><span class="lv-cap__t"></span></span></div>
+          </div>
+          <a href="#" class="adv__go" aria-label="Book a free call with Alex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></a>
+        </div>
+      </article>
+    </li>
+  </ul>
+</section>
+
 <!-- ===== Google reviews: centered heading, edge-to-edge line, rating badge, marquee ===== -->
 <section id="reviews" aria-labelledby="h-rev" class="rvw" style="view-timeline-name: --rv">
   <div class="rvw__top">
