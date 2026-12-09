@@ -173,45 +173,150 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #1f52
 .round:hover,.wa:hover,.soc:hover{background:#ffffff !important;border-color:#ffffff !important;color:#002c1f !important;box-shadow:0 8px 20px -8px rgba(0,0,0,.35)}
 .round svg,.soc svg,.wa .wa-line{transition:transform .3s cubic-bezier(.22,1,.36,1),opacity .2s ease}.round:hover svg,.soc:hover svg{transform:scale(1.08)}
 .wa .wa-color{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1)}.wa:hover .wa-line{opacity:0}.wa:hover .wa-color{opacity:1;transform:translate(-50%,-50%) scale(1)}
-/* ===== how it works: ring with stations, steps switch on scroll ===== */
-.how{position:relative;z-index:4;background:#e3ece6}
-.how--js{height:400svh}
-.how__pin{position:relative;min-height:100svh;display:grid;align-items:center;padding:112px 32px 56px}
-.how--js .how__pin{position:sticky;top:0;height:100svh;min-height:640px;overflow:hidden}
-.how__in{width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,520px) auto;justify-content:space-between;align-items:center;gap:64px}
-.how__copy{display:grid;gap:40px}
-.how__head{display:grid;gap:16px;justify-items:start}
+/* ===== how it works: card deck dealt onto a pile, steps switch on scroll or click ===== */
+.hw{position:relative;z-index:4;background:#e3ece6;--hw-in:cubic-bezier(.22,1,.36,1);--hw-st:cubic-bezier(.65,0,.35,1)}
+.hw--js{height:440svh}
+.hw__pin{position:relative;min-height:100svh;display:grid;align-items:center;padding:112px 32px 56px}
+.hw--js .hw__pin{position:sticky;top:0;height:100svh;min-height:680px;overflow:hidden}
+.hw__in{width:100%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:80px}
+.hw__copy{display:grid;gap:40px;justify-items:start}
+.hw__head{display:grid;gap:20px;justify-items:start}
 .how__tag{padding:8px 20px;border-radius:100px;background:#c2a15b;color:#002c1f;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.how__title{margin:0;font-family:Prata,serif;font-weight:400;font-size:40px;line-height:104%;letter-spacing:-.02em;color:#002c1f}
-.how__stack{position:relative;display:grid}
-.how__stack > *{grid-area:1 / 1}
-.how__st{opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),visibility 0s linear .6s}
-.how__st.is-past{transform:translateY(-24px)}
-.how__st.is-on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
-.how__text{margin:0;font-size:20px;line-height:140%;color:#46564c}
-.how__act{display:grid;gap:16px;justify-items:start}
-.how__note{font-size:14px;line-height:120%;color:#46564c}
-.how__ring{position:relative;width:min(480px,calc(100svh - 240px));aspect-ratio:1 / 1;display:grid;place-items:center}
-.how__svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
-.how__center{width:64%;text-align:center}
-.how__center .how__st{display:grid;justify-items:center;gap:12px}
-.how__when{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a6c2c}
-.how__name{margin:0;font-family:Prata,serif;font-weight:400;font-size:44px;line-height:104%;letter-spacing:-.02em;color:#002c1f}
-.how__stn{position:absolute;width:48px;aspect-ratio:1 / 1;padding:0;border-radius:100px;border:1px solid #b9cdc1;background:#e3ece6;color:#002c1f;font-family:Prata,serif;font-size:14px;cursor:pointer;transition:background .4s ease,color .4s ease,border-color .4s ease,transform .4s cubic-bezier(.22,1,.36,1)}
-.how__stn:hover{transform:scale(1.1)}
-.how__stn.is-done{background:#c2a15b;border-color:#c2a15b}
-.how__stn.is-on{background:#002c1f;border-color:#002c1f;color:#efe3c7;transform:scale(1.2)}
-.how__stn--1{left:calc(50% - 24px);top:-24px}.how__stn--2{right:-24px;top:calc(50% - 24px)}.how__stn--3{left:calc(50% - 24px);bottom:-24px}.how__stn--4{left:-24px;top:calc(50% - 24px)}
+.how__title{margin:0;font-family:Prata,serif;font-weight:400;font-size:46px;line-height:104%;letter-spacing:-.02em;color:#002c1f}
+/* step list */
+.hw__steps{position:relative;margin:0;padding:0;list-style:none;display:grid;width:100%;max-width:440px}
+.hw__rail{position:absolute;left:5px;top:28px;bottom:28px;width:1px;background:#b9cdc1}
+.hw__rail i{position:absolute;left:0;top:0;width:100%;height:calc(var(--hw-p,0)*100%);background:#c2a15b}
+.hw__st{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:20px;padding:16px 0;cursor:pointer}
+.hw__st:focus-visible{outline:2px solid #1f5240;outline-offset:4px;border-radius:8px}
+.hw__dot{width:11px;aspect-ratio:1;border-radius:50%;background:#e3ece6;box-shadow:inset 0 0 0 1px #b9cdc1;transition:background .4s,box-shadow .4s,transform .4s var(--hw-in)}
+.hw__name{font-family:Prata,serif;font-size:24px;line-height:110%;color:#9aaba1;transition:color .4s}
+.hw__when{font-size:14px;line-height:120%;color:#9aaba1;white-space:nowrap;transition:color .4s}
+.hw__st:hover .hw__name{color:#768a80}
+.hw__st.is-done .hw__dot{background:#c2a15b;box-shadow:none}
+.hw__st.is-on .hw__dot{background:#002c1f;box-shadow:0 0 0 4px #e3ece6,0 0 0 5px #002c1f;transform:scale(1.1)}
+.hw__st.is-on .hw__name{color:#002c1f}.hw__st.is-on .hw__when{color:#8a6c2c}
+/* deck: new card is dealt from the right onto a growing pile */
+.hw__deck{display:grid;place-items:center}
+.hw-card{grid-area:1/1;width:var(--hw-cw);--hw-cw:clamp(320px,52svh,460px);display:grid;gap:20px;padding:12px;border-radius:24px;background:#fffdf8;color:#002c1f;box-shadow:0 1px 2px rgba(0,44,31,.06),0 24px 48px -20px rgba(0,44,31,.32);transform:translate(80%,-10%) rotate(14deg);opacity:0;z-index:var(--hw-z);pointer-events:none;cursor:pointer;transition:transform .8s var(--hw-in),opacity .6s ease,box-shadow .6s ease}
+.hw-card.is-past{transform:rotate(var(--hw-r));opacity:1;box-shadow:0 1px 2px rgba(0,44,31,.06),0 8px 16px -12px rgba(0,44,31,.3)}
+.hw-card.is-on{transform:none;opacity:1;pointer-events:auto}
+.hw-card .hw-card__b,.hw-card .hw-sc>*{transition:opacity .4s ease}
+.hw-card.is-past .hw-card__b,.hw-card.is-past .hw-sc>*{opacity:.35}
+.hw-card__b{display:grid;gap:8px;padding:0 12px 12px}
+.hw-card__when{font-size:14px;line-height:120%;color:#8a6c2c}
+.hw-card__name{margin:0;font-family:Prata,serif;font-weight:400;font-size:28px;line-height:110%;letter-spacing:-.01em}
+.hw-card__text{margin:0;font-size:16px;line-height:140%;color:#6c7c72}
+.hw-sc{container-type:size;position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:16px;display:grid;place-items:center;align-content:center;gap:12px}
+.hw-card.is-fin .hw-sc *,.hw-card.is-fin .hw-sc *::before,.hw-card.is-fin .hw-sc *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}
+/* scene 1 · call: calling, then connected */
+.hw-sc--call{background:#e3ece6}
+.hw-pn{width:62%;display:grid;justify-items:center;gap:12px;padding:24px 20px 20px;border-radius:16px;background:#fffdf8;box-shadow:0 18px 32px -16px rgba(0,44,31,.3);text-align:center;opacity:0;transform:translateY(20%)}
+.hw-ava{position:relative;width:40%;aspect-ratio:1;margin-bottom:4px}
+.hw-ava img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.hw-ava svg{position:absolute;inset:-10%;width:120%;height:120%;transform:rotate(-90deg);overflow:visible}
+.hw-ava circle{fill:none;stroke:#c2a15b;stroke-width:2;stroke-dasharray:302;stroke-dashoffset:302}
+.hw-ava::before,.hw-ava::after{content:"";position:absolute;inset:-10%;border-radius:50%;box-shadow:0 0 0 1px #c2a15b;opacity:0}
+.hw-who{display:grid;gap:4px}.hw-who b{font-family:Prata,serif;font-weight:400;font-size:20px;line-height:110%}.hw-who span{font-size:13px;color:#46564c}
+.hw-stat{display:grid;place-items:center}.hw-stat>*{grid-area:1/1}
+.hw-calling{display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:9999px;background:#e3ece6;font-size:13px;color:#46564c}
+.hw-live{display:inline-flex;align-items:center;gap:12px;height:32px;padding:0 16px;border-radius:9999px;background:#002c1f;color:#efe3c7;font-size:13px;font-variant-numeric:tabular-nums;opacity:0;transform:scale(.8)}
+.hw-wave{display:flex;align-items:center;gap:3px;height:14px}
+.hw-wave i{width:2px;height:100%;border-radius:4px;background:#c2a15b;transform:scaleY(.25)}
+.is-on .hw-pn,.is-fin .hw-pn{animation:hwShow .9s var(--hw-in) .1s forwards}
+.is-on .hw-ava::before{animation:hwRipple 1.2s ease-out .4s 2}
+.is-on .hw-ava::after{animation:hwRipple 1.2s ease-out 1s 1}
+.is-on .hw-ava circle,.is-fin .hw-ava circle{animation:hwDraw 1s var(--hw-st) 1.6s forwards}
+.is-on .hw-calling,.is-fin .hw-calling{animation:hwOut .3s ease 1.6s forwards}
+.is-on .hw-live,.is-fin .hw-live{animation:hwShow .5s var(--hw-in) 1.7s forwards}
+.is-on .hw-wave i{animation:hwBar .9s ease-in-out infinite alternate;animation-delay:calc(1.7s + var(--k)*-.17s)}
+/* scene 2 · banks */
+.hw-sc--bank{background:#f4efe3;place-items:stretch;padding:16px 24px;gap:8px}
+.hw-cnt{text-align:center;font-size:14px;color:#46564c}
+@property --hwn{syntax:'<integer>';inherits:false;initial-value:0}
+.hw-cnt b{--hwn:18;counter-reset:hwn var(--hwn);font-weight:500;color:#002c1f}.hw-cnt b::before{content:counter(hwn)}
+.hw-bk{display:grid;grid-template-columns:72px minmax(0,1fr) 24px;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#fffdf8;box-shadow:inset 0 0 0 1px #ece6d8;opacity:0;transform:translateX(24px)}
+.hw-bk img{display:block;width:100%;height:24px;object-fit:contain;object-position:left center}
+.hw-bk span{text-align:right;font-family:Prata,serif;font-size:18px;line-height:120%;font-variant-numeric:tabular-nums}
+.hw-bk em{width:24px;aspect-ratio:1;border-radius:50%;background:#e3ece6;display:grid;place-items:center;color:#002c1f;transform:scale(0)}
+.hw-bk:first-of-type em{background:#c2a15b;color:#fffdf8}
+.is-on .hw-cnt b{animation:hwCount 1.2s var(--hw-in)}
+.is-on .hw-bk,.is-fin .hw-bk{animation:hwShow .7s var(--hw-in) forwards;animation-delay:calc(1s + var(--k)*.18s)}
+.is-on .hw-bk em,.is-fin .hw-bk em{animation:hwPop .5s var(--hw-in) forwards;animation-delay:calc(1.5s + var(--k)*.18s)}
+.is-on .hw-bk:first-of-type,.is-fin .hw-bk:first-of-type{animation:hwShow .7s var(--hw-in) 1s forwards,hwBest .6s ease 2.2s forwards}
+/* scene 3 · pre-approval */
+.hw-sc--appr{background:#e3ece6}
+.hw-doc{position:relative;width:60%;display:grid;gap:8px;padding:20px;border-radius:8px;background:#fffdf8;box-shadow:0 18px 32px -16px rgba(0,44,31,.35);opacity:0;transform:translateY(30%) rotate(-6deg)}
+.hw-doc small{font-size:12px;color:#46564c}
+.hw-doc strong{font-family:Prata,serif;font-weight:400;font-size:20px;line-height:110%;white-space:nowrap;margin-bottom:4px}
+.hw-ln{height:6px;border-radius:4px;background:#e6e0d2;transform:scaleX(0);transform-origin:left}
+.hw-stamp{position:absolute;right:-20%;bottom:-12%;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:9999px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#c2a15b;background:#fffdf8;box-shadow:inset 0 0 0 1px #c2a15b;opacity:0;transform:scale(1.4) rotate(-8deg)}
+.hw-stamp::before{content:"";position:absolute;inset:0;z-index:-1;background:#c2a15b;border-radius:50% 50% 0 0/40% 40% 0 0;transform:translateY(101%)}
+.is-on .hw-doc,.is-fin .hw-doc{animation:hwRise 1s var(--hw-in) .2s forwards}
+.is-on .hw-ln,.is-fin .hw-ln{animation:hwGrow .8s var(--hw-in) forwards;animation-delay:calc(.8s + var(--k)*.15s)}
+.is-on .hw-stamp,.is-fin .hw-stamp{animation:hwStamp .5s var(--hw-in) 1.5s forwards,hwInk .8s ease 2.1s forwards}
+.is-on .hw-stamp::before,.is-fin .hw-stamp::before{animation:hwFill .8s cubic-bezier(.7,0,.2,1) 2.1s forwards}
+/* scene 4 · keys */
+.hw-sc--keys{background:#f4efe3}
+.hw-k4{width:86%;display:grid;grid-template-columns:minmax(0,1fr) 40%;align-items:center;gap:20px}
+.hw-flow{position:relative;margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.hw-flow::before,.hw-flow::after{content:"";position:absolute;left:17px;top:20px;bottom:20px;width:1px;background:#ddd5c2}
+.hw-flow::after{background:#c2a15b;transform:scaleY(0);transform-origin:top}
+.hw-flow li{position:relative;z-index:1;display:grid;grid-template-columns:11px minmax(0,1fr);align-items:center;gap:12px;padding:10px 12px;border-radius:10px;background:#fffdf8;box-shadow:inset 0 0 0 1px #ece6d8;font-size:14px;color:#9aaba1;opacity:0;transform:translateX(-16px)}
+.hw-fd{width:11px;aspect-ratio:1;border-radius:50%;background:#fffdf8;box-shadow:inset 0 0 0 1px #b9cdc1}
+.hw-tag4{position:relative;display:grid;justify-items:center;gap:8px;padding:28px 12px 16px;border-radius:14px;background:#fffdf8;box-shadow:0 18px 32px -16px rgba(0,44,31,.35);transform-origin:50% -28px;opacity:0;text-align:center}
+.hw-tag4::before{content:"";position:absolute;top:10px;left:calc(50% - 5px);width:10px;aspect-ratio:1;border-radius:50%;background:#f4efe3;box-shadow:inset 0 0 0 1px #b9cdc1}
+.hw-tag4::after{content:"";position:absolute;bottom:calc(100% - 15px);left:50%;width:1px;height:44px;background:#c2a15b}
+.hw-tag4 svg{width:64%;aspect-ratio:1;overflow:visible}
+.hw-tag4 .hw-rg{fill:none;stroke:#c2a15b;stroke-width:2;stroke-dasharray:302;stroke-dashoffset:302;transform:rotate(-90deg);transform-origin:50% 50%}
+.hw-tag4 g{fill:none;stroke:#002c1f;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-80deg);transform-origin:50% 50%}
+.hw-tag4 b{font-family:Prata,serif;font-weight:400;font-size:16px;line-height:110%}
+.is-on .hw-flow li,.is-fin .hw-flow li{animation:hwShow .6s var(--hw-in) forwards,hwLit .4s ease forwards;animation-delay:calc(.2s + var(--k)*.35s),calc(.6s + var(--k)*.35s)}
+.is-on .hw-fd,.is-fin .hw-fd{animation:hwDot .4s ease forwards;animation-delay:calc(.6s + var(--k)*.35s)}
+.is-on .hw-flow::after,.is-fin .hw-flow::after{animation:hwGrowY 1s var(--hw-st) .6s forwards}
+.is-on .hw-tag4,.is-fin .hw-tag4{animation:hwSwing 1.8s var(--hw-in) 1.6s forwards}
+.is-on .hw-tag4 .hw-rg,.is-fin .hw-tag4 .hw-rg{animation:hwDraw 2s var(--hw-st) 2.4s forwards}
+.is-on .hw-tag4 g,.is-fin .hw-tag4 g{animation:hwTurn 1.2s var(--hw-st) 2.6s forwards}
+@keyframes hwShow{to{opacity:1;transform:none}}
+@keyframes hwOut{to{opacity:0;transform:scale(.9)}}
+@keyframes hwRipple{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}
+@keyframes hwBar{to{transform:scaleY(1)}}
+@keyframes hwCount{from{--hwn:0}}
+@keyframes hwPop{to{transform:scale(1)}}
+@keyframes hwBest{to{box-shadow:inset 0 0 0 2px #c2a15b}}
+@keyframes hwRise{to{opacity:1;transform:rotate(-2deg)}}
+@keyframes hwGrow{to{transform:scaleX(1)}}
+@keyframes hwGrowY{to{transform:scaleY(1)}}
+@keyframes hwStamp{to{opacity:1;transform:rotate(-8deg)}}
+@keyframes hwInk{to{color:#fffdf8}}
+@keyframes hwFill{to{transform:none;border-radius:9999px}}
+@keyframes hwLit{to{color:#002c1f}}
+@keyframes hwDot{to{background:#c2a15b;box-shadow:none}}
+@keyframes hwDraw{to{stroke-dashoffset:0}}
+@keyframes hwTurn{to{transform:rotate(0)}}
+@keyframes hwSwing{0%{opacity:0;transform:translateY(-70%) rotate(-24deg)}30%{opacity:1;transform:translateY(0) rotate(14deg)}55%{opacity:1;transform:rotate(-7deg)}78%{opacity:1;transform:rotate(3deg)}100%{opacity:1;transform:none}}
+/* scenes adapt to the card size */
+@container (min-width:380px){.hw-pn{padding:32px 24px 24px;gap:16px}.hw-who b{font-size:24px}.hw-who span{font-size:14px}.hw-calling,.hw-live{height:36px;font-size:14px}.hw-cnt{font-size:16px}.hw-bk{padding:12px 16px;grid-template-columns:88px minmax(0,1fr) 24px}.hw-bk img{height:28px}.hw-bk span{font-size:22px}.hw-doc{padding:24px;gap:10px}.hw-doc small{font-size:13px}.hw-doc strong{font-size:24px}.hw-flow li{padding:12px 14px;font-size:15px}.hw-tag4 b{font-size:18px}}
+@container (max-width:260px){.hw-k4{grid-template-columns:minmax(0,1fr) 38%;gap:12px}.hw-flow li{font-size:12px;padding:6px 8px;gap:8px;white-space:nowrap}.hw-tag4 b{font-size:14px}}
+@container (max-height:200px){.hw-cnt,.hw-who span,.hw-doc small{display:none}.hw-sc--bank{padding:8px 12px;gap:4px}.hw-bk{padding:4px 8px;gap:8px;grid-template-columns:44px minmax(0,1fr) 20px}.hw-bk img{height:18px}.hw-bk span{font-size:15px}.hw-bk em{width:20px}.hw-pn{padding:14px 12px 12px;gap:8px;width:70%}.hw-ava{width:32%}.hw-who b{font-size:17px}.hw-doc{padding:12px;gap:6px}.hw-flow li{padding:6px 8px;font-size:12px}.hw-tag4{padding:22px 8px 10px}}
 @media (max-width:960px){
-.how__pin{padding:96px 20px 32px}
-.how__in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:40px 24px}
-.how__copy{display:contents}
-.how__head,.how__copy .how__stack,.how__act{width:100%;max-width:560px}
-.how__head{order:-2}.how__ring{order:-1;width:min(320px,calc(100vw - 88px),calc(100svh - 500px))}
-.how__title{font-size:34px}.how__text{font-size:18px}.how__name{font-size:28px}.how__note{display:none}
+.hw__pin{padding:88px 24px 32px;align-items:start}
+.hw__in{grid-template-columns:minmax(0,1fr);justify-items:center;gap:32px;text-align:center}
+.hw__copy{display:contents}
+.hw__head{justify-items:center}
+.how__title{font-size:34px}
+.hw__deck{order:2;padding-top:16px}.hw__steps{order:3;max-width:560px;grid-template-columns:repeat(4,minmax(0,1fr))}.hw__act{order:4}
+.hw-card{--hw-cw:min(300px,78vw,calc((100svh - 580px)*1.33))}
+.hw__rail{left:12.5%;top:5px;bottom:auto;width:75%;height:1px}
+.hw__rail i{height:100%;width:calc(var(--hw-p,0)*100%)}
+.hw__st{grid-template-columns:minmax(0,1fr);justify-items:center;gap:8px;padding:0 4px}
+.hw__name{font-size:15px;hyphens:none}
+.hw__when{display:none}
 }
-@media (max-width:600px){.how__title{font-size:30px}.how__stn{width:44px}.how__stn--1,.how__stn--3{left:calc(50% - 22px)}.how__stn--1{top:-22px}.how__stn--3{bottom:-22px}.how__stn--2{right:-22px;top:calc(50% - 22px)}.how__stn--4{left:-22px;top:calc(50% - 22px)}}
-@media (prefers-reduced-motion:reduce){.how__st,.how__stn{transition:none}}
+@media (max-width:960px) and (max-height:780px){.hw__pin{padding:76px 24px 16px;min-height:0}.hw__in{gap:20px}.how__title{font-size:28px}.hw__head{gap:16px}.hw-card{--hw-cw:min(300px,78vw,calc((100svh - 600px)*1.4));gap:16px}.hw-card__text{font-size:14px}}
+@media (max-width:600px){.how__title{font-size:30px}.hw-card__name{font-size:22px}.hw-card__text{font-size:15px}.hw-card__b{gap:6px}}
+@media (prefers-reduced-motion:reduce){.hw-card,.hw__dot,.hw__name,.hw__when{transition:none}.hw-sc *,.hw-sc *::before,.hw-sc *::after{animation-duration:1ms!important;animation-delay:0s!important;animation-iteration-count:1!important}}
+.hw:not(.hw--js) .hw-card[data-i="0"]{opacity:1;transform:none;pointer-events:auto}
 /* ===== google reviews ===== */
 .rvw{position:relative;z-index:5;background:#e3ece6;color:#002c1f;padding:80px 0;display:flex;flex-direction:column;gap:40px;overflow:hidden}
 .rvw__top{padding:0 32px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px}
@@ -1101,38 +1206,28 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
   </div>
 </section>
 
-<!-- ===== HOW IT WORKS ===== -->
-<section id="how" class="how" aria-labelledby="h-how">
-  <div class="how__pin">
-    <div class="how__in">
-      <div class="how__copy">
-        <div class="how__head">
+<!-- ===== HOW IT WORKS: card deck ===== -->
+<section id="how" class="hw" aria-labelledby="h-how">
+  <div class="hw__pin">
+    <div class="hw__in">
+      <div class="hw__copy">
+        <div class="hw__head">
           <span class="rv how__tag wv tag">How it works</span>
           <h2 id="h-how" class="h2 wd how__title"><span class="w">How</span> <span class="w">to</span> <span class="w">get</span> <span class="w">a</span> <span class="w">mortgage</span><br><span class="h-soft--sage"><span class="w">in</span> <span class="w">Dubai</span> <span class="w">in</span> <span class="w">4</span> <span class="w">steps</span></span></h2>
         </div>
-        <ol class="how__stack" style="margin:0;padding:0;list-style:none">
-          <li class="how__st is-on" data-how-step="0"><h3 class="how__name" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Step 1: Discovery call</h3><p class="how__text">A free call about your goals, residency and income. You learn how much you can borrow, with no documents needed.</p></li>
-          <li class="how__st" data-how-step="1"><h3 class="how__name" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Step 2: Bank matching</h3><p class="how__text">We compare 18 UAE banks on full cost and shortlist the three that fit you best.</p></li>
-          <li class="how__st" data-how-step="2"><h3 class="how__name" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Step 3: Pre-approval</h3><p class="how__text">We prepare your file to the bank’s rules and apply where approval is most likely.</p></li>
-          <li class="how__st" data-how-step="3"><h3 class="how__name" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Step 4: Keys</h3><p class="how__text">Valuation, final offer and transfer at the trustee office. We stay with you until the keys are yours.</p></li>
+        <ol class="hw__steps"><span class="hw__rail" aria-hidden="true"><i></i></span>
+          <li><button type="button" class="hw__st" data-hw-go="0" aria-label="Step 1: Discovery call"><span class="hw__dot"></span><span class="hw__name">Discovery call</span><span class="hw__when">A few days</span></button></li>
+          <li><button type="button" class="hw__st" data-hw-go="1" aria-label="Step 2: Bank matching"><span class="hw__dot"></span><span class="hw__name">Bank matching</span><span class="hw__when">A few days</span></button></li>
+          <li><button type="button" class="hw__st" data-hw-go="2" aria-label="Step 3: Pre‑approval"><span class="hw__dot"></span><span class="hw__name">Pre‑approval</span><span class="hw__when">About 7 days</span></button></li>
+          <li><button type="button" class="hw__st" data-hw-go="3" aria-label="Step 4: Keys"><span class="hw__dot"></span><span class="hw__name">Keys</span><span class="hw__when">Weeks 3–6</span></button></li>
         </ol>
-        <div class="how__act">
-          <a href="#" class="cta" style="background: #002c1f; color: #efe3c7">Check my chances <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></a>
-          <span class="how__note">Usually 3–6 weeks · Free for UAE residents</span>
-        </div>
+        <div class="hw__act"><a href="#" class="cta" style="background: #002c1f; color: #efe3c7">Check my chances <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span></a></div>
       </div>
-      <div class="how__ring">
-        <svg class="how__svg" viewBox="0 0 480 480" aria-hidden="true"><circle cx="240" cy="240" r="239" fill="none" stroke="#b9cdc1" stroke-width="1"></circle><circle id="howArc" cx="240" cy="240" r="239" fill="none" stroke="#c2a15b" stroke-width="2" stroke-linecap="round" stroke-dasharray="1502" stroke-dashoffset="1502"></circle></svg>
-        <div class="how__center how__stack" aria-hidden="true">
-          <span class="how__st is-on" data-how-step="0"><span class="how__when">Step 01 · Day 1 · 15 min</span><span class="how__name">Discovery call</span></span>
-          <span class="how__st" data-how-step="1"><span class="how__when">Step 02 · Days 1–2</span><span class="how__name">Bank matching</span></span>
-          <span class="how__st" data-how-step="2"><span class="how__when">Step 03 · About 7 days</span><span class="how__name">Pre-approval</span></span>
-          <span class="how__st" data-how-step="3"><span class="how__when">Step 04 · Weeks 3–6</span><span class="how__name">Keys</span></span>
-        </div>
-        <button type="button" class="how__stn how__stn--1 is-on" data-how-go="0" aria-label="Step 1: Discovery call" aria-current="step">01</button>
-        <button type="button" class="how__stn how__stn--2" data-how-go="1" aria-label="Step 2: Bank matching">02</button>
-        <button type="button" class="how__stn how__stn--3" data-how-go="2" aria-label="Step 3: Pre-approval">03</button>
-        <button type="button" class="how__stn how__stn--4" data-how-go="3" aria-label="Step 4: Keys">04</button>
+      <div class="hw__deck">
+        <article class="hw-card" data-i="0" style="--hw-z:0;--hw-r:-5deg"><div class="hw-sc hw-sc--call"><div class="hw-pn"><div class="hw-ava"><img src="images/nazar.jpg" alt="" loading="lazy"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg></div><div class="hw-who"><b>Nazar</b><span>Lenty advisor</span></div><div class="hw-stat"><span class="hw-calling">Calling…</span><span class="hw-live"><span class="hw-wave"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></span><span class="hw-tm">00:00</span></span></div></div></div><div class="hw-card__b"><span class="hw-card__when">A few days</span><h3 class="hw-card__name">Discovery call</h3><p class="hw-card__text">A free call about your goals, residency and income. You learn how much you can borrow, with no documents needed.</p></div></article>
+        <article class="hw-card" data-i="1" style="--hw-z:1;--hw-r:3deg" aria-hidden="true"><div class="hw-sc hw-sc--bank"><div class="hw-cnt"><b></b> banks compared</div><div class="hw-bk" style="--k:0"><img src="images/banks/fab.png" alt="FAB" loading="lazy"><span>3.75%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div><div class="hw-bk" style="--k:1"><img src="images/banks/mashreq.png" alt="Mashreq" loading="lazy"><span>3.89%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div><div class="hw-bk" style="--k:2"><img src="images/banks/adib.png" alt="ADIB" loading="lazy"><span>3.99%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div></div><div class="hw-card__b"><span class="hw-card__when">A few days</span><h3 class="hw-card__name">Bank matching</h3><p class="hw-card__text">We compare 18 UAE banks on full cost and shortlist the three that fit you best.</p></div></article>
+        <article class="hw-card" data-i="2" style="--hw-z:2;--hw-r:-2deg" aria-hidden="true"><div class="hw-sc hw-sc--appr"><div class="hw-doc"><small>Pre-approved up to</small><strong>AED 1,900,000</strong><span class="hw-ln" style="width:90%;--k:0"></span><span class="hw-ln" style="width:70%;--k:1"></span><span class="hw-ln" style="width:80%;--k:2"></span><span class="hw-ln" style="width:50%;--k:3"></span><span class="hw-stamp">Approved</span></div></div><div class="hw-card__b"><span class="hw-card__when">About 7 days</span><h3 class="hw-card__name">Pre‑approval</h3><p class="hw-card__text">We prepare your file to the bank’s rules and apply where approval is most likely.</p></div></article>
+        <article class="hw-card" data-i="3" style="--hw-z:3;--hw-r:0deg" aria-hidden="true"><div class="hw-sc hw-sc--keys"><div class="hw-k4"><ol class="hw-flow"><li style="--k:0"><span class="hw-fd"></span>Valuation</li><li style="--k:1"><span class="hw-fd"></span>Final offer</li><li style="--k:2"><span class="hw-fd"></span>Transfer</li></ol><div class="hw-tag4"><svg viewBox="0 0 100 100"><circle class="hw-rg" cx="50" cy="50" r="48"/><g><circle cx="34" cy="50" r="12"/><path d="M46 50h32M68 50v9M76 50v7"/></g></svg><b>Welcome home</b></div></div></div><div class="hw-card__b"><span class="hw-card__when">Weeks 3–6</span><h3 class="hw-card__name">Keys</h3><p class="hw-card__text">Valuation, final offer and transfer at the trustee office. We stay with you until the keys are yours.</p></div></article>
       </div>
     </div>
   </div>
@@ -1737,33 +1832,46 @@ window.lentyNum = (function () {
 })();
 </script>
 <script>
-// how it works: the arc follows the scroll around the ring, steps switch at each station
+// how it works: cards are dealt onto a pile as you scroll; a step or a card click jumps there
 (function () {
   var sec = document.getElementById('how'); if (!sec) return;
-  var arc = document.getElementById('howArc'), C = 1502, cur = -1;
-  var parts = sec.querySelectorAll('[data-how-step]'), stns = sec.querySelectorAll('[data-how-go]');
-  sec.classList.add('how--js');
+  var cards = sec.querySelectorAll('.hw-card'), btns = sec.querySelectorAll('[data-hw-go]'), cur = -1, timer = null;
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sec.classList.add('hw--js');
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
   function setStep(n) {
     if (n === cur) return; cur = n;
-    parts.forEach(function (el) { var i = +el.getAttribute('data-how-step'); el.classList.toggle('is-on', i === n); el.classList.toggle('is-past', i < n); });
-    stns.forEach(function (b) { var i = +b.getAttribute('data-how-go'); b.classList.toggle('is-on', i === n); b.classList.toggle('is-done', i < n); if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    cards.forEach(function (c) {
+      var d = +c.getAttribute('data-i') - n;
+      c.classList.toggle('is-on', d === 0); c.classList.toggle('is-past', d < 0); c.classList.toggle('is-fin', d !== 0);
+      c.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+    btns.forEach(function (b) {
+      var i = +b.getAttribute('data-hw-go');
+      b.classList.toggle('is-on', i === n); b.classList.toggle('is-done', i < n);
+      if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    clearTimeout(timer); clearInterval(timer);
+    if (n === 0) {
+      var tm = sec.querySelector('.hw-card.is-on .hw-tm'), t = 0; tm.textContent = '00:00';
+      timer = setTimeout(function () { timer = setInterval(function () { t++; tm.textContent = pad(Math.floor(t / 60)) + ':' + pad(t % 60); }, 1000); }, RM ? 0 : 1700);
+    }
   }
   function range() { return Math.max(1, sec.offsetHeight - window.innerHeight); }
   function update() {
     var p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / range()));
-    arc.style.strokeDashoffset = (C * (1 - p)).toFixed(1);
+    sec.style.setProperty('--hw-p', p.toFixed(4));
     setStep(Math.min(3, Math.floor(p * 4)));
+  }
+  function go(i) {
+    var top = sec.getBoundingClientRect().top + window.pageYOffset + range() * (i / 4 + 0.04);
+    window.scrollTo({ top: top, behavior: RM ? 'auto' : 'smooth' });
   }
   var ticking = false;
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { ticking = false; update(); }); } }, { passive: true });
   window.addEventListener('resize', update);
-  stns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var i = +b.getAttribute('data-how-go');
-      var top = sec.getBoundingClientRect().top + window.pageYOffset + range() * (i + 0.5) / 4;
-      window.scrollTo({ top: top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    });
-  });
+  btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-hw-go')); }); });
+  cards.forEach(function (c) { c.addEventListener('click', function () { if (!c.classList.contains('is-on')) go(+c.getAttribute('data-i')); }); });
   update();
 })();
 </script>
