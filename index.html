@@ -17,7 +17,7 @@
 .hq__head{display:grid;gap:12px}
 .hq__title{margin:0;font-family:Prata,serif;font-weight:400;font-size:24px;line-height:120%;letter-spacing:-.01em}
 .hq__trust{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
-.hq__badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px 4px 8px;border-radius:9999px;background:#e3ece6;color:#1f5240;font-size:14px;font-weight:500;line-height:120%}
+.hq__badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:9999px;background:#e3ece6;color:#1f5240;font-size:14px;font-weight:500;line-height:120%}
 .hq__price{display:grid;gap:12px}
 .hq__lab{font-size:14px;font-weight:500;color:#55645b}
 .hq__fld{display:flex;align-items:baseline;gap:12px;padding:12px 20px;border-radius:14px;background:#f6f3ec;box-shadow:inset 0 0 0 1px #ece6d8;transition:box-shadow .2s ease}
@@ -1093,7 +1093,11 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 /* CTA: варіант B — Prata, звичайний регістр (09.12) */
 .cta{font-family:Prata,serif;font-weight:400;font-size:18px;letter-spacing:.01em;text-transform:none}
 .hcta{font-size:16px !important}
-@media (max-width:600px){.cta{font-size:16px}}
+.mcard__cta{font-family:Prata,serif;font-weight:400;font-size:18px;letter-spacing:.01em;text-transform:none}
+@media (max-width:600px){.cta,.mcard__cta{font-size:16px}}
+
+/* Section titles in one line (09.12): every h2 except How it works and the final CTA */
+@media (min-width:961px){.h2:not(.how__title):not(#h-book){white-space:nowrap}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can expats get a mortgage in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With a UAE residence visa you can borrow up to 80% of the price of a first home under AED 5M, for up to 25 years. Banks check your salary, employer and existing debts."}}, {"@type": "Question", "name": "How much down payment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "20% for a first home up to AED 5M, 30% above that, and 35–40% for a second property. Non-residents usually put down 40–50%, depending on the bank."}}, {"@type": "Question", "name": "What fees do I pay on top?", "acceptedAnswer": {"@type": "Answer", "text": "4% DLD transfer fee, 0.25% of the loan + AED 290 for mortgage registration, AED 2,500–3,500 valuation, up to 1% bank arrangement fee, plus trustee and agent fees. We show the exact total before you sign."}}, {"@type": "Question", "name": "How long does pre-approval take?", "acceptedAnswer": {"@type": "Answer", "text": "About 7 days once your documents are in. From the first call to the keys usually takes 3–6 weeks."}}, {"@type": "Question", "name": "Do I pay for your service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free for UAE residents: the call, the bank comparison and the paperwork."}}]}</script>
 </head>
@@ -1117,7 +1121,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
     <a href="#about" class="nl" style="padding: 0 16px; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase">Partners</a>
   </nav>
   <div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px">
-    <a href="#" class="wa" aria-label="Chat on WhatsApp" style="position: relative; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%"><svg class="wa-line" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><svg class="wa-color" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2z"></path><path fill="#ffffff" d="M8.6 7.1c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.5-.3.7-1.5 1.4-2.1 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5z"></path></svg></a>
+    <a href="https://wa.me/971542449656" target="_blank" rel="noopener" class="wa" aria-label="Chat on WhatsApp" style="position: relative; display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%"><svg class="wa-line" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"></path></svg><svg class="wa-color" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.2a9.7 9.7 0 0 0-8.4 14.6L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2z"></path><path fill="#ffffff" d="M8.6 7.1c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.8.9c.3.1.4.2.5.3.1.2.1.8-.2 1.5-.3.7-1.5 1.4-2.1 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.8-.7-3.1-1.3-5.1-4.5-5.3-4.7-.2-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5z"></path></svg></a>
     <a href="#" class="cta hcta" style="background: #efe3c7; color: #002c1f">Get pre-approval <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
     <button type="button" class="round hdr__burger" id="menuBtn" aria-expanded="false" aria-controls="mMenu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="hdr__b1" d="M4 9h16"></path><path class="hdr__b2" d="M4 15h16"></path></svg></button>
   </div>
@@ -1147,7 +1151,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
   <div class="hcopy" style="position: absolute; left: 59px; bottom: 60px; width: 777px; display: flex; flex-direction: column; gap: 24px">
     <div class="hero__tagrow" style="position: relative; display: flex; align-items: center">
       <span aria-hidden="true" class="l-ln hero__ln" style="position: absolute; left: -59px; top: 50%; width: 300vw; height: 1px; background: rgba(239,227,199,0.45); animation-delay: 100ms"></span>
-      <span class="l-up wv tag" data-wv-delay="1300" style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 16px; border-radius: 100px; font-size: 12px; font-weight: 500; line-height: 100%; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; animation-delay: 600ms"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6"></path></svg>Free for UAE residents</span>
+      <span class="l-up wv tag" data-wv-delay="1300" style="position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 30px; padding: 0 calc(20px - 0.08em) 0 20px; border-radius: 100px; font-size: 12px; font-weight: 500; line-height: 100%; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; animation-delay: 600ms">Free for UAE residents</span>
     </div>
     <h1 class="l-wd" style="margin: 0; font-family: Prata, 'Times New Roman', Georgia, serif; font-weight: 400; font-size: 58px; line-height: 100%; letter-spacing: -1.41px; color: #efe3c7; width: 777px"><span class="w" style="animation-delay: 350ms">Mortgage</span> <span class="w" style="animation-delay: 390ms">broker</span> <span class="w" style="animation-delay: 430ms">in</span> <span class="w" style="animation-delay: 470ms">Dubai:</span><br><span class="h-soft--photo"><span class="w" style="animation-delay: 510ms">know</span> <span class="w" style="animation-delay: 550ms">your</span> <span class="w" style="animation-delay: 610ms">full</span> <span class="w" style="animation-delay: 650ms">cost</span> <span class="w" style="animation-delay: 690ms">upfront</span></span></h1>
     <p class="l-up hero__lead" style="margin: 0; max-width: 520px; font-size: 18px; line-height: 150%; color: #efe3c7; animation-delay: 900ms">We compare UAE banks for you, show the full cash you need on day one and handle the paperwork until the keys are yours.</p>
@@ -1157,7 +1161,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
     <div class="hq__head">
       <h2 class="hq__title">Calculate your monthly repayment</h2>
       <ul class="hq__trust hq__d" aria-label="What it takes">
-        <li class="hq__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>Free</li><li class="hq__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>No credit check</li><li class="hq__badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg>No documents</li>
+        <li class="hq__badge">Free</li><li class="hq__badge">No credit check</li><li class="hq__badge">No documents</li>
       </ul>
     </div>
     <div class="hq__price">
@@ -1198,11 +1202,11 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
   <div style="max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px">
     <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
       <span class="rv wv tag">About</span>
-      <h2 id="h-about" class="h2 wd h2--about" style="margin: 0 auto; max-width: 900px; font-family: Prata, serif; font-weight: 400; font-size: 40px; line-height: 104%; letter-spacing: -0.02em"><span class="w">From</span> <span class="w">discovery</span> <span class="w">to</span> <span class="w">disbursal,</span> <span class="w">we</span> <span class="w">turn</span><br class="br-d"> <span class="h-soft"><span class="w">home</span> <span class="w">buying</span> <span class="w">into</span> <span class="w">a</span> <span class="w">guided</span> <span class="w">experience.</span></span></h2>
+      <h2 id="h-about" class="h2 wd h2--about" style="margin: 0 auto; max-width: 900px; font-family: Prata, serif; font-weight: 400; font-size: 40px; line-height: 104%; letter-spacing: -0.02em"><span class="w">From</span> <span class="w">discovery</span> <span class="w">to</span> <span class="w">disbursal,</span> <span class="h-soft"><span class="w">fully</span> <span class="w">guided</span></span></h2>
     </div>
     <div style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px; padding-top: 32px">
       <span aria-hidden="true" class="ln" style="position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 1px; background: #ddd5c2"></span>
-      <p class="rv" style="margin: 0 auto; max-width: 720px; font-size: 18px; line-height: 150%; color: #55645b">Advisors and legal specialists in one team, so every document, call and decision is clear. You focus on the home - we orchestrate the rest.</p>
+      <p class="rv" style="margin: 0 auto; max-width: 720px; font-size: 18px; line-height: 150%; color: #55645b">Advisors and legal specialists in one team, so every step is clear.<br class="br-d"> You focus on the home, we handle the rest.</p>
       <a href="#" class="cta rv" style="background: #002c1f; color: #efe3c7">More about us <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
     </div>
     <div id="stats" class="g4 st-pre" style="margin-top: 8px; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 24px"><div class="stx-i rg2" style="--d: 0.0s; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
@@ -1238,7 +1242,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
   <div style="max-width: 1380px; margin: 0 auto">
     <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px">
       <span class="rv wv tag">Mortgages</span>
-      <h2 id="h-mort" class="h2 wd" style="margin: 0; font-family: Prata, serif; font-weight: 400; font-size: 40px; line-height: 104%; letter-spacing: -0.02em; color: #fffdf8"><span class="w">Mortgage</span> <span class="w">solutions</span> <span class="w">for</span><br><span class="h-soft--dark"><span class="w">every</span> <span class="w">buyer</span></span></h2>
+      <h2 id="h-mort" class="h2 wd" style="margin: 0; font-family: Prata, serif; font-weight: 400; font-size: 40px; line-height: 104%; letter-spacing: -0.02em; color: #fffdf8"><span class="w">Mortgage</span> <span class="w">solutions</span> <span class="w">for</span> <span class="h-soft--dark"><span class="w">every</span> <span class="w">buyer</span></span></h2>
     </div>
     <div class="mort__mid">
       <span aria-hidden="true" class="ln mort__line"></span>
@@ -1302,7 +1306,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
       </div>
       <div class="hw__deck">
         <article class="hw-card" data-i="0" style="--hw-z:0;--hw-r:-5deg"><div class="hw-sc hw-sc--call"><div class="hw-pn"><div class="hw-ava"><img src="images/nazar.jpg" alt="" loading="lazy"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48"/></svg></div><div class="hw-who"><b>Nazar</b><span>Lenty advisor</span></div><div class="hw-stat"><span class="hw-calling">Calling…</span><span class="hw-live"><span class="hw-wave"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i></span><span class="hw-tm">00:00</span></span></div></div></div><div class="hw-card__b"><span class="hw-card__when">A few days</span><h3 class="hw-card__name">Discovery call</h3><p class="hw-card__text">A free call about your goals, residency and income. You learn how much you can borrow, with no documents needed.</p></div></article>
-        <article class="hw-card" data-i="1" style="--hw-z:1;--hw-r:3deg" aria-hidden="true"><div class="hw-sc hw-sc--bank"><div class="hw-cnt"><b></b> banks compared</div><div class="hw-bk" style="--k:0"><img src="images/banks/fab.png" alt="FAB" loading="lazy"><span>3.75%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div><div class="hw-bk" style="--k:1"><img src="images/banks/mashreq.png" alt="Mashreq" loading="lazy"><span>3.89%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div><div class="hw-bk" style="--k:2"><img src="images/banks/adib.png" alt="ADIB" loading="lazy"><span>3.99%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div></div><div class="hw-card__b"><span class="hw-card__when">A few days</span><h3 class="hw-card__name">Bank matching</h3><p class="hw-card__text">We compare 18 UAE banks on full cost and shortlist the three that fit you best.</p></div></article>
+        <article class="hw-card" data-i="1" style="--hw-z:1;--hw-r:3deg" aria-hidden="true"><div class="hw-sc hw-sc--bank"><div class="hw-cnt"><b></b> banks compared</div><div class="hw-bk" style="--k:0"><img src="images/banks/fab.png" alt="FAB" loading="lazy"><span>3.75%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div><div class="hw-bk" style="--k:1"><img src="images/banks/mashreq.png" alt="Mashreq" loading="lazy"><span>3.89%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div><div class="hw-bk" style="--k:2"><img src="images/banks/adib.png" alt="ADIB" loading="lazy"><span>3.99%</span><em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></em></div></div><div class="hw-card__b"><span class="hw-card__when">A few days</span><h3 class="hw-card__name">Bank matching</h3><p class="hw-card__text">We compare 20+ UAE banks on full cost and shortlist the three that fit you best.</p></div></article>
         <article class="hw-card" data-i="2" style="--hw-z:2;--hw-r:-2deg" aria-hidden="true"><div class="hw-sc hw-sc--appr"><div class="hw-doc"><small>Pre-approved up to</small><strong>AED 1,900,000</strong><span class="hw-ln" style="width:90%;--k:0"></span><span class="hw-ln" style="width:70%;--k:1"></span><span class="hw-ln" style="width:80%;--k:2"></span><span class="hw-ln" style="width:50%;--k:3"></span><span class="hw-stamp">Approved</span></div></div><div class="hw-card__b"><span class="hw-card__when">About 7 days</span><h3 class="hw-card__name">Pre‑approval</h3><p class="hw-card__text">We prepare your file to the bank’s rules and apply where approval is most likely.</p></div></article>
         <article class="hw-card" data-i="3" style="--hw-z:3;--hw-r:0deg" aria-hidden="true"><div class="hw-sc hw-sc--keys"><div class="hw-k4"><ol class="hw-flow"><li style="--k:0"><span class="hw-fd"></span>Valuation</li><li style="--k:1"><span class="hw-fd"></span>Final offer</li><li style="--k:2"><span class="hw-fd"></span>Transfer</li></ol><div class="hw-tag4"><svg viewBox="0 0 100 100"><circle class="hw-rg" cx="50" cy="50" r="48"/><g><circle cx="34" cy="50" r="12"/><path d="M46 50h32M68 50v9M76 50v7"/></g></svg><b>Welcome home</b></div></div></div><div class="hw-card__b"><span class="hw-card__when">Weeks 3–6</span><h3 class="hw-card__name">Keys</h3><p class="hw-card__text">Valuation, final offer and transfer at the trustee office. We stay with you until the keys are yours.</p></div></article>
       </div>
@@ -1314,7 +1318,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 <section id="calculator" aria-labelledby="h-calc" class="calc">
   <div class="calc__top">
     <span class="rv calc__tag wv tag">Calculator</span>
-    <h2 id="h-calc" class="h2 wd calc__title"><span class="w">Run</span> <span class="w">your</span> <span class="w">numbers</span> <span class="w">first</span> <span class="w">before</span><br class="br-d"> <span class="h-soft"><span class="w">you</span> <span class="w">talk</span> <span class="w">to</span> <span class="w">a</span> <span class="w">bank</span></span></h2>
+    <h2 id="h-calc" class="h2 wd calc__title"><span class="w">Run</span> <span class="w">your</span> <span class="w">numbers</span> <span class="h-soft"><span class="w">before</span> <span class="w">you</span> <span class="w">talk</span> <span class="w">to</span> <span class="w">a</span> <span class="w">bank</span></span></h2>
   </div>
   <div class="calc__mid">
     <span aria-hidden="true" class="ln calc__line"></span>
@@ -1352,9 +1356,9 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
         <span class="calc__fld"><input id="cHome" class="calc__in" inputmode="numeric" autocomplete="off" enterkeyhint="done" value="1,000,000"></span>
         <div class="calc__presets" role="group" aria-label="Quick prices">
           <button type="button" class="calc__chip calc__chip--sm is-on" data-price="1000000" aria-pressed="true">1M</button>
+          <button type="button" class="calc__chip calc__chip--sm" data-price="1500000" aria-pressed="false">1.5M</button>
           <button type="button" class="calc__chip calc__chip--sm" data-price="2000000" aria-pressed="false">2M</button>
-          <button type="button" class="calc__chip calc__chip--sm" data-price="3000000" aria-pressed="false">3M</button>
-          <button type="button" class="calc__chip calc__chip--sm" data-price="5000000" aria-pressed="false">5M</button>
+          <button type="button" class="calc__chip calc__chip--sm" data-price="2500000" aria-pressed="false">2.5M</button>
         </div>
       </div>
       <div class="calc__f" data-show="borrow">
@@ -1524,7 +1528,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 <section id="advisors" aria-labelledby="h-adv" class="adv">
   <div class="adv__top">
     <span class="rv adv__tag wv tag">Your advisors</span>
-    <h2 id="h-adv" class="h2 wd adv__title"><span class="w">Meet</span> <span class="w">your</span> <span class="w">mortgage</span> <span class="w">advisors</span><br><span class="h-soft"><span class="w">in</span> <span class="w">Dubai</span></span></h2>
+    <h2 id="h-adv" class="h2 wd adv__title"><span class="w">Meet</span> <span class="w">your</span> <span class="w">mortgage</span> <span class="w">advisors</span> <span class="h-soft"><span class="w">in</span> <span class="w">Dubai</span></span></h2>
   </div>
   <div class="adv__mid">
     <span aria-hidden="true" class="ln adv__line"></span>
@@ -1707,7 +1711,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
     <div>
       <div class="vs__top">
         <span class="rv vs__tag wv tag">Why a broker</span>
-        <h2 id="h-broker" class="h2 wd vs__title"><span class="w">Broker</span> <span class="w">or</span> <span class="w">your</span> <span class="w">bank?</span><br><span class="h-soft"><span class="w">One</span> <span class="w">file,</span> <span class="w">two</span> <span class="w">different</span> <span class="w">answers</span></span></h2>
+        <h2 id="h-broker" class="h2 wd vs__title"><span class="w">Broker</span> <span class="w">or</span> <span class="w">your</span> <span class="w">bank?</span> <span class="h-soft"><span class="w">One</span> <span class="w">file,</span> <span class="w">two</span> <span class="w">answers</span></span></h2>
       </div>
       <div class="vs__mid" style="margin-top: 32px">
         <span aria-hidden="true" class="ln vs__line"></span>
@@ -1790,7 +1794,7 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
   </div>
   <div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 32px 32px 0; text-align: center">
     <span aria-hidden="true" class="ln" style="position: absolute; top: 0; left: 0; right: 0; height: 1px; background: #6b6355"></span>
-    <p class="rv" style="margin: 0 auto; max-width: 720px; font-size: 18px; line-height: 150%; color: #d6ccb4">A named advisor compares 18 UAE banks and shows your full upfront cost<br class="br-d"> before you commit.</p>
+    <p class="rv" style="margin: 0 auto; max-width: 720px; font-size: 18px; line-height: 150%; color: #d6ccb4">A named advisor compares 20+ UAE banks and shows your full upfront cost<br class="br-d"> before you commit.</p>
     <a href="#" class="cta rv" style="background: #efe3c7; color: #002c1f">Book a call <span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span></a>
   </div>
 </section>
