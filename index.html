@@ -1106,11 +1106,11 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 @media (hover:hover){.faq__wa:hover{background:#1f5240;border-color:transparent;box-shadow:none}}
 .rvw__go,.adv__go,.faq__wa{transition:background .45s cubic-bezier(.65,0,.35,1)}
 
-/* How it works (09.12): the deck plays in a loop, the section is no longer pinned to the scroll */
-.hw--js{height:auto}
-.hw--js .hw__pin{position:relative;height:auto;min-height:0;overflow:visible;padding-top:80px;padding-bottom:80px}
-@media (max-width:960px){.hw--js .hw__pin{padding-top:72px;padding-bottom:72px}}
-@media (max-width:600px){.hw--js .hw__pin{padding-top:60px;padding-bottom:60px}}
+/* How it works (09.12, v2): pinned to the scroll again — every ~70svh of scroll deals the next card */
+.hw--js{height:calc(100svh + 280svh)}
+.hw--js .hw__pin{position:sticky;top:0;height:100svh;min-height:680px;overflow:hidden}
+@media (max-width:960px){.hw--js .hw__pin{min-height:0}}
+.hw__st{cursor:pointer}
 
 /* Hero calculator (09.12): no price presets; down payment, term and rate fold under one summary row */
 .hq__adj{all:unset;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 0;border-top:1px solid #ece6d8;border-bottom:1px solid #ece6d8;cursor:pointer;font-size:14px;line-height:120%;color:#55645b}
@@ -1127,6 +1127,15 @@ a:hover > .wai .wa-color,a:hover .lf-ti .wa-color,a:focus-visible .wai .wa-color
 
 /* Titles in one colour (09.12): no lighter second half in any heading */
 h1 [class*="h-soft"],.h2 [class*="h-soft"],h2 [class*="h-soft"]{color:inherit !important}
+
+/* Hero (09.12, v2): on desktop the first screen grows to fit the calculator and only pins once its
+   bottom edge is on screen, so the card is never cut, never hides under the header and never freezes half-way */
+@media (min-width:1280px){
+#top.pin,#top .herox{height:var(--hero-h,clamp(600px,100svh,860px)) !important}
+#top.pin{top:var(--hero-top,0px) !important}
+.hq{top:var(--hq-top,auto);bottom:var(--hq-bot,48px)}
+}
+@media (min-width:1280px) and (max-height:820px){.hq{gap:14px;padding:20px}.hq__amt{font-size:40px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can expats get a mortgage in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With a UAE residence visa you can borrow up to 80% of the price of a first home under AED 5M, for up to 25 years. Banks check your salary, employer and existing debts."}}, {"@type": "Question", "name": "How much down payment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "20% for a first home up to AED 5M, 30% above that, and 35–40% for a second property. Non-residents usually put down 40–50%, depending on the bank."}}, {"@type": "Question", "name": "What fees do I pay on top?", "acceptedAnswer": {"@type": "Answer", "text": "4% DLD transfer fee, 0.25% of the loan + AED 290 for mortgage registration, AED 2,500–3,500 valuation, up to 1% bank arrangement fee, plus trustee and agent fees. We show the exact total before you sign."}}, {"@type": "Question", "name": "How long does pre-approval take?", "acceptedAnswer": {"@type": "Answer", "text": "About 7 days once your documents are in. From the first call to the keys usually takes 3–6 weeks."}}, {"@type": "Question", "name": "Do I pay for your service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free for UAE residents: the call, the bank comparison and the paperwork."}}]}</script>
 </head>
@@ -1745,7 +1754,7 @@ h1 [class*="h-soft"],.h2 [class*="h-soft"],h2 [class*="h-soft"]{color:inherit !i
       </div>
       <div class="vs__mid" style="margin-top: 32px">
         <span aria-hidden="true" class="ln vs__line"></span>
-        <p class="rv vs__lead">Every UAE lender has its own rules for income, employer and valuation. Your bank shows you only one of them.</p>
+        <p class="rv vs__lead">Every UAE lender has its own rules for income, employer and valuation.<br class="br-d"> Your bank shows you only one of them.</p>
       </div>
     </div>
     <div class="vs__cols">
@@ -1997,6 +2006,21 @@ window.lentyNum = (function () {
     if (adj) adj.addEventListener('click', function () {
       var o = $('hqOpts'), open = o.hidden; o.hidden = !open; adj.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    // 09.12: the first screen is always tall enough for the card (header 76 + 32 gap above, 48 below)
+    var top = document.getElementById('top'), card = document.querySelector('.hq');
+    function fitHero() {
+      if (!top || !card) return;
+      if (innerWidth < 1280) { ['--hero-h','--hero-top','--hq-top','--hq-bot'].forEach(function (k) { top.style.removeProperty(k); }); return; }
+      var base = Math.min(Math.max(600, innerHeight), innerWidth >= 1600 ? 1080 : 860), ch = card.offsetHeight;
+      // the card sits on the bottom edge but never goes under the header; if it still does not fit, the screen grows
+      var t = Math.max(76 + 32, base - 48 - ch);
+      var h = Math.max(base, Math.ceil(t + ch + 48));
+      top.style.setProperty('--hq-top', t + 'px'); top.style.setProperty('--hq-bot', 'auto');
+      top.style.setProperty('--hero-h', h + 'px');
+      top.style.setProperty('--hero-top', Math.min(0, innerHeight - h) + 'px');
+    }
+    if ('ResizeObserver' in window && card) new ResizeObserver(fitHero).observe(card);
+    addEventListener('resize', fitHero); fitHero();
     render();
   })();
 
@@ -2011,7 +2035,7 @@ window.lentyNum = (function () {
 })();
 </script>
 <script>
-// how it works: cards are dealt onto a pile in a loop; a step or a card click jumps there
+// how it works: cards are dealt onto a pile as you scroll; a step or a card click scrolls there
 (function () {
   var sec = document.getElementById('how'); if (!sec) return;
   var cards = sec.querySelectorAll('.hw-card'), btns = sec.querySelectorAll('[data-hw-go]'), cur = -1, timer = null;
@@ -2036,29 +2060,25 @@ window.lentyNum = (function () {
       timer = setTimeout(function () { timer = setInterval(function () { t++; tm.textContent = pad(Math.floor(t / 60)) + ':' + pad(t % 60); }, 1000); }, RM ? 0 : 1700);
     }
   }
-  // 09.12: the deck plays on its own in a loop while the section is on screen; a step or a card click jumps there
-  var STEP = 4500, play = null, onScreen = false, rail = sec.querySelector('.hw__rail i');
-  function fill(n, animate) {
-    if (!rail) return;
-    rail.style.transition = 'none';
-    sec.style.setProperty('--hw-p', (n / 4).toFixed(4));
-    void rail.offsetWidth;
-    if (animate && !RM) { rail.style.transition = 'height ' + STEP + 'ms linear, width ' + STEP + 'ms linear'; sec.style.setProperty('--hw-p', ((n + 1) / 4).toFixed(4)); }
-    else sec.style.setProperty('--hw-p', ((n + 1) / 4).toFixed(4));
+  // 09.12 v2: the section is pinned; scrolling through it deals the next card, the gold rail follows the scroll
+  var rail = sec.querySelector('.hw__rail i'), raf = 0;
+  function range() { return Math.max(1, sec.offsetHeight - innerHeight); }
+  function update() {
+    raf = 0;
+    var p = Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / range()));
+    setStep(Math.min(3, Math.floor(p * 4)));
+    if (rail) rail.style.transition = 'none';
+    sec.style.setProperty('--hw-p', p.toFixed(4));
   }
-  function show(n) { setStep(n); fill(n, onScreen); }
-  function loop() { clearTimeout(play); if (!onScreen || RM) return; play = setTimeout(function () { show((cur + 1) % 4); loop(); }, STEP); }
-  function go(i) { cur = -1; show(i); loop(); }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      var v = es[0].isIntersecting;
-      if (v === onScreen) return; onScreen = v;
-      if (v) { cur = -1; show(0); loop(); } else clearTimeout(play);
-    }, { threshold: 0.35 }).observe(sec);
+  function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
+  addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', onScroll);
+  function go(i) {
+    var y = sec.getBoundingClientRect().top + scrollY + range() * (i / 4 + 0.04);
+    scrollTo({ top: Math.round(y), behavior: RM ? 'auto' : 'smooth' });
   }
   btns.forEach(function (b) { b.addEventListener('click', function () { go(+b.getAttribute('data-hw-go')); }); });
   cards.forEach(function (c) { c.addEventListener('click', function () { if (!c.classList.contains('is-on')) go(+c.getAttribute('data-i')); }); });
-  setStep(0); fill(0, false);
+  setStep(0); update();
 })();
 </script>
 <script>
