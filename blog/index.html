@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('wv-js')</script>
+<script>/* blog hero intro: hide until the thread opens the photo; safety net after 4s */(function(){var d=document.documentElement;if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('bh-pre');setTimeout(function(){if(!d.classList.contains('bh-go'))d.classList.remove('bh-pre')},4000)})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guides &amp; Insights — Lenty mortgage blog in Dubai</title>
 <meta name="description" content="Expert insights on mortgages, costs and buying property in the UAE, written by Lenty advisors from real client cases.">
@@ -1337,6 +1338,35 @@ legend.pa__lab{margin-bottom:8px}
 .bl-hero .bl__lead{color:#d6ccb4}
 @media (max-width:680px){.bl-hero{padding-bottom:40px}}
 @media (max-width:600px){.bl-hero{padding-top:64px}}
+/* blog hero motion (10.12): thread opens the photo, slow zoom, depth on scroll */
+.bl-hero .bl__title .w{display:inline-block}
+.bl-hero__ph img{position:absolute;left:0;top:-20%;height:120%;transform-origin:50% 60%}
+.bl-hero.is-live .bl-hero__ph img{animation:bhZoom 8s cubic-bezier(.22,1,.36,1) both}
+@keyframes bhZoom{from{scale:1.12}to{scale:1}}
+html.bh-pre .bl-hero{background:#f4efe3}
+html.bh-pre .bl-hero__ph{clip-path:inset(var(--ly,70%) 0 var(--lb,30%) 0)}
+html.bh-pre .bl-hero__ph img{scale:1.12}
+html.bh-pre .bl-hero .bl__line{transform:scaleX(0);transform-origin:left center;background:#1f5240}
+html.bh-pre .hdr{opacity:0}
+html.bh-pre .bl-hero .bl__bc,html.bh-pre .bl-hero .bl__tag,html.bh-pre .bl-hero .bl__lead{opacity:0;transform:translateY(12px)}
+html.bh-pre .bl-hero .bl__title .w{opacity:0;transform:translateY(60%)}
+html.bh-go .bl-hero__ph{clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1) .45s}
+html.bh-go .bl-hero .bl__line{transform:scaleX(1);background:#6b6355;transition:transform .7s cubic-bezier(.65,0,.35,1),background-color .6s ease .7s}
+html.bh-go .hdr{opacity:1;transition:opacity .6s ease .9s}
+html.bh-go .bl-hero .bl__bc{opacity:1;transform:none;transition:opacity .6s ease .9s,transform .8s cubic-bezier(.22,1,.36,1) .9s}
+html.bh-go .bl-hero .bl__tag{opacity:1;transform:none;transition:opacity .5s ease .8s,transform .8s cubic-bezier(.22,1,.36,1) .8s,color .8s ease}
+html.bh-go .bl-hero .bl__title .w{opacity:1;transform:none;transition:opacity .9s ease var(--bh-d,1s),transform 1s cubic-bezier(.22,1,.36,1) var(--bh-d,1s)}
+html.bh-go .bl-hero .bl__lead{opacity:1;transform:none;transition:opacity .7s ease 1.3s,transform .9s cubic-bezier(.22,1,.36,1) 1.3s}
+@supports (animation-timeline:scroll()){
+@media (prefers-reduced-motion:no-preference){
+.bl-hero__ph img{animation:bhPar linear both;animation-timeline:scroll(root);animation-range:0px 480px}
+.bl-hero.is-live .bl-hero__ph img{animation:bhZoom 8s cubic-bezier(.22,1,.36,1) both,bhPar linear both;animation-timeline:auto,scroll(root);animation-range:normal,0px 480px}
+.bl-hero__ph::before{content:"";position:absolute;inset:0;z-index:1;background:#000000;opacity:0;animation:bhDim linear both;animation-timeline:scroll(root);animation-range:0px 480px}
+.bl-hero__c{animation:bhOut linear both;animation-timeline:scroll(root);animation-range:0px 420px}
+}}
+@keyframes bhPar{to{translate:0 16%}}
+@keyframes bhDim{to{opacity:.45}}
+@keyframes bhOut{to{opacity:0;translate:0 -48px}}
 </style>
 </head>
 <body>
@@ -1379,6 +1409,7 @@ legend.pa__lab{margin-bottom:8px}
 <section class="bl" aria-labelledby="h-blog">
   <div class="bl-hero">
   <div class="bl-hero__ph" aria-hidden="true"><img src="../images/hero.jpg" alt="" width="2048" height="992" fetchpriority="high"></div>
+  <div class="bl-hero__c">
 <nav aria-label="Breadcrumb" class="bl__bc">
   <ol>
     <li><a href="../index.html">Home</a></li>
@@ -1387,12 +1418,13 @@ legend.pa__lab{margin-bottom:8px}
   </ol>
 </nav>
   <div class="bl__top">
-    <span class="rv bl__tag wv tag">Blog</span>
-    <h1 id="h-blog" class="h2 wd bl__title"><span class="w">Guides</span> <span class="w">&amp;</span> <span class="w">Insights</span></h1>
+    <span class="bl__tag wv tag" data-wv-delay="1000">Blog</span>
+    <h1 id="h-blog" class="h2 bl__title"><span class="w">Guides</span> <span class="w">&amp;</span> <span class="w">Insights</span></h1>
   </div>
   <div class="bl__mid">
-    <span aria-hidden="true" class="ln bl__line"></span>
-    <p class="rv bl__lead">Practical insights on buying property, mortgages, costs and navigating the UAE real estate market.</p>
+    <span aria-hidden="true" class="bl__line"></span>
+    <p class="bl__lead">Practical insights on buying property, mortgages, costs and navigating the UAE real estate market.</p>
+  </div>
   </div>
   </div>
   <div class="bl__in">
@@ -1476,6 +1508,30 @@ legend.pa__lab{margin-bottom:8px}
 </footer>
 </div>
 </div>
+<script>
+/* blog hero intro: thread draws, photo opens up and down from it, then badge, title words, lead */
+(function () {
+  var d = document.documentElement, h = document.querySelector('.bl-hero');
+  if (!h || !d.classList.contains('bh-pre')) { if (h) h.classList.add('is-live'); return; }
+  var ln = h.querySelector('.bl__line'), img = h.querySelector('.bl-hero__ph img'), tag = h.querySelector('.bl__tag');
+  var set = function () {
+    var y = ln.getBoundingClientRect().top - h.getBoundingClientRect().top;
+    h.style.setProperty('--ly', y + 'px'); h.style.setProperty('--lb', (h.offsetHeight - y - 1) + 'px');
+  };
+  set();
+  h.querySelectorAll('.bl__title .w').forEach(function (w, i) { w.style.setProperty('--bh-d', (1 + i * 0.045).toFixed(3) + 's'); });
+  var started = false;
+  var go = function () {
+    if (started) return; started = true;
+    set(); void h.offsetHeight;
+    d.classList.add('bh-go');
+    setTimeout(function () { h.classList.add('is-live'); }, 450);
+    setTimeout(function () { if (tag) tag.classList.add('is-filled'); }, 950);
+  };
+  if (img.complete) requestAnimationFrame(function () { requestAnimationFrame(go); });
+  else { img.addEventListener('load', go); img.addEventListener('error', go); setTimeout(go, 900); }
+})();
+</script>
 <script>
 /* Wave fill: each .wv badge fills once, when it is fully on screen */
 (function () {
