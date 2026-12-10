@@ -1327,7 +1327,7 @@ legend.pa__lab{margin-bottom:8px}
 .hdr--light .round,.hdr--light .wa{border-color:#ddd5c2;background:#fffdf8}
 @media (prefers-reduced-motion:reduce){.bl-card,.bl-card__ph img,.bl-card__go{transition:none}}
 /* secondary-page hero: narrow photo band with title, line and lead (10.12) */
-.bl-hero{position:relative;isolation:isolate;padding:76px 0 56px;background:#141310;color:#efe3c7}
+.bl-hero{position:relative;isolation:isolate;padding:76px 0 48px;background:#141310;color:#efe3c7}
 .bl-hero__ph{position:absolute;inset:0;z-index:-1;overflow:hidden}
 .bl-hero__ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;filter:saturate(.82)}
 .bl-hero__ph::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 55% 50% at 50% 50%,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 100%),rgba(0,0,0,.6)}
@@ -1388,7 +1388,7 @@ html.bh-go .bl-hero .bl-q{opacity:1;transform:none;transition:opacity .7s ease 1
 .bl__empty[hidden]{display:none}
 .bl__empty-t{margin:0;font-family:Prata,serif;font-size:24px;line-height:120%;color:#002c1f}
 a.bl__link{text-decoration:none}
-.bl-hero .bl-q{margin-top:8px;box-shadow:none}
+.bl-hero .bl-q{margin-top:16px;box-shadow:none}
 .bl-hero .bl-q:focus-within{box-shadow:0 0 0 4px rgba(239,227,199,.28)}
 @media (max-width:680px){
 .bl__tabs{justify-content:flex-start;align-self:stretch}
@@ -1421,6 +1421,11 @@ a.bl__link{text-decoration:none}
 .ask__n{margin:-8px 0 0;font-size:13px;line-height:140%;color:#55645b}
 @media (max-width:600px){.ask{right:16px;bottom:16px}.ask__btn{width:56px;height:56px}.ask__ic{width:56px;height:56px}.ask.is-open .ask__btn{width:56px}.ask__p{position:fixed;left:8px;right:8px;bottom:84px;width:auto;max-height:calc(100svh - 120px);overflow:auto}}
 @media (prefers-reduced-motion:reduce){.ask__s{animation:none;opacity:1;transform:none}.ask,.ask__btn,.ask__t,.ask__p{transition:none}}
+/* compact hero (10.12): text group tight (title · line · lead), search as a second group */
+.bl-hero .bl__top{padding:24px 32px 20px;gap:12px}
+.bl-hero .bl__mid{padding-top:20px;gap:24px}
+@media (min-width:961px){.bl-hero .bl__lead{max-width:880px}}
+@media (max-width:680px){.bl-hero{padding-bottom:32px}.bl-hero .bl__top{padding:20px 20px 16px}.bl-hero .bl__mid{padding:16px 20px 0;gap:20px}.bl-hero .bl-q{margin-top:8px}}
 </style>
 </head>
 <body>
