@@ -1268,6 +1268,33 @@ legend.pa__lab{margin-bottom:8px}
 .pa .pa__send{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.pa__bg,.pa__card,.pa__ic,.pa__ic path{transition:none;animation:none;stroke-dashoffset:0}}
+/* Ask Lenty — sticky assistant button (all pages) */
+.ask{position:fixed;right:24px;bottom:24px;z-index:45;font-family:Fixel,system-ui,sans-serif;color:#002c1f;transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1)}
+.ld-on .ask,.ask.is-hidden{opacity:0;transform:translateY(16px);pointer-events:none}
+.ask__btn{position:relative;display:block;width:64px;height:64px;padding:0;border:0;border-radius:100px;background:#002c1f;color:#efe3c7;overflow:hidden;cursor:pointer;box-shadow:0 16px 40px -12px rgba(0,0,0,.35);transition:width .5s cubic-bezier(.65,0,.35,1),background .45s cubic-bezier(.65,0,.35,1)}
+.ask__ic{position:absolute;left:0;top:0;width:64px;height:64px;display:grid;place-items:center}
+.ask__t{position:absolute;left:60px;top:0;height:64px;display:flex;align-items:center;font-family:Prata,serif;font-size:18px;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:opacity .25s,transform .45s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.ask__btn:hover{width:184px;background:#1f5240}.ask__btn:hover .ask__t{opacity:1;transform:none;transition-delay:.15s}}
+.ask__btn:focus-visible{width:184px;background:#1f5240;outline:2px solid #c2a15b;outline-offset:3px}.ask__btn:focus-visible .ask__t{opacity:1;transform:none}
+.ask.is-open .ask__btn{width:64px;background:#1f5240}.ask.is-open .ask__t{opacity:0}
+@keyframes askTw{0%,100%{transform:scale(.55) rotate(0);opacity:.55}50%{transform:scale(1) rotate(90deg);opacity:1}}
+.ask__s{transform-origin:center;transform-box:fill-box;animation:askTw 2.4s cubic-bezier(.65,0,.35,1) infinite}.ask__s--2{animation-delay:.8s}.ask__s--3{animation-delay:1.6s}
+.ask__p{position:absolute;right:0;bottom:80px;width:380px;display:grid;gap:16px;padding:24px;border-radius:24px;background:#fffdf8;box-shadow:0 32px 64px -24px rgba(0,0,0,.4);opacity:0;visibility:hidden;transform:translateY(12px);transform-origin:bottom right;transition:opacity .25s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s}
+.ask.is-open .ask__p{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s}
+.ask__hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ask__h{margin:0;font-family:Prata,serif;font-weight:400;font-size:24px;line-height:120%}
+.ask__d{margin:8px 0 0;font-size:14px;line-height:140%;color:#55645b}
+.ask__x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#ece6d8;color:#002c1f;display:grid;place-items:center;cursor:pointer}
+.ask__qs{display:grid;gap:8px}
+.ask__q{display:block;padding:12px 16px;border:1px solid #ddd5c2;border-radius:16px;color:#002c1f;font-size:15px;line-height:130%;text-decoration:none;transition:border-color .3s}
+.ask__q:hover{border-color:#002c1f}
+.ask__f{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:8px}
+.ask__in{min-width:0;height:48px;padding:0 20px;border:1px solid #ddd5c2;border-radius:100px;background:#fffdf8;color:#002c1f;font:inherit;font-size:16px;outline:none}
+.ask__in:focus{border-color:#002c1f}
+.ask__go{width:48px;height:48px;border:0;border-radius:50%;background:#002c1f;color:#efe3c7;display:grid;place-items:center;cursor:pointer;transition:background .45s}.ask__go:hover{background:#1f5240}
+.ask__n{margin:-8px 0 0;font-size:13px;line-height:140%;color:#55645b}
+@media (max-width:600px){.ask{right:16px;bottom:16px}.ask__btn{width:56px;height:56px}.ask__ic{width:56px;height:56px}.ask.is-open .ask__btn{width:56px}.ask__p{position:fixed;left:8px;right:8px;bottom:84px;width:auto;max-height:calc(100svh - 120px);overflow:auto}}
+@media (prefers-reduced-motion:reduce){.ask__s{animation:none;opacity:1;transform:none}.ask,.ask__btn,.ask__t,.ask__p{transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can expats get a mortgage in Dubai?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With a UAE residence visa you can borrow up to 80% of the price of a first home under AED 5M, for up to 25 years. Banks check your salary, employer and existing debts."}}, {"@type": "Question", "name": "How much down payment do I need?", "acceptedAnswer": {"@type": "Answer", "text": "20% for a first home up to AED 5M, 30% above that, and 35–40% for a second property. Non-residents usually put down 40–50%, depending on the bank."}}, {"@type": "Question", "name": "What fees do I pay on top?", "acceptedAnswer": {"@type": "Answer", "text": "4% DLD transfer fee, 0.25% of the loan + AED 290 for mortgage registration, AED 2,500–3,500 valuation, up to 1% bank arrangement fee, plus trustee and agent fees. We show the exact total before you sign."}}, {"@type": "Question", "name": "How long does pre-approval take?", "acceptedAnswer": {"@type": "Answer", "text": "About 7 days once your documents are in. From the first call to the keys usually takes 3–6 weeks."}}, {"@type": "Question", "name": "Do I pay for your service?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is free for UAE residents: the call, the bank comparison and the paperwork."}}]}</script>
 </head>
@@ -2789,6 +2816,65 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
     render(shown, Math.round(shown * 100));
     if (shown < 1) requestAnimationFrame(frame); else setTimeout(split, 450);
   })(t0);
+})();
+</script>
+<!-- Ask Lenty — sticky assistant button -->
+<div class="ask" id="ask">
+  <div class="ask__p" id="askPanel" role="dialog" aria-modal="false" aria-labelledby="askTitle" hidden>
+    <div class="ask__hd">
+      <div><h2 class="ask__h" id="askTitle">Ask Lenty</h2><p class="ask__d">Quick answers to common questions, or ask an advisor directly.</p></div>
+      <button type="button" class="ask__x" id="askClose" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </div>
+    <div class="ask__qs">
+      <a class="ask__q" href="#faq" data-faq="1">How much down payment do I need?</a>
+      <a class="ask__q" href="#faq" data-faq="2">What fees do I pay on top?</a>
+      <a class="ask__q" href="#faq" data-faq="3">How long does pre-approval take?</a>
+    </div>
+    <form class="ask__f" id="askForm">
+      <label for="askIn" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your question</label>
+      <input class="ask__in" id="askIn" type="text" placeholder="Type your question" autocomplete="off">
+      <button type="submit" class="ask__go" aria-label="Send to an advisor on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg></button>
+    </form>
+    <p class="ask__n">Your question goes to an advisor on WhatsApp.</p>
+  </div>
+  <button type="button" class="ask__btn" id="askBtn" aria-expanded="false" aria-controls="askPanel" aria-label="Ask Lenty">
+    <span class="ask__ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 32 32" fill="#c2a15b"><path class="ask__s" d="M14 4l2.2 5.8L22 12l-5.8 2.2L14 20l-2.2-5.8L6 12l5.8-2.2z"></path><path class="ask__s ask__s--2" d="M24 17l1.1 2.9L28 21l-2.9 1.1L24 25l-1.1-2.9L20 21l2.9-1.1z"></path><path class="ask__s ask__s--3" d="M9 22l.8 2.2L12 25l-2.2.8L9 28l-.8-2.2L6 25l2.2-.8z"></path></svg></span>
+    <span class="ask__t" aria-hidden="true">Ask Lenty</span>
+  </button>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('ask'); if (!root) return;
+  var btn = document.getElementById('askBtn'), panel = document.getElementById('askPanel'), input = document.getElementById('askIn');
+  var t;
+  function open() { clearTimeout(t); panel.hidden = false; requestAnimationFrame(function () { root.classList.add('is-open'); }); btn.setAttribute('aria-expanded', 'true'); setTimeout(function () { input.focus({ preventScroll: true }); }, 200); }
+  function close(back) { root.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); t = setTimeout(function () { panel.hidden = true; }, 450); if (back) btn.focus(); }
+  btn.addEventListener('click', function () { root.classList.contains('is-open') ? close(true) : open(); });
+  document.getElementById('askClose').addEventListener('click', function () { close(true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('is-open')) close(true); });
+  document.addEventListener('click', function (e) { if (root.classList.contains('is-open') && !root.contains(e.target)) close(false); });
+  document.getElementById('askForm').addEventListener('submit', function (e) {
+    e.preventDefault(); var q = input.value.trim();
+    window.open('https://wa.me/971542449656' + (q ? '?text=' + encodeURIComponent(q) : ''), '_blank', 'noopener');
+    input.value = ''; close(false);
+  });
+  root.querySelectorAll('[data-faq]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var faq = document.getElementById('faq'); if (!faq) return;
+      e.preventDefault(); close(false);
+      var item = faq.querySelectorAll('details.faq__item')[+a.getAttribute('data-faq')];
+      if (item) item.open = true;
+      (item || faq).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+  var sticky = document.getElementById('calcSticky'), hero = document.querySelector('section#top'), phone = matchMedia('(max-width: 600px)');
+  var sync = function () {
+    var calcOn = sticky && sticky.classList.contains('is-on') && getComputedStyle(sticky).display !== 'none';
+    var onHero = phone.matches && hero && scrollY < hero.offsetHeight * 0.6;
+    root.classList.toggle('is-hidden', !!(calcOn || onHero) && !root.classList.contains('is-open'));
+  };
+  if (sticky && 'MutationObserver' in window) new MutationObserver(sync).observe(sticky, { attributes: true, attributeFilter: ['class'] });
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
 })();
 </script>
 </body>
