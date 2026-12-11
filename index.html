@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.classList.add('wv-js')</script>
-<script>(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('ld-on','ld-hide-copy');setTimeout(function(){if(h.classList.contains('ld-on')&&!h.classList.contains('ld-live'))h.classList.remove('ld-on','ld-hide-copy')},8000)})(document.documentElement)</script>
+<script>/* the number loader plays only on the first visit to the home page in a session; coming back from another page of the site (link, back button, reload) opens the home page with the same page transition as every other page */(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var seen=false,ref=false;try{seen=sessionStorage.getItem('lenty-home')==='1';sessionStorage.setItem('lenty-home','1')}catch(e){}try{ref=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(seen||ref){h.classList.add('bh-pre','home-in');var done=false,go=function(){if(done)return;done=true;requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('bh-go')})})};document.addEventListener('DOMContentLoaded',function(){var im=document.querySelector('#top img');if(im&&!im.complete){im.addEventListener('load',go,{once:true});im.addEventListener('error',go,{once:true});setTimeout(go,1200)}else go()});setTimeout(go,4000);return}h.classList.add('ld-on','ld-hide-copy');setTimeout(function(){if(h.classList.contains('ld-on')&&!h.classList.contains('ld-live'))h.classList.remove('ld-on','ld-hide-copy')},8000)})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lenty — mortgage broker in Dubai</title>
 <meta name="description" content="We compare UAE banks for you, show the full cash you need on day one and handle the paperwork until the keys are yours.">
@@ -1305,6 +1305,7 @@ legend.pa__lab{margin-bottom:8px}
 .pt__p--b{top:var(--y);bottom:0}
 .pt__ln{position:absolute;left:0;right:0;top:var(--y);height:1px;background:#1f5240;transform:scaleX(0);transform-origin:left center}
 html.bh-pre .pt{display:block}
+html.home-in .pt{--pc:#141310}
 html.bh-pre .bl-hero{background:#141310}
 html.bh-pre .bl-hero__ph{clip-path:none}
 html.bh-go .pt{visibility:hidden;transition:visibility 0s 1.7s}
