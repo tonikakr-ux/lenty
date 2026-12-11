@@ -1450,6 +1450,15 @@ html.pt-out .pt__p--b{transform:translateY(100%);transition:none}
 html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;transition:transform .7s cubic-bezier(.7,0,.2,1)}
 @media (prefers-reduced-motion:reduce){.pt{display:none !important}}
 </style>
+<style>
+.mx{position:fixed;inset:0;z-index:3500;pointer-events:none}
+.mx__bg{position:absolute;inset:0;background:#f4efe3;opacity:0;transition:opacity .5s ease}
+.mx.is-on .mx__bg{opacity:1}
+.mx__ph{position:absolute;overflow:hidden;transition:left .8s cubic-bezier(.7,0,.2,1),top .8s cubic-bezier(.7,0,.2,1),width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),border-radius .8s cubic-bezier(.7,0,.2,1)}
+.mx__ph img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.82)}
+.mx.mx--land .mx__bg{opacity:0;transition:opacity .6s ease .2s}
+.mx.mx--land .mx__ph{transition-duration:1s;transition-timing-function:cubic-bezier(.65,0,.35,1)}
+</style>
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="../"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1581,7 +1590,7 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
       <div class="lf-nv" style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; align-items: start; padding: 0 24px">
         <nav class="lf-acc" aria-labelledby="f-m"><h3 id="f-m" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-m-l">Mortgages<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-m-l"><a href="../index.html#mortgages" class="lf-nl">First-time buyers</a><a href="../index.html#mortgages" class="lf-nl">Non-residents</a><a href="../index.html#mortgages" class="lf-nl">Self-employed</a><a href="../index.html#mortgages" class="lf-nl">Islamic home finance</a><a href="../index.html#mortgages" class="lf-nl">Off-plan &amp; handover</a></div></nav>
         <nav class="lf-acc" aria-labelledby="f-t"><h3 id="f-t" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-t-l">Tools &amp; guides<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-t-l"><a href="../index.html#calculator" class="lf-nl">Mortgage calculator</a><a href="#" class="lf-nl">Full cost breakdown</a><a href="../index.html#pre-approval" class="lf-nl">Pre-approval</a><a href="./" class="lf-nl" aria-current="page">Insights</a><a href="../faq/" class="lf-nl">FAQ</a></div></nav>
-        <nav class="lf-acc" aria-labelledby="f-c"><h3 id="f-c" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-c-l">Company<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-c-l"><a href="../index.html#about" class="lf-nl">About Lenty</a><a href="../index.html#how" class="lf-nl">How it works</a><a href="../index.html#reviews" class="lf-nl">Client reviews</a><a href="#" class="lf-nl">Partner programme</a></div></nav>
+        <nav class="lf-acc" aria-labelledby="f-c"><h3 id="f-c" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-c-l">Company<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-c-l"><a href="../index.html#about" class="lf-nl">About Lenty</a><a href="../index.html#how" class="lf-nl">How it works</a><a href="../index.html#reviews" class="lf-nl">Client reviews</a><a href="../contact/" class="lf-nl">Contact</a><a href="#" class="lf-nl">Partner programme</a></div></nav>
       </div>
     </div>
 
@@ -1904,6 +1913,65 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
   window.addEventListener('pageshow', function (e) {
     if (e.persisted) { leaving = false; d.classList.remove('pt-out', 'pt-close'); }
   });
+})();
+</script>
+<script>
+/* card → article: the card photo grows to full screen, then lands in the article cover */
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var d = document.documentElement;
+  var mk = function (src, r, rad) {
+    var o = document.createElement('div'); o.className = 'mx'; o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = '<div class="mx__bg"></div><div class="mx__ph"><img alt=""></div>';
+    var ph = o.querySelector('.mx__ph'); ph.querySelector('img').src = src;
+    ph.style.left = r.left + 'px'; ph.style.top = r.top + 'px'; ph.style.width = r.width + 'px'; ph.style.height = r.height + 'px'; ph.style.borderRadius = rad;
+    document.body.appendChild(o); return o;
+  };
+  var full = function (ph) { ph.style.left = '0px'; ph.style.top = '0px'; ph.style.width = '100vw'; ph.style.height = '100vh'; ph.style.borderRadius = '0px'; };
+  /* leaving: a card that opens another article */
+  var going = false;
+  document.addEventListener('click', function (e) {
+    if (going || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a.bl-card[href]');
+    if (!a || (a.target && a.target !== '_self')) return;
+    var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (u.origin !== location.origin || !/\/blog\/[^\/]+\/(index\.html)?$/.test(u.pathname) || u.pathname === location.pathname) return;
+    var img = a.querySelector('img'); if (!img) return;
+    e.preventDefault(); e.stopPropagation(); going = true;
+    var src = img.currentSrc || img.src;
+    var o = mk(src, img.getBoundingClientRect(), '16px');
+    void o.offsetWidth; o.classList.add('is-on'); full(o.querySelector('.mx__ph'));
+    try { sessionStorage.setItem('lenty-morph', JSON.stringify({ src: src, t: Date.now() })); } catch (x) {}
+    setTimeout(function () { location.href = u.href; }, 820);
+  }, true);
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) { going = false; document.querySelectorAll('.mx').forEach(function (o) { o.remove(); }); }
+  });
+  /* arriving */
+  var m = window.__lentyMorph, cv = document.querySelector('.ar-cover');
+  if (!m || !d.classList.contains('ar-in')) return;
+  if (!cv) { d.classList.remove('ar-in'); return; }
+  var o = mk(cv.currentSrc || cv.src, { left: 0, top: 0, width: innerWidth, height: innerHeight }, '0px');
+  o.classList.add('is-on');
+  var done = false, end = function () {
+    if (done) return; done = true;
+    d.classList.remove('ar-in'); d.classList.add('ar-go');
+    setTimeout(function () { o.remove(); }, 1100);
+    setTimeout(function () { d.classList.remove('ar-go'); }, 2200);
+  };
+  var land = function () {
+    if (o.classList.contains('mx--land')) return;
+    window.scrollTo(0, 0);
+    var r = cv.getBoundingClientRect(), ph = o.querySelector('.mx__ph');
+    o.classList.add('mx--land');
+    ph.style.left = r.left + 'px'; ph.style.top = r.top + 'px'; ph.style.width = r.width + 'px'; ph.style.height = r.height + 'px'; ph.style.borderRadius = '24px';
+    d.classList.add('ar-go');
+    setTimeout(function () { cv.style.visibility = 'visible'; end(); }, 1020);
+  };
+  var go = function () { requestAnimationFrame(function () { requestAnimationFrame(land); }); };
+  var fr = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  Promise.race([fr, new Promise(function (r) { setTimeout(r, 500); })]).then(function () { setTimeout(go, 120); });
+  setTimeout(function () { if (!done) { land(); } }, 2500);
 })();
 </script>
 </body>
