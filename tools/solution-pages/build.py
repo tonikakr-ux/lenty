@@ -96,17 +96,18 @@ def challenge(p):
         li += f'''      <li class="cd-i" style="--d: {i*3}s"><span class="cd-n">0{i+1}</span><div><h3 class="cd-t">{E(t)}</h3><p class="cd-x">{E(x)}</p></div><i class="cd-b" aria-hidden="true"></i><label class="cd-hit"><input type="radio" name="cd-pick" aria-label="{A(t)}"></label></li>\n'''
     ss = ''
     for i, (t, x) in enumerate(p['fixes']):
-        ss += f'''        <div class="cd-s" style="--d: {i*3}s"><span class="cd-big" aria-hidden="true">0{i+1}</span><h3>{E(t)}</h3><p>{E(x)}</p></div>\n'''
+        ss += f'''        <div class="cd-s" style="--d: {i*3}s"><h3>{E(t)}</h3><p>{E(x)}</p></div>\n'''
     return f'''<!-- ===== WHY BANKS SAY NO: problem list → live solution panel ===== -->
 <section class="ab-sec ab-sec--cream" aria-labelledby="h-ch">
-{head('The challenge', 'h-ch', 'Why banks say no, and how we get to yes', p['ch_lead'])}  <div class="cd rv">
+{head('The challenge', 'h-ch', 'Why banks say no — and how we get you closer to yes', p['ch_lead'])}  <div class="cd rv">
     <ol class="cd-l">
 {li}    </ol>
     <span class="cd-ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
     <div class="cd-p" aria-live="polite">
-      <div class="cd-top"><span class="cd-lb">What we do</span><span class="cd-ok">{CK}Approved</span></div>
+      <div class="cd-top"><span class="cd-lb">What we do</span></div>
       <div class="cd-ss">
 {ss}      </div>
+      <a class="cd-go" href="../../index.html#pre-approval">Check my eligibility<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
     </div>
   </div>
 </section>
