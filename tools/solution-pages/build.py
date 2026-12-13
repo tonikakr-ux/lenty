@@ -6,7 +6,7 @@ Run from the repo root: python3 tools/solution-pages/build.py && python3 tools/s
 Edit page texts in pages.py, never in mortgages/<slug>/index.html (they are overwritten)."""
 import html, json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from pages import PAGES, IC, HOW_DEFAULT_4
+from pages import PAGES, IC, HOW_DEFAULT_4, CASH
 
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ABOUT = open(os.path.join(ROOT, 'about/index.html'), encoding='utf-8').read()
@@ -151,7 +151,8 @@ def visual(v):
         bars = ''.join(f'<i class="sp-bar" style="--k: {i}; height: {h}%"></i>' for i, h in enumerate(v[2]))
         return f'<div class="sp-opt__v sp-bars" aria-hidden="true"><span class="sp-opt__k">{E(v[1])}</span><div class="sp-bars__g">{bars}</div></div>'
 
-def options(p):
+def options_cards(p):
+    """Previous Options section (cards with mini illustrations). Not used since 13.12.2026; kept for a quick revert."""
     cards = ''
     for t, x, fit, v in p['opts']:
         cards += f'''    <article class="sp-opt__c rv">
@@ -169,6 +170,51 @@ def options(p):
 {head('Options', 'h-opt', p['opt_h'], p['opt_lead'])}  <div class="sp-in sp-opt">
 {cards}  </div>
 {more}</section>
+'''
+
+def aed(n):
+    return f'AED {n:,.0f}'
+
+def cash_block(p):
+    """Second block of the Options section: how much cash the buyer needs upfront (example figures)."""
+    if 'cash' in p and p['cash'] is None:
+        return ''
+    c = dict(CASH, **(p.get('cash') or {}))
+    down = round(c['price'] * c['down'] / 100)
+    rows = [('Down payment', f"{c['down']}% of the price", down, 'a'),
+            ('Registration fees', '4% DLD transfer fee + admin', c['registration'], 'b'),
+            ('Other costs', 'Agent, bank, valuation, mortgage registration', c['other'], 'c')]
+    total = sum(r[2] for r in rows)
+    bar = ''.join(f'<i class="nm-seg nm-seg--{k}" style="--w: {v / total * 100:.2f}%; --d: {i * .15:.2f}s"></i>' for i, (_, _, v, k) in enumerate(rows))
+    li = ''.join(f'<li class="nm-row"><i class="nm-dot nm-dot--{k}" aria-hidden="true"></i><span class="nm-lb">{E(t)}<small>{E(d)}</small></span><b>{aed(v)}</b></li>' for t, d, v, k in rows)
+    return f'''  <div class="sp-in nm-cash rv">
+    <h3 class="nm-h">How much cash do you need upfront?</h3>
+    <div class="nm-card">
+      <div class="nm-p">
+        <div class="nm-k"><span>Property value</span><b>{aed(c['price'])}</b></div>
+        <div class="nm-k nm-k--total"><span>Total upfront cash</span><b>{aed(total)}</b></div>
+      </div>
+      <div class="nm-b">
+        <div class="nm-bar" aria-hidden="true">{bar}</div>
+        <ul class="nm-l">{li}</ul>
+        <p class="nm-note">Example for an {aed(c['price'])} home. We confirm your exact costs before you sign.</p>
+        <a href="../../index.html#calculator" class="sp-th">Calculate my costs {ARR}</a>
+      </div>
+    </div>
+  </div>
+'''
+
+def options(p):
+    """Options section: how banks assess income (three tiles) + upfront cash example."""
+    tiles = ''
+    for (t, x, fit, v), ic in zip(p['opts'], p['opt_ic']):
+        tiles += f'''    <article class="nm-t rv"><span class="nm-ic">{ico(ic)}</span><div class="nm-tx"><h3>{E(t)}</h3><p>{E(x)}</p></div></article>
+'''
+    return f'''<!-- ===== OPTIONS: how banks assess income + upfront cash (data: pages.py opts / opt_ic / cash, CASH) ===== -->
+<section class="ab-sec ab-sec--cream nm" aria-labelledby="h-opt">
+{head('Options', 'h-opt', p['opt_h'], p['opt_lead'])}  <div class="sp-in nm-tiles">
+{tiles}  </div>
+{cash_block(p)}</section>
 '''
 
 def docs(p):
@@ -264,6 +310,16 @@ SCRIPT = '''<script>
 (function () {
   var box = document.querySelector('.dx'); if (!box) return;
   box.classList.add('dx--js');
+  if (!('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('is-in'); io.disconnect(); } });
+  }, { threshold: .3 });
+  io.observe(box);
+})();
+/* solution page: upfront cash — the cost bar fills once the card is on screen */
+(function () {
+  var box = document.querySelector('.nm-cash'); if (!box) return;
+  box.classList.add('nm--js');
   if (!('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('is-in'); io.disconnect(); } });
