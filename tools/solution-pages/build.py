@@ -173,49 +173,36 @@ def options(p):
 
 def docs(p):
     a = p['art']
-    s_rows = ''.join(f'<span class="r"><span class="dl-line" style="--k: {i+1}; width: {w}%"></span><b>{E(v)}</b></span>'
-                     for i, (v, w) in enumerate(zip(a['s'][1], (100, 80, 90))))
-    art = f'''<div class="dl-box"><div class="dl-art" aria-hidden="true">
-          <div class="sp-doc sp-doc--a" style="--r: -8deg">
-            <span class="sp-tick sp-tick--a dl-pop" style="--k: .2s">{CK}</span>
-            <span class="sp-doc__k">{E(a['a'][0])}</span>
-            <span class="sp-doc__t">{E(a['a'][1])}</span>
-            <span class="dl-line" style="--k: 0; width: 90%"></span><span class="dl-line" style="--k: 1; width: 70%"></span><span class="dl-line" style="--k: 2; width: 80%"></span>
-            <div class="sp-doc__bars"><i class="sp-bar" style="--k: 0; height: 40%"></i><i class="sp-bar" style="--k: 1; height: 60%"></i><i class="sp-bar" style="--k: 2; height: 50%"></i><i class="sp-bar" style="--k: 3; height: 80%"></i><i class="sp-bar" style="--k: 4; height: 100%"></i></div>
+    lines = ''.join(f'<i class="dx-ln" style="--d: {1.1 + i * .1:.1f}s; width: {w}%"></i>' for i, w in enumerate((92, 78, 86, 54)))
+    art = f'''<div class="dx-art" aria-hidden="true">
+        <div class="dx-st">
+          <div class="dx-sh dx-sh--l"><span class="dx-k">{E(a['b'])}</span></div>
+          <div class="dx-sh dx-sh--r"><span class="dx-k">{E(a['s'][0])}</span></div>
+          <div class="dx-fr">
+            <span class="dx-k">{E(a['a'][0])}</span>
+            <span class="dx-t">{E(a['a'][1])}</span>
+            <span class="dx-lns">{lines}</span>
+            <span class="dx-ft"><i class="dx-sig"></i><span class="dx-seal"><svg class="dx-ring" viewBox="0 0 64 64" fill="none"><circle pathLength="1" cx="32" cy="32" r="27" stroke="#fffdf8" stroke-width="1"></circle></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="dx-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></span></span>
           </div>
-          <div class="sp-doc sp-doc--b" style="--r: 6deg">
-            <svg class="sp-clip" width="22" height="44" viewBox="0 0 22 44" fill="none" stroke="#8a6c2c" stroke-width="2" stroke-linecap="round"><path d="M15 14v18a5 5 0 0 1-10 0V9a3.5 3.5 0 0 1 7 0v21a1.5 1.5 0 0 1-3 0V14"></path></svg>
-            <span class="sp-doc__k">{E(a['b'])}</span>
-            <span class="dl-line" style="--k: 1; width: 80%"></span><span class="dl-line" style="--k: 2; width: 60%"></span>
-            <span class="dl-stamp">{E(a['stamp'])}</span>
-          </div>
-          <div class="sp-doc sp-doc--s" style="--r: 8deg">
-            <span class="sp-doc__k">{E(a['s'][0])}</span>
-            {s_rows}
-          </div>
-          <div class="sp-doc sp-doc--id" style="--r: -3deg">
-            <span class="sp-doc__ph"><span class="sp-tick sp-tick--id dl-pop" style="--k: 1.2s">{CK}</span></span>
-            <span style="display: grid; gap: 10px"><span class="sp-doc__k">{E(a['id'])}</span><span class="dl-line" style="--k: 3; width: 90%"></span><span class="dl-line" style="--k: 4; width: 60%"></span></span>
-          </div>
-          <span class="sp-ready dl-pop" style="--k: 1.6s"><i>{CK}</i>8 of 8 ready</span>
-        </div></div>'''
-    tabs, lists = '', ''
-    for i, (lbl, items) in enumerate(p['tabs']):
-        sel = 'true' if i == 0 else 'false'
-        tabs += f'<button type="button" role="tab" class="sp-tab" id="sp-tab-{i}" aria-controls="sp-list-{i}" aria-selected="{sel}"{"" if i == 0 else " tabindex=\"-1\""}>{E(lbl)}</button>'
-        li = ''.join(f'<li><button type="button" class="sp-ck__i" aria-pressed="false"><span class="sp-ck__o">{CK}</span><span class="sp-ck__t"><b>{E(t)}</b><small>{E(s)}</small></span></button></li>' for t, s in items)
-        lists += f'<ul class="sp-ck__l" role="tabpanel" id="sp-list-{i}" aria-labelledby="sp-tab-{i}"{"" if i == 0 else " hidden"}>{li}</ul>\n          '
+        </div>
+      </div>'''
+    groups, k = '', 0
+    for lbl, items in p['tabs']:
+        li = ''
+        for t, s in items:
+            li += (f'<li class="dx-i" style="--d: {0.4 + k * .08:.2f}s"><svg class="dx-o" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">'
+                   f'<circle cx="10" cy="10" r="9.5" stroke="#d8cdb4"></circle><path class="dx-ck" pathLength="1" d="m6 10.4 2.6 2.6L14 7.6" stroke="#8a6c2c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="--d: {2.0 + k * .15:.2f}s"></path></svg>'
+                   f'<span class="dx-n">{E(t)}</span><span class="dx-s">{E(s)}</span></li>')
+            k += 1
+        groups += f'<div class="dx-g"><h3 class="dx-gh">{E(lbl)}</h3><ul class="dx-l">{li}</ul></div>\n        '
     n = sum(len(x[1]) for x in p['tabs'])
-    return f'''<!-- ===== DOCUMENTS: papers animation + tick-off checklist ===== -->
+    return f'''<!-- ===== DOCUMENTS: three papers + checklist (ticks draw on scroll, not clickable) ===== -->
 <section class="ab-sec ab-sec--paper" aria-labelledby="h-docs">
 {head('Documents', 'h-docs', 'What you’ll need to apply', p['docs_lead'])}  <div class="sp-in">
-    <div class="dl rv">
-      <div class="dg">
-        {art}
-        <div class="sp-ck">
-          <div class="sp-tabs" role="tablist" aria-label="Document groups">{tabs}</div>
-          {lists}<div class="sp-ck__dl"><a href="checklist.pdf" download class="cta" style="background: #002c1f; color: #efe3c7">Download checklist <span class="disc">{DL}</span></a><span>PDF · {n} documents</span></div>
-        </div>
+    <div class="dx">
+      {art}
+      <div class="dx-ck-w">
+        {groups}<div class="dx-dl"><a href="checklist.pdf" download class="cta" style="background: #002c1f; color: #efe3c7">Download checklist <span class="disc">{DL}</span></a><span>PDF · {n} documents</span></div>
       </div>
     </div>
   </div>
@@ -273,26 +260,15 @@ def related(p):
 '''
 
 SCRIPT = '''<script>
-/* solution page: document checklist — tabs switch the group, each item ticks on and off */
+/* solution page: documents — papers fan out and ticks draw once the block is on screen */
 (function () {
-  var box = document.querySelector('.sp-ck'); if (!box) return;
-  var tabs = box.querySelectorAll('.sp-tab');
-  function pick(i) {
-    tabs.forEach(function (t, k) {
-      var on = k === i; t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1;
-      var l = document.getElementById(t.getAttribute('aria-controls')); if (l) l.hidden = !on;
-    });
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { pick(i); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      var n = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length; pick(n); tabs[n].focus();
-    });
-  });
-  box.querySelectorAll('.sp-ck__i').forEach(function (b) {
-    b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); });
-  });
+  var box = document.querySelector('.dx'); if (!box) return;
+  box.classList.add('dx--js');
+  if (!('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('is-in'); io.disconnect(); } });
+  }, { threshold: .3 });
+  io.observe(box);
 })();
 </script>
 '''
