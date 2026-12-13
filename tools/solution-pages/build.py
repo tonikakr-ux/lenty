@@ -99,7 +99,7 @@ def challenge(p):
         ss += f'''        <div class="cd-s" style="--d: {i*3}s"><h3>{E(t)}</h3><p>{E(x)}</p></div>\n'''
     return f'''<!-- ===== WHY BANKS SAY NO: problem list → live solution panel ===== -->
 <section class="ab-sec ab-sec--cream" aria-labelledby="h-ch">
-{head('The challenge', 'h-ch', 'Why banks say no — and how we get you closer to yes', p['ch_lead'])}  <div class="cd rv">
+{head('The challenge', 'h-ch', 'Why banks say no — and how we say yes', p['ch_lead'])}  <div class="cd rv">
     <ol class="cd-l">
 {li}    </ol>
     <span class="cd-ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
