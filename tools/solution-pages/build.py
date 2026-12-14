@@ -228,36 +228,54 @@ def options_a(p):
 '''
 
 def cash_strip(p):
-    """Version B of the upfront-cash block: four rings in the style of the homepage About stats,
-    between two full-width lines. The last ring (total) fills with gold once drawn."""
+    """Version B of the upfront-cash block: one row of figures between two full-width lines."""
     if 'cash' in p and p['cash'] is None:
         return ''
     c = dict(CASH, **(p.get('cash') or {}))
     down = round(c['price'] * c['down'] / 100)
     total = down + c['registration'] + c['other']
-    cells = [(down, 'Down payment', f"{c['down']}% of the price", ''),
-             (c['registration'], 'Registration fees', '4% DLD fee and admin', ''),
-             (c['other'], 'Other costs', 'Agent, bank, valuation', ''),
-             (total, 'Total upfront cash', f"For an {aed(c['price'])} home", ' nm-rg--total')]
-    ring = ('<svg viewBox="0 0 180 180" aria-hidden="true"><circle class="nm-rg__f" cx="90" cy="90" r="89"></circle>'
-            '<circle class="nm-rg__d" cx="90" cy="90" r="89" pathLength="560"></circle></svg>')
-    li = ''.join(
-        f'<li class="nm-rg{m}" style="--d: {i * .3:.1f}s"><span class="nm-rg__c">{ring}'
-        f'<span class="nm-rg__n"><small>AED</small><b data-to="{v}" data-d="{i * 300}">{v:,}</b></span></span>'
-        f'<span class="nm-rg__l"><span>{E(t)}</span><span>{E(d)}</span></span></li>'
-        for i, (v, t, d, m) in enumerate(cells))
+    cells = [(down, f"Down payment, {c['down']}%", ''), (c['registration'], 'Registration fees', ''),
+             (c['other'], 'Other costs', ''), (total, 'Total upfront cash', ' nm-f--total')]
+    li = ''.join(f'<li class="nm-f{m}"><b data-to="{v}">{aed(v)}</b><span>{E(t)}</span></li>' for v, t, m in cells)
     return f'''  <div class="sp-in nm-cash nm-cash--b">
-    <h3 class="nm-sh__h rv">How much cash do you need upfront?</h3>
-    <ul class="nm-fig">{li}</ul>
+    <div class="nm-sh rv">
+      <h3 class="nm-sh__h">How much cash do you need upfront?</h3>
+      <p class="nm-sh__s">Example for a home worth {aed(c['price'])}</p>
+    </div>
+    <ul class="nm-fig rv">{li}</ul>
   </div>
 '''
+
+def scene(v):
+    """Card illustration in the 'Audited report' style (design-preferences 14.12): light gradient plate,
+    one tilted glass card behind, one paper card in front, a single gold accent; slow reveal, then a gentle drift.
+    Abstract only: a kicker, sand bars, no figures or icons."""
+    kind = v[0]
+    if kind == 'rows':
+        k = v[1]
+        rows = ''.join(f'<span class="sc-row" style="--d: {.8 + i * .12:.2f}s; --w: {w}%"><i></i><i></i></span>' for i, w in enumerate((86, 64, 76)))
+        body = (f'<span class="sc-rows">{rows}</span>'
+                '<span class="sc-ft"><i class="sc-sig"></i><span class="sc-seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="sc-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></span></span>')
+    elif kind == 'ring':
+        k, pct = v[3], v[1]
+        body = (f'<span class="sc-ringw"><svg class="sc-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"></circle>'
+                f'<circle class="sc-arc" cx="32" cy="32" r="26" pathLength="100" style="--o: {100 - pct}"></circle></svg>'
+                '<span class="sc-leg"><i style="--d: 1.1s"></i><i style="--d: 1.22s"></i></span></span>')
+    else:
+        k = v[1]
+        bars = ''.join(f'<i style="--d: {.8 + i * .08:.2f}s; height: {h}%"></i>' for i, h in enumerate(v[2]))
+        body = f'<span class="sc-bars">{bars}</span>'
+    return (f'<div class="sc sc--{kind}" aria-hidden="true"><div class="sc-st">'
+            '<div class="sc-gl"><i></i><i></i></div>'
+            f'<div class="sc-pp"><span class="sc-k">{E(k)}</span>{body}</div>'
+            '</div></div>')
 
 def options(p):
     """Options section, version B (14.12): three cards with live mini illustrations + one strip of cash figures."""
     cards = ''
     for t, x, fit, v in p['opts']:
         cards += f'''    <article class="nm-oc rv">
-      {visual(v)}
+      {scene(v)}
       <div class="nm-oc__b"><h3>{E(t)}</h3><p>{E(x)}</p></div>
     </article>
 '''
@@ -372,6 +390,16 @@ SCRIPT = '''<script>
   }, { threshold: .3 });
   io.observe(box);
 })();
+/* solution page: option card scenes start when the card is on screen */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.nm-oc')); if (!cards.length) return;
+  if (!('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('sc-js');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+  }, { threshold: .4 });
+  cards.forEach(function (c) { io.observe(c); });
+})();
 /* solution page: upfront cash — rings draw as on the homepage About stats, figures count up, the total ring fills */
 (function () {
   var box = document.querySelector('.nm-cash'); if (!box) return;
@@ -379,7 +407,7 @@ SCRIPT = '''<script>
   if (still || !('IntersectionObserver' in window)) return;
   box.classList.add('nm--js');
   var els = [].slice.call(box.querySelectorAll('[data-to]'));
-  var pre = box.querySelector('.nm-tot__v') ? 'AED ' : '';
+  var pre = 'AED ';
   var fmt = function (n) { return pre + Math.round(n).toLocaleString('en-US'); };
   els.forEach(function (el) { el.textContent = fmt(0); });
   var run = function () {
