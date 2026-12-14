@@ -4,7 +4,7 @@ Shell (head CSS, header, How it works, CTA, footer, scripts) = about/index.html.
 Reviews, FAQ and Mortgages cards = homepage markup. New sections = mortgages/solution.css.
 Run from the repo root: python3 tools/solution-pages/build.py && python3 tools/solution-pages/pdfs.py
 Edit page texts in pages.py, never in mortgages/<slug>/index.html (they are overwritten)."""
-import html, json, os, re, sys
+import html, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from pages import PAGES, IC, HOW_DEFAULT_4, CASH
 
@@ -256,16 +256,29 @@ def scene(v):
     if kind == 'rows':
         k = v[1]
         rows = ''.join(f'<span class="sc-row" style="--d: {.9 + i * .12:.2f}s; --w: {w}%"><i></i><i></i></span>' for i, w in enumerate((86, 64, 76)))
-        body = ('<i class="sc-orb"></i>'
+        body = ('<i class="sc-sq"></i>'
                 f'<div class="sc-pp"><span class="sc-k">{E(k)}</span><span class="sc-rows">{rows}</span>'
                 '<span class="sc-ft"><i class="sc-sig"></i><span class="sc-seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="sc-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></span></span></div>')
     elif kind == 'ring':
+        # pie (14.12, 11:17): white pie; your share = green slice that slides out and back;
+        # one partner slice pulled out the other way as glass; kicker on a glass pill
         k, pct = v[3], v[1]
-        body = ('<i class="sc-orb"></i>'
-                f'<div class="sc-disc"><svg class="sc-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"></circle>'
-                f'<circle class="sc-arc" cx="60" cy="60" r="50" pathLength="100" style="--o: {100 - pct}"></circle></svg>'
-                f'<span class="sc-k">{E(k)}</span></div>'
-                '<span class="sc-pill"><i class="sc-gd"></i><i class="sc-pb"></i></span>')
+        def sec(a0, a1, r=64, c=72):
+            p = lambda a: (c + r * math.cos(math.radians(a - 90)), c + r * math.sin(math.radians(a - 90)))
+            (x0, y0), (x1, y1) = p(a0), p(a1)
+            return f'M{c} {c}L{x0:.1f} {y0:.1f}A{r} {r} 0 {1 if a1 - a0 > 180 else 0} 1 {x1:.1f} {y1:.1f}Z'
+        def mid(a0, a1, d=10):
+            m = math.radians((a0 + a1) / 2 - 90)
+            return f'{d * math.cos(m):.1f}px', f'{d * math.sin(m):.1f}px'
+        you = pct * 3.6
+        rest = 360 - you
+        g0, g1 = you + rest * .55, 360
+        yx, yy = mid(0, you); gx, gy = mid(g0, g1)
+        body = (f'<span class="sc-tag sc-k">{E(k)}</span>'
+                f'<svg class="sc-pie" viewBox="0 0 144 144" overflow="visible">'
+                f'<path class="sc-pie__w" d="{sec(you, g0)}"></path>'
+                f'<path class="sc-pie__g" style="--x: {gx}; --y: {gy}" d="{sec(g0, g1)}"></path>'
+                f'<path class="sc-pie__y" style="--x: {yx}; --y: {yy}" d="{sec(0, you)}"></path></svg>')
     else:
         k = v[1]
         hs = v[2]; top = max(hs)
@@ -284,7 +297,7 @@ def options(p):
     </article>
 '''
     return f'''<!-- ===== OPTIONS (version B): income options with live illustrations + upfront cash strip (data: pages.py opts / cash, CASH) ===== -->
-<section class="ab-sec ab-sec--cream nm nm--b" aria-labelledby="h-opt">
+<section class="ab-sec ab-sec--dark nm nm--b" aria-labelledby="h-opt">
 {head('Options', 'h-opt', p['opt_h'], p['opt_lead'])}  <div class="sp-in nm-ocs">
 {cards}  </div>
 {cash_strip(p)}</section>
