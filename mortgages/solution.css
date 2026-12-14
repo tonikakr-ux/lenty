@@ -171,69 +171,73 @@
   .dx-s{grid-column:2;white-space:normal}
 }
 
-/* ===== Options (nm): how banks assess income (3 tiles) + upfront cash example — since 13.12.2026 =====
-   Markup: build.py → options() / cash_block(); data: pages.py opts, opt_ic, cash, CASH. */
-.nm{gap:32px}
-.nm-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.nm-t{display:grid;align-content:start;gap:24px;padding:32px 24px;border:1px solid #ebe4d3;border-radius:16px;background:#fffdf8}
-.nm-ic{display:grid;place-items:center;width:48px;aspect-ratio:1/1;border-radius:12px;background:#f4efe3;color:#1f5240}
-.nm-ic svg{display:block;width:24px;height:24px;stroke-width:1.5}
-.nm-tx{display:grid;gap:8px}
-.nm-tx h3{margin:0;font-family:Fixel,system-ui,sans-serif;font-weight:600;font-size:20px;line-height:120%;letter-spacing:-.01em;color:#002c1f}
-.nm-tx p{margin:0;font-size:16px;line-height:150%;color:#55645b}
+/* ===== Options (nm): how banks assess income + upfront cash statement — since 13.12.2026, premium pass 14.12 =====
+   Markup: build.py → options() / cash_block(); data: pages.py opts, opt_ic, cash, CASH. Tokens: design-preferences 14.12. */
+.nm{gap:48px}
 
-.nm-cash{display:grid;gap:24px;margin-top:48px}
-.nm-h{margin:0;text-align:center;font-family:Prata,serif;font-weight:400;font-size:32px;line-height:120%;letter-spacing:-.01em;color:#002c1f}
-.nm-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border:1px solid #ebe4d3;border-radius:16px;overflow:hidden;background:#fffdf8}
-.nm-p{display:grid;align-content:space-between;gap:48px;padding:40px;background:#002c1f;color:#fffdf8}
-.nm-k{display:grid;gap:12px}
-.nm-k span{font-size:12px;font-weight:500;line-height:120%;letter-spacing:.08em;text-transform:uppercase;color:#b7c2bb}
-.nm-k b{font-family:Prata,serif;font-weight:400;font-size:40px;line-height:110%;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.nm-k--total{padding-top:32px;border-top:1px solid #1f5240}
-.nm-k--total b{font-size:56px;color:#c2a15b}
-.nm-b{display:grid;align-content:start;gap:24px;padding:40px}
-.nm-bar{display:flex;gap:4px;height:12px}
-.nm-seg{width:var(--w);border-radius:100px;transform-origin:left center}
-.nm-seg--a,.nm-dot--a{background:#1f5240}
-.nm-seg--b,.nm-dot--b{background:#c2a15b}
-.nm-seg--c,.nm-dot--c{background:#d8cdb4}
+/* income: one paper panel, three columns split by hairlines */
+.nm-inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:24px;background:#fffdf8;box-shadow:inset 0 0 0 1px #ece6d8}
+.nm-c{display:grid;align-content:start;gap:16px;padding:48px 40px}
+.nm-c + .nm-c{box-shadow:inset 1px 0 0 #ece6d8}
+.nm-ic{display:grid;place-items:center;width:56px;aspect-ratio:1/1;margin-bottom:16px;border-radius:50%;box-shadow:inset 0 0 0 1px #ddd5c2;color:#1f5240}
+.nm-ic svg{display:block;width:24px;height:24px;stroke-width:1.25}
+.nm-c h3{margin:0;font-family:Prata,serif;font-weight:400;font-size:24px;line-height:120%;letter-spacing:-.02em;color:#002c1f}
+.nm-c p{margin:0;max-width:320px;font-size:16px;line-height:150%;color:#55645b;text-wrap:pretty}
+
+/* upfront cash: one forest "statement" panel */
+.nm-st{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;padding:64px;border-radius:24px;overflow:hidden;color:#fffdf8;background:radial-gradient(120% 90% at 100% 0%,#1f5240 0%,#002c1f 60%)}
+.nm-st__l{display:grid;align-content:space-between;gap:48px}
+.nm-h{margin:0;max-width:400px;font-family:Prata,serif;font-weight:400;font-size:40px;line-height:120%;letter-spacing:-.02em;color:#fffdf8}
+.nm-tot{display:grid;gap:12px}
+.nm-cap{font-size:12px;font-weight:500;line-height:120%;letter-spacing:.08em;text-transform:uppercase;color:#b7c2bb}
+.nm-tot__v{font-family:Prata,serif;font-weight:400;font-size:56px;line-height:110%;letter-spacing:-.02em;color:#c2a15b;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nm-tot__s{font-size:16px;line-height:150%;color:#b7c2bb}
+.nm-st__r{display:grid;align-content:start;gap:32px}
+.nm-bar{display:flex;gap:4px;height:4px}
+.nm-seg{width:var(--w);border-radius:9999px;transform-origin:left center}
+.nm-seg--a,.nm-mk--a{background:#f4efe3}
+.nm-seg--b,.nm-mk--b{background:#c2a15b}
+.nm-seg--c,.nm-mk--c{background:#b7c2bb}
 .nm-l{list-style:none;margin:0;padding:0;display:grid}
-.nm-row{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:16px 0;border-bottom:1px solid #ebe4d3}
+.nm-row{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:baseline;gap:16px;padding:24px 0;box-shadow:inset 0 -1px 0 #1f5240}
 .nm-row:first-child{padding-top:0}
-.nm-dot{width:12px;height:12px;border-radius:50%;align-self:start;margin-top:4px}
-.nm-lb{display:grid;gap:4px;font-size:18px;line-height:120%;color:#002c1f}
-.nm-lb small{font-size:14px;line-height:140%;color:#55645b}
-.nm-row b{font-family:Fixel,system-ui,sans-serif;font-weight:600;font-size:18px;line-height:120%;color:#002c1f;white-space:nowrap}
-.nm-note{margin:0;font-size:14px;line-height:140%;color:#55645b}
-.nm-b .sp-th{justify-self:start}
-/* motion: the bar fills segment by segment once the card is on screen */
+.nm-mk{width:16px;height:2px;border-radius:9999px;align-self:start;margin-top:10px}
+.nm-lb{display:grid;gap:4px;font-size:18px;line-height:120%;color:#fffdf8}
+.nm-lb small{font-size:14px;line-height:140%;color:#b7c2bb}
+.nm-row b{font-family:Prata,serif;font-weight:400;font-size:24px;line-height:120%;letter-spacing:-.02em;color:#fffdf8;white-space:nowrap}
+.nm-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.nm-note{margin:0;font-size:14px;line-height:140%;color:#b7c2bb}
+
+/* motion: rows rise, the bar draws segment by segment (thread), the total counts up (JS) */
 .nm--js .nm-seg{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.22,1,.36,1) var(--d)}
-.nm--js.is-in .nm-seg{transform:none}
-@media (prefers-reduced-motion:reduce){.nm--js .nm-seg{transform:none;transition:none}}
+.nm--js .nm-row{opacity:0;transform:translateY(12px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.nm--js .nm-row:nth-child(2){transition-delay:.08s}
+.nm--js .nm-row:nth-child(3){transition-delay:.16s}
+.nm--js.is-in .nm-seg,.nm--js.is-in .nm-row{opacity:1;transform:none}
 
 @media (max-width:1100px){
-  .nm-card{grid-template-columns:minmax(0,1fr)}
-  .nm-p{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:32px}
-  .nm-k--total{padding:0 0 0 32px;border-top:0;border-left:1px solid #1f5240}
-  .nm-k--total b{font-size:48px}
+  .nm-st{grid-template-columns:minmax(0,1fr);gap:48px;padding:48px}
+  .nm-st__l{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:32px}
+  .nm-h{font-size:32px}
 }
 @media (max-width:960px){
-  .nm-tiles{grid-template-columns:minmax(0,1fr)}
-  .nm-t{grid-template-columns:48px minmax(0,1fr);gap:20px;padding:24px}
-  .nm-h{font-size:28px}
-  .nm-cash{margin-top:32px}
+  .nm{gap:32px}
+  .nm-inc{grid-template-columns:minmax(0,1fr)}
+  .nm-c{grid-template-columns:56px minmax(0,1fr);column-gap:24px;row-gap:8px;padding:32px}
+  .nm-c + .nm-c{box-shadow:inset 0 1px 0 #ece6d8}
+  .nm-ic{grid-row:span 2;margin-bottom:0}
+  .nm-c p{max-width:none}
 }
 @media (max-width:600px){
-  .nm-t{grid-template-columns:40px minmax(0,1fr);gap:16px;padding:20px}
-  .nm-ic{width:40px;border-radius:8px}
+  .nm-c{grid-template-columns:48px minmax(0,1fr);column-gap:16px;padding:24px}
+  .nm-ic{width:48px}
   .nm-ic svg{width:20px;height:20px}
-  .nm-tx h3{font-size:18px}
-  .nm-h{font-size:24px}
-  .nm-p{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}
-  .nm-k--total{padding:24px 0 0;border-left:0;border-top:1px solid #1f5240}
-  .nm-k b{font-size:32px}
-  .nm-k--total b{font-size:40px}
-  .nm-b{padding:24px;gap:20px}
+  .nm-c h3{font-size:20px}
+  .nm-st{gap:32px;padding:32px 24px}
+  .nm-st__l{grid-template-columns:minmax(0,1fr);gap:24px}
+  .nm-h{font-size:28px}
+  .nm-tot__v{font-size:40px}
+  .nm-row{grid-template-columns:16px minmax(0,1fr);row-gap:8px;padding:20px 0}
+  .nm-row b{grid-column:2;font-size:20px}
   .nm-lb{font-size:16px}
-  .nm-row b{font-size:16px}
 }

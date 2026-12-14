@@ -176,44 +176,51 @@ def aed(n):
     return f'AED {n:,.0f}'
 
 def cash_block(p):
-    """Second block of the Options section: how much cash the buyer needs upfront (example figures)."""
+    """Second block of the Options section: a dark 'statement' panel with the upfront cash example."""
     if 'cash' in p and p['cash'] is None:
         return ''
     c = dict(CASH, **(p.get('cash') or {}))
     down = round(c['price'] * c['down'] / 100)
     rows = [('Down payment', f"{c['down']}% of the price", down, 'a'),
-            ('Registration fees', '4% DLD transfer fee + admin', c['registration'], 'b'),
+            ('Registration fees', '4% DLD transfer fee and admin', c['registration'], 'b'),
             ('Other costs', 'Agent, bank, valuation, mortgage registration', c['other'], 'c')]
     total = sum(r[2] for r in rows)
-    bar = ''.join(f'<i class="nm-seg nm-seg--{k}" style="--w: {v / total * 100:.2f}%; --d: {i * .15:.2f}s"></i>' for i, (_, _, v, k) in enumerate(rows))
-    li = ''.join(f'<li class="nm-row"><i class="nm-dot nm-dot--{k}" aria-hidden="true"></i><span class="nm-lb">{E(t)}<small>{E(d)}</small></span><b>{aed(v)}</b></li>' for t, d, v, k in rows)
+    bar = ''.join(f'<i class="nm-seg nm-seg--{k}" style="--w: {v / total * 100:.2f}%; --d: {.3 + i * .25:.2f}s"></i>' for i, (_, _, v, k) in enumerate(rows))
+    li = ''.join(f'<li class="nm-row"><i class="nm-mk nm-mk--{k}" aria-hidden="true"></i><span class="nm-lb">{E(t)}<small>{E(d)}</small></span><b>{aed(v)}</b></li>' for t, d, v, k in rows)
     return f'''  <div class="sp-in nm-cash rv">
-    <h3 class="nm-h">How much cash do you need upfront?</h3>
-    <div class="nm-card">
-      <div class="nm-p">
-        <div class="nm-k"><span>Property value</span><b>{aed(c['price'])}</b></div>
-        <div class="nm-k nm-k--total"><span>Total upfront cash</span><b>{aed(total)}</b></div>
+    <div class="nm-st">
+      <div class="nm-st__l">
+        <h3 class="nm-h">How much cash do you need upfront?</h3>
+        <div class="nm-tot">
+          <span class="nm-cap">Total upfront cash</span>
+          <b class="nm-tot__v" data-to="{total}">{aed(total)}</b>
+          <span class="nm-tot__s">For a home worth {aed(c['price'])}</span>
+        </div>
       </div>
-      <div class="nm-b">
+      <div class="nm-st__r">
         <div class="nm-bar" aria-hidden="true">{bar}</div>
         <ul class="nm-l">{li}</ul>
-        <p class="nm-note">Example for an {aed(c['price'])} home. We confirm your exact costs before you sign.</p>
-        <a href="../../index.html#calculator" class="sp-th">Calculate my costs {ARR}</a>
+        <div class="nm-ft">
+          <p class="nm-note">An example. We confirm your exact costs before you sign.</p>
+          <a href="../../index.html#calculator" class="cd-go">Calculate my costs {ARR}</a>
+        </div>
       </div>
     </div>
   </div>
 '''
 
 def options(p):
-    """Options section: how banks assess income (three tiles) + upfront cash example."""
-    tiles = ''
+    """Options section: how banks assess income (one panel, three columns) + upfront cash statement."""
+    cols = ''
     for (t, x, fit, v), ic in zip(p['opts'], p['opt_ic']):
-        tiles += f'''    <article class="nm-t rv"><span class="nm-ic">{ico(ic)}</span><div class="nm-tx"><h3>{E(t)}</h3><p>{E(x)}</p></div></article>
+        cols += f'''      <article class="nm-c rv"><span class="nm-ic">{ico(ic)}</span><h3>{E(t)}</h3><p>{E(x)}</p></article>
 '''
     return f'''<!-- ===== OPTIONS: how banks assess income + upfront cash (data: pages.py opts / opt_ic / cash, CASH) ===== -->
 <section class="ab-sec ab-sec--cream nm" aria-labelledby="h-opt">
-{head('Options', 'h-opt', p['opt_h'], p['opt_lead'])}  <div class="sp-in nm-tiles">
-{tiles}  </div>
+{head('Options', 'h-opt', p['opt_h'], p['opt_lead'])}  <div class="sp-in">
+    <div class="nm-inc">
+{cols}    </div>
+  </div>
 {cash_block(p)}</section>
 '''
 
@@ -316,14 +323,26 @@ SCRIPT = '''<script>
   }, { threshold: .3 });
   io.observe(box);
 })();
-/* solution page: upfront cash — the cost bar fills once the card is on screen */
+/* solution page: upfront cash — the bar draws like a thread and the total counts up once the panel is on screen */
 (function () {
   var box = document.querySelector('.nm-cash'); if (!box) return;
+  var v = box.querySelector('.nm-tot__v'), to = +v.getAttribute('data-to');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) return;
   box.classList.add('nm--js');
-  if (!('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
+  var fmt = function (n) { return 'AED ' + Math.round(n).toLocaleString('en-US'); };
+  var run = function () {
+    box.classList.add('is-in');
+    var t0 = performance.now(), dur = 2400;
+    (function tick(t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      v.textContent = fmt(to * e);
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  };
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('is-in'); io.disconnect(); } });
-  }, { threshold: .3 });
+    es.forEach(function (e) { if (e.isIntersecting) { run(); io.disconnect(); } });
+  }, { threshold: .35 });
   io.observe(box);
 })();
 </script>

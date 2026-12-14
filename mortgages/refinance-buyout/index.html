@@ -1767,10 +1767,12 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
     <span aria-hidden="true" class="ln ab-line"></span>
   </div>
   <p class="rv sp-lead">The right move depends on your balance, the property’s value and how long you plan to stay.</p>
-  <div class="sp-in nm-tiles">
-    <article class="nm-t rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></svg></span><div class="nm-tx"><h3>Straight buyout</h3><p>A new bank pays off your loan and takes it over on better terms.</p></div></article>
-    <article class="nm-t rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></span><div class="nm-tx"><h3>Buyout + equity</h3><p>Move the loan and borrow extra against the value you’ve built.</p></div></article>
-    <article class="nm-t rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle></svg></span><div class="nm-tx"><h3>New rate with your bank</h3><p>Ask your current bank for a new fixed rate, with no transfer.</p></div></article>
+  <div class="sp-in">
+    <div class="nm-inc">
+      <article class="nm-c rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></svg></span><h3>Straight buyout</h3><p>A new bank pays off your loan and takes it over on better terms.</p></article>
+      <article class="nm-c rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path></svg></span><h3>Buyout + equity</h3><p>Move the loan and borrow extra against the value you’ve built.</p></article>
+      <article class="nm-c rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"></path><circle cx="7" cy="7" r="2.5"></circle><circle cx="17" cy="17" r="2.5"></circle></svg></span><h3>New rate with your bank</h3><p>Ask your current bank for a new fixed rate, with no transfer.</p></article>
+    </div>
   </div>
 </section>
 <!-- ===== DOCUMENTS: three papers + checklist (ticks draw on scroll, not clickable) ===== -->
@@ -2522,14 +2524,26 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
   }, { threshold: .3 });
   io.observe(box);
 })();
-/* solution page: upfront cash — the cost bar fills once the card is on screen */
+/* solution page: upfront cash — the bar draws like a thread and the total counts up once the panel is on screen */
 (function () {
   var box = document.querySelector('.nm-cash'); if (!box) return;
+  var v = box.querySelector('.nm-tot__v'), to = +v.getAttribute('data-to');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still || !('IntersectionObserver' in window)) return;
   box.classList.add('nm--js');
-  if (!('IntersectionObserver' in window)) { box.classList.add('is-in'); return; }
+  var fmt = function (n) { return 'AED ' + Math.round(n).toLocaleString('en-US'); };
+  var run = function () {
+    box.classList.add('is-in');
+    var t0 = performance.now(), dur = 2400;
+    (function tick(t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
+      v.textContent = fmt(to * e);
+      if (k < 1) requestAnimationFrame(tick);
+    })(t0);
+  };
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('is-in'); io.disconnect(); } });
-  }, { threshold: .3 });
+    es.forEach(function (e) { if (e.isIntersecting) { run(); io.disconnect(); } });
+  }, { threshold: .35 });
   io.observe(box);
 })();
 </script>
