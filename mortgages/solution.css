@@ -376,3 +376,10 @@
 @media (prefers-reduced-motion:reduce){.sc,.sc *,.sc *::after{animation:none!important}}
 @media (max-width:960px){.sc{height:224px}}
 @media (max-width:600px){.sc{height:208px}.sc-st{scale:.9}}
+
+/* ring scene on a green plate (14.12, 11:13: «зроби якби тло теж було зелене») — same look as the Why Lenty green cards:
+   green #1f5240 with a soft cream glow, glass in cream on green, white disc with the green arc, glass pill with a gold dot */
+.sc--ring{background:radial-gradient(60% 70% at 50% 50%,rgba(239,227,199,.16) 0%,rgba(239,227,199,0) 100%),#1f5240}
+.sc--ring .sc-orb,.sc--ring .sc-pill{background:linear-gradient(135deg,rgba(255,253,248,.2),rgba(255,253,248,.06));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:inset 0 0 0 1px rgba(255,253,248,.3),0 16px 32px -16px rgba(0,0,0,.45)}
+.sc--ring .sc-disc{box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5)}
