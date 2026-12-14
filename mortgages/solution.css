@@ -332,8 +332,8 @@
 .sc-ck{stroke-dasharray:1;stroke-dashoffset:0;animation:sc-draw .7s cubic-bezier(.65,0,.35,1) 2.05s backwards}
 
 /* ring → pie (14.12, 11:17): white pie, your share = green slice sliding out and back, one partner slice as glass, kicker on a glass pill */
-.sc--ring .sc-tag{left:0;top:4px}
-.sc-pie{left:88px;top:18px;width:144px;height:144px;overflow:visible;animation:sc-rise 1s cubic-bezier(.22,1,.36,1) .5s backwards,sc-tilt 12s ease-in-out 2.6s infinite alternate}
+.sc--ring .sc-tag{left:-44px;top:-20px}
+.sc-pie{left:56px;top:12px;width:144px;height:144px;overflow:visible;animation:sc-rise 1s cubic-bezier(.22,1,.36,1) .5s backwards,sc-tilt 12s ease-in-out 2.6s infinite alternate}
 .sc-pie path{stroke-linejoin:round}
 .sc-pie__w{fill:#fffdf8;filter:drop-shadow(0 16px 14px rgba(0,44,31,.16)) drop-shadow(0 1px 1px rgba(0,44,31,.08))}
 .sc-pie__y{fill:#1f5240;filter:drop-shadow(0 12px 12px rgba(0,44,31,.22));animation:sc-pop .8s cubic-bezier(.22,1,.36,1) 1.1s backwards,sc-out 3.6s ease-in-out 1.9s infinite alternate}
