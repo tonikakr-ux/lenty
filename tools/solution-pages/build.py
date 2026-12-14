@@ -247,28 +247,32 @@ def cash_strip(p):
 '''
 
 def scene(v):
-    """Card illustration in the 'Audited report' style (design-preferences 14.12): light gradient plate,
-    one tilted glass card behind, one paper card in front, a single gold accent; slow reveal, then a gentle drift.
-    Abstract only: a kicker, sand bars, no figures or icons."""
+    """Card illustration in the 'Audited report' style (design-preferences 14.12, rules 1–6): light gradient plate,
+    glass decor, one white main object, gold and green accents; slow reveal, then a gentle drift.
+    Each kind has its own shape so neighbouring cards differ (not a stack of rectangles):
+    rows = glass disc + paper statement + gold seal; ring = glass disc + white disc with a gold arc + glass pill with a green dot;
+    bars = glass capsule columns, the last one white, a green dot on top, kicker on a glass pill."""
     kind = v[0]
     if kind == 'rows':
         k = v[1]
-        rows = ''.join(f'<span class="sc-row" style="--d: {.8 + i * .12:.2f}s; --w: {w}%"><i></i><i></i></span>' for i, w in enumerate((86, 64, 76)))
-        body = (f'<span class="sc-rows">{rows}</span>'
-                '<span class="sc-ft"><i class="sc-sig"></i><span class="sc-seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="sc-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></span></span>')
+        rows = ''.join(f'<span class="sc-row" style="--d: {.9 + i * .12:.2f}s; --w: {w}%"><i></i><i></i></span>' for i, w in enumerate((86, 64, 76)))
+        body = ('<i class="sc-orb"></i>'
+                f'<div class="sc-pp"><span class="sc-k">{E(k)}</span><span class="sc-rows">{rows}</span>'
+                '<span class="sc-ft"><i class="sc-sig"></i><span class="sc-seal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path class="sc-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></span></span></div>')
     elif kind == 'ring':
         k, pct = v[3], v[1]
-        body = (f'<span class="sc-ringw"><svg class="sc-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"></circle>'
-                f'<circle class="sc-arc" cx="32" cy="32" r="26" pathLength="100" style="--o: {100 - pct}"></circle></svg>'
-                '<span class="sc-leg"><i style="--d: 1.1s"></i><i style="--d: 1.22s"></i></span></span>')
+        body = ('<i class="sc-orb"></i>'
+                f'<div class="sc-disc"><svg class="sc-ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50"></circle>'
+                f'<circle class="sc-arc" cx="60" cy="60" r="50" pathLength="100" style="--o: {100 - pct}"></circle></svg>'
+                f'<span class="sc-k">{E(k)}</span></div>'
+                '<span class="sc-pill"><i class="sc-gd"></i><i class="sc-pb"></i></span>')
     else:
         k = v[1]
-        bars = ''.join(f'<i style="--d: {.8 + i * .08:.2f}s; height: {h}%"></i>' for i, h in enumerate(v[2]))
-        body = f'<span class="sc-bars">{bars}</span>'
-    return (f'<div class="sc sc--{kind}" aria-hidden="true"><div class="sc-st">'
-            '<div class="sc-gl"><i></i><i></i></div>'
-            f'<div class="sc-pp"><span class="sc-k">{E(k)}</span>{body}</div>'
-            '</div></div>')
+        hs = v[2]; top = max(hs)
+        cols = ''.join(f'<i style="--d: {.5 + i * .1:.2f}s; --h: {max(18, h / top * 100):.0f}%"></i>' for i, h in enumerate(hs))
+        body = (f'<span class="sc-tag sc-k">{E(k)}</span>'
+                f'<span class="sc-cols">{cols}</span>')
+    return (f'<div class="sc sc--{kind}" aria-hidden="true"><div class="sc-st">{body}</div></div>')
 
 def options(p):
     """Options section, version B (14.12): three cards with live mini illustrations + one strip of cash figures."""
