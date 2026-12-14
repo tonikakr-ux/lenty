@@ -1782,11 +1782,8 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
     </article>
   </div>
   <div class="sp-in nm-cash nm-cash--b">
-    <div class="nm-sh rv">
-      <h3 class="nm-sh__h">How much cash do you need upfront?</h3>
-      <p class="nm-sh__s">Example for a home worth AED 3,000,000</p>
-    </div>
-    <ul class="nm-fig rv"><li class="nm-f"><b data-to="600000">AED 600,000</b><span>Down payment, 20%</span></li><li class="nm-f"><b data-to="120580">AED 120,580</b><span>Registration fees</span></li><li class="nm-f"><b data-to="89420">AED 89,420</b><span>Other costs</span></li><li class="nm-f nm-f--total"><b data-to="810000">AED 810,000</b><span>Total upfront cash</span></li></ul>
+    <h3 class="nm-sh__h rv">How much cash do you need upfront?</h3>
+    <ul class="nm-fig"><li class="nm-rg" style="--d: 0.0s"><span class="nm-rg__c"><svg viewBox="0 0 180 180" aria-hidden="true"><circle class="nm-rg__f" cx="90" cy="90" r="89"></circle><circle class="nm-rg__d" cx="90" cy="90" r="89" pathLength="560"></circle></svg><span class="nm-rg__n"><small>AED</small><b data-to="600000" data-d="0">600,000</b></span></span><span class="nm-rg__l"><span>Down payment</span><span>20% of the price</span></span></li><li class="nm-rg" style="--d: 0.3s"><span class="nm-rg__c"><svg viewBox="0 0 180 180" aria-hidden="true"><circle class="nm-rg__f" cx="90" cy="90" r="89"></circle><circle class="nm-rg__d" cx="90" cy="90" r="89" pathLength="560"></circle></svg><span class="nm-rg__n"><small>AED</small><b data-to="120580" data-d="300">120,580</b></span></span><span class="nm-rg__l"><span>Registration fees</span><span>4% DLD fee and admin</span></span></li><li class="nm-rg" style="--d: 0.6s"><span class="nm-rg__c"><svg viewBox="0 0 180 180" aria-hidden="true"><circle class="nm-rg__f" cx="90" cy="90" r="89"></circle><circle class="nm-rg__d" cx="90" cy="90" r="89" pathLength="560"></circle></svg><span class="nm-rg__n"><small>AED</small><b data-to="89420" data-d="600">89,420</b></span></span><span class="nm-rg__l"><span>Other costs</span><span>Agent, bank, valuation</span></span></li><li class="nm-rg nm-rg--total" style="--d: 0.9s"><span class="nm-rg__c"><svg viewBox="0 0 180 180" aria-hidden="true"><circle class="nm-rg__f" cx="90" cy="90" r="89"></circle><circle class="nm-rg__d" cx="90" cy="90" r="89" pathLength="560"></circle></svg><span class="nm-rg__n"><small>AED</small><b data-to="810000" data-d="900">810,000</b></span></span><span class="nm-rg__l"><span>Total upfront cash</span><span>For an AED 3,000,000 home</span></span></li></ul>
   </div>
 </section>
 <!-- ===== DOCUMENTS: three papers + checklist (ticks draw on scroll, not clickable) ===== -->
@@ -2538,22 +2535,27 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
   }, { threshold: .3 });
   io.observe(box);
 })();
-/* solution page: upfront cash — lines draw like a thread and the figures count up once on screen */
+/* solution page: upfront cash — rings draw as on the homepage About stats, figures count up, the total ring fills */
 (function () {
   var box = document.querySelector('.nm-cash'); if (!box) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || !('IntersectionObserver' in window)) return;
   box.classList.add('nm--js');
   var els = [].slice.call(box.querySelectorAll('[data-to]'));
-  var fmt = function (n) { return 'AED ' + Math.round(n).toLocaleString('en-US'); };
+  var pre = box.querySelector('.nm-tot__v') ? 'AED ' : '';
+  var fmt = function (n) { return pre + Math.round(n).toLocaleString('en-US'); };
+  els.forEach(function (el) { el.textContent = fmt(0); });
   var run = function () {
     box.classList.add('is-in');
-    var t0 = performance.now(), dur = 2400;
+    var t0 = performance.now(), dur = 2400, end = 0;
+    els.forEach(function (el) { end = Math.max(end, +(el.getAttribute('data-d') || 0) + dur); });
     (function tick(t) {
-      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      els.forEach(function (el) { el.textContent = fmt(+el.getAttribute('data-to') * e); });
-      if (k < 1) requestAnimationFrame(tick);
-      else setTimeout(function () { box.classList.add('is-filled'); }, 150);
+      els.forEach(function (el) {
+        var k = Math.max(0, Math.min(1, (t - t0 - (+el.getAttribute('data-d') || 0)) / dur));
+        el.textContent = fmt(+el.getAttribute('data-to') * (1 - Math.pow(1 - k, 4)));
+      });
+      if (t - t0 < end) requestAnimationFrame(tick);
+      else box.classList.add('is-filled');
     })(t0);
   };
   var io = new IntersectionObserver(function (es) {

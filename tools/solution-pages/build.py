@@ -225,21 +225,27 @@ def options_a(p):
 '''
 
 def cash_strip(p):
-    """Version B of the upfront-cash block: one row of figures between two full-width lines."""
+    """Version B of the upfront-cash block: four rings in the style of the homepage About stats,
+    between two full-width lines. The last ring (total) fills with gold once drawn."""
     if 'cash' in p and p['cash'] is None:
         return ''
     c = dict(CASH, **(p.get('cash') or {}))
     down = round(c['price'] * c['down'] / 100)
     total = down + c['registration'] + c['other']
-    cells = [(down, f"Down payment, {c['down']}%", ''), (c['registration'], 'Registration fees', ''),
-             (c['other'], 'Other costs', ''), (total, 'Total upfront cash', ' nm-f--total')]
-    li = ''.join(f'<li class="nm-f{m}"><b data-to="{v}">{aed(v)}</b><span>{E(t)}</span></li>' for v, t, m in cells)
+    cells = [(down, 'Down payment', f"{c['down']}% of the price", ''),
+             (c['registration'], 'Registration fees', '4% DLD fee and admin', ''),
+             (c['other'], 'Other costs', 'Agent, bank, valuation', ''),
+             (total, 'Total upfront cash', f"For an {aed(c['price'])} home", ' nm-rg--total')]
+    ring = ('<svg viewBox="0 0 180 180" aria-hidden="true"><circle class="nm-rg__f" cx="90" cy="90" r="89"></circle>'
+            '<circle class="nm-rg__d" cx="90" cy="90" r="89" pathLength="560"></circle></svg>')
+    li = ''.join(
+        f'<li class="nm-rg{m}" style="--d: {i * .3:.1f}s"><span class="nm-rg__c">{ring}'
+        f'<span class="nm-rg__n"><small>AED</small><b data-to="{v}" data-d="{i * 300}">{v:,}</b></span></span>'
+        f'<span class="nm-rg__l"><span>{E(t)}</span><span>{E(d)}</span></span></li>'
+        for i, (v, t, d, m) in enumerate(cells))
     return f'''  <div class="sp-in nm-cash nm-cash--b">
-    <div class="nm-sh rv">
-      <h3 class="nm-sh__h">How much cash do you need upfront?</h3>
-      <p class="nm-sh__s">Example for a home worth {aed(c['price'])}</p>
-    </div>
-    <ul class="nm-fig rv">{li}</ul>
+    <h3 class="nm-sh__h rv">How much cash do you need upfront?</h3>
+    <ul class="nm-fig">{li}</ul>
   </div>
 '''
 
@@ -358,22 +364,27 @@ SCRIPT = '''<script>
   }, { threshold: .3 });
   io.observe(box);
 })();
-/* solution page: upfront cash — lines draw like a thread and the figures count up once on screen */
+/* solution page: upfront cash — rings draw as on the homepage About stats, figures count up, the total ring fills */
 (function () {
   var box = document.querySelector('.nm-cash'); if (!box) return;
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || !('IntersectionObserver' in window)) return;
   box.classList.add('nm--js');
   var els = [].slice.call(box.querySelectorAll('[data-to]'));
-  var fmt = function (n) { return 'AED ' + Math.round(n).toLocaleString('en-US'); };
+  var pre = box.querySelector('.nm-tot__v') ? 'AED ' : '';
+  var fmt = function (n) { return pre + Math.round(n).toLocaleString('en-US'); };
+  els.forEach(function (el) { el.textContent = fmt(0); });
   var run = function () {
     box.classList.add('is-in');
-    var t0 = performance.now(), dur = 2400;
+    var t0 = performance.now(), dur = 2400, end = 0;
+    els.forEach(function (el) { end = Math.max(end, +(el.getAttribute('data-d') || 0) + dur); });
     (function tick(t) {
-      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      els.forEach(function (el) { el.textContent = fmt(+el.getAttribute('data-to') * e); });
-      if (k < 1) requestAnimationFrame(tick);
-      else setTimeout(function () { box.classList.add('is-filled'); }, 150);
+      els.forEach(function (el) {
+        var k = Math.max(0, Math.min(1, (t - t0 - (+el.getAttribute('data-d') || 0)) / dur));
+        el.textContent = fmt(+el.getAttribute('data-to') * (1 - Math.pow(1 - k, 4)));
+      });
+      if (t - t0 < end) requestAnimationFrame(tick);
+      else box.classList.add('is-filled');
     })(t0);
   };
   var io = new IntersectionObserver(function (es) {
