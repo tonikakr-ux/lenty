@@ -1757,8 +1757,8 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
     </article>
   </div>
 </section>
-<!-- ===== OPTIONS: how banks assess income + upfront cash (data: pages.py opts / opt_ic / cash, CASH) ===== -->
-<section class="ab-sec ab-sec--cream nm" aria-labelledby="h-opt">
+<!-- ===== OPTIONS (version B): income options with live illustrations + upfront cash strip (data: pages.py opts / cash, CASH) ===== -->
+<section class="ab-sec ab-sec--cream nm nm--b" aria-labelledby="h-opt">
   <div class="ab-head">
     <span class="rv wv tag">Options</span>
     <h2 id="h-opt" class="h2 wd ab-h"><span class="w">Three</span> <span class="w">ways</span> <span class="w">to</span> <span class="w">release</span> <span class="w">equity</span></h2>
@@ -1767,12 +1767,19 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
     <span aria-hidden="true" class="ln ab-line"></span>
   </div>
   <p class="rv sp-lead">The amount depends on the valuation, any loan still on the property and your income.</p>
-  <div class="sp-in">
-    <div class="nm-inc">
-      <article class="nm-c rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"></path></svg></span><h3>Mortgage-free home</h3><p>Borrow against a home you own outright.</p></article>
-      <article class="nm-c rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></svg></span><h3>Buyout + equity</h3><p>Move your existing loan and borrow extra in one step.</p></article>
-      <article class="nm-c rv"><span class="nm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 9-9M17 6l3 3"></path></svg></span><h3>Fund your next purchase</h3><p>Use the released cash as the down payment on another property.</p></article>
-    </div>
+  <div class="sp-in nm-ocs">
+    <article class="nm-oc rv">
+      <div class="sp-ringw" aria-hidden="true"><div class="sp-ring"><svg viewBox="0 0 120 120" width="136" height="136"><circle cx="60" cy="60" r="48" fill="none" stroke="#ddd5c2" stroke-width="14"></circle><circle cx="60" cy="60" r="48" fill="none" stroke="#c2a15b" stroke-width="14" stroke-dasharray="302" stroke-dashoffset="121" style="--o: 121"></circle></svg><span>Loan</span></div><div class="sp-leg"><span><i></i>Released</span><span><i></i>Kept</span></div></div>
+      <div class="nm-oc__b"><h3>Mortgage-free home</h3><p>Borrow against a home you own outright.</p></div>
+    </article>
+    <article class="nm-oc rv">
+      <div class="sp-opt__v" aria-hidden="true"><span class="sp-opt__k">Your home</span><div class="sp-row" style="--k: 0"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Value<b>Today</b></div><div class="sp-row" style="--k: 1"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Loan left<b>Less</b></div><div class="sp-row" style="--k: 2"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Equity<b>The rest</b></div></div>
+      <div class="nm-oc__b"><h3>Buyout + equity</h3><p>Move your existing loan and borrow extra in one step.</p></div>
+    </article>
+    <article class="nm-oc rv">
+      <div class="sp-opt__v sp-bars" aria-hidden="true"><span class="sp-opt__k">Portfolio value</span><div class="sp-bars__g"><i class="sp-bar" style="--k: 0; height: 30%"></i><i class="sp-bar" style="--k: 1; height: 30%"></i><i class="sp-bar" style="--k: 2; height: 55%"></i><i class="sp-bar" style="--k: 3; height: 55%"></i><i class="sp-bar" style="--k: 4; height: 80%"></i><i class="sp-bar" style="--k: 5; height: 100%"></i></div></div>
+      <div class="nm-oc__b"><h3>Fund your next purchase</h3><p>Use the released cash as the down payment on another property.</p></div>
+    </article>
   </div>
 </section>
 <!-- ===== DOCUMENTS: three papers + checklist (ticks draw on scroll, not clickable) ===== -->
@@ -2524,20 +2531,20 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
   }, { threshold: .3 });
   io.observe(box);
 })();
-/* solution page: upfront cash — the bar draws like a thread and the total counts up once the panel is on screen */
+/* solution page: upfront cash — lines draw like a thread and the figures count up once on screen */
 (function () {
   var box = document.querySelector('.nm-cash'); if (!box) return;
-  var v = box.querySelector('.nm-tot__v'), to = +v.getAttribute('data-to');
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || !('IntersectionObserver' in window)) return;
   box.classList.add('nm--js');
+  var els = [].slice.call(box.querySelectorAll('[data-to]'));
   var fmt = function (n) { return 'AED ' + Math.round(n).toLocaleString('en-US'); };
   var run = function () {
     box.classList.add('is-in');
     var t0 = performance.now(), dur = 2400;
     (function tick(t) {
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      v.textContent = fmt(to * e);
+      els.forEach(function (el) { el.textContent = fmt(+el.getAttribute('data-to') * e); });
       if (k < 1) requestAnimationFrame(tick);
     })(t0);
   };

@@ -241,3 +241,60 @@
   .nm-row b{grid-column:2;font-size:20px}
   .nm-lb{font-size:16px}
 }
+
+/* ===== Options, version B (nm--b, 14.12): cards with live mini illustrations + one strip of cash figures =====
+   Illustrations = .sp-opt__v / .sp-ringw / .sp-bars from the earlier option cards (CSS above). Strip lines run to the screen edges. */
+.nm--b{gap:48px}
+.nm-ocs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.nm-oc{display:grid;grid-template-rows:auto 1fr;gap:24px;padding:16px 16px 32px;border-radius:24px;background:#fffdf8;box-shadow:inset 0 0 0 1px #ece6d8}
+.nm-oc__b{display:grid;align-content:start;gap:8px;padding:0 16px}
+.nm-oc__b h3{margin:0;font-family:Prata,serif;font-weight:400;font-size:24px;line-height:120%;letter-spacing:-.02em;color:#002c1f}
+.nm-oc__b p{margin:0;font-size:16px;line-height:150%;color:#55645b;text-wrap:pretty}
+
+.nm-cash--b{display:grid;gap:32px;margin-top:32px}
+.nm-sh{display:grid;justify-items:center;gap:8px;text-align:center}
+.nm-sh__h{margin:0;font-family:Prata,serif;font-weight:400;font-size:32px;line-height:120%;letter-spacing:-.02em;color:#002c1f}
+.nm-sh__s{margin:0;font-size:16px;line-height:150%;color:#55645b}
+.nm-fig{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.nm-fig::before,.nm-fig::after{content:"";position:absolute;left:calc(50% - 50vw);width:100vw;height:1px;background:#ddd5c2;transform-origin:left center}
+.nm-fig::before{top:0}
+.nm-fig::after{bottom:0}
+.nm-f{position:relative;display:grid;justify-items:center;align-content:center;gap:8px;padding:40px 24px;text-align:center}
+.nm-f + .nm-f{box-shadow:inset 1px 0 0 #ddd5c2}
+.nm-f b{font-family:Prata,serif;font-weight:400;font-size:40px;line-height:110%;letter-spacing:-.02em;color:#002c1f;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nm-f span{font-size:16px;line-height:150%;color:#55645b}
+.nm-f--total::before{content:"";position:absolute;top:-1px;left:50%;width:48px;height:3px;margin-left:-24px;border-radius:9999px;background:#c2a15b}
+.nm-f--total span{color:#002c1f;font-weight:500}
+
+/* motion: the two edge lines draw left to right, then the figures rise and count up (JS) */
+.nm--js .nm-fig::before,.nm--js .nm-fig::after{transform:scaleX(0);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.nm--js .nm-fig::after{transition-delay:.15s}
+.nm--js .nm-f{opacity:0;transform:translateY(12px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
+.nm--js .nm-f:nth-child(1){transition-delay:.35s}
+.nm--js .nm-f:nth-child(2){transition-delay:.43s}
+.nm--js .nm-f:nth-child(3){transition-delay:.51s}
+.nm--js .nm-f:nth-child(4){transition-delay:.59s}
+.nm--js.is-in .nm-fig::before,.nm--js.is-in .nm-fig::after,.nm--js.is-in .nm-f{opacity:1;transform:none}
+
+@media (max-width:1100px){
+  .nm-f b{font-size:32px}
+}
+@media (max-width:960px){
+  .nm--b{gap:32px}
+  .nm-ocs{grid-template-columns:minmax(0,1fr);gap:16px}
+  .nm-oc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;align-items:center;padding:16px}
+  .nm-oc__b{padding:0 16px 0 8px}
+  .nm-sh__h{font-size:28px}
+  .nm-fig{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nm-f:nth-child(3){box-shadow:inset 0 1px 0 #ddd5c2}
+  .nm-f:nth-child(4){box-shadow:inset 1px 0 0 #ddd5c2,inset 0 1px 0 #ddd5c2}
+}
+@media (max-width:600px){
+  .nm-oc{grid-template-columns:minmax(0,1fr);padding:12px 12px 24px}
+  .nm-oc__b{padding:0 12px}
+  .nm-oc__b h3{font-size:20px}
+  .nm-sh__h{font-size:24px}
+  .nm-f{padding:24px 12px;gap:4px}
+  .nm-f b{font-size:24px}
+  .nm-f span{font-size:14px;line-height:140%}
+}

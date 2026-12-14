@@ -209,8 +209,8 @@ def cash_block(p):
   </div>
 '''
 
-def options(p):
-    """Options section: how banks assess income (one panel, three columns) + upfront cash statement."""
+def options_a(p):
+    """Options section, version A (14.12): how banks assess income (one panel, three columns) + upfront cash statement."""
     cols = ''
     for (t, x, fit, v), ic in zip(p['opts'], p['opt_ic']):
         cols += f'''      <article class="nm-c rv"><span class="nm-ic">{ico(ic)}</span><h3>{E(t)}</h3><p>{E(x)}</p></article>
@@ -222,6 +222,41 @@ def options(p):
 {cols}    </div>
   </div>
 {cash_block(p)}</section>
+'''
+
+def cash_strip(p):
+    """Version B of the upfront-cash block: one row of figures between two full-width lines."""
+    if 'cash' in p and p['cash'] is None:
+        return ''
+    c = dict(CASH, **(p.get('cash') or {}))
+    down = round(c['price'] * c['down'] / 100)
+    total = down + c['registration'] + c['other']
+    cells = [(down, f"Down payment, {c['down']}%", ''), (c['registration'], 'Registration fees', ''),
+             (c['other'], 'Other costs', ''), (total, 'Total upfront cash', ' nm-f--total')]
+    li = ''.join(f'<li class="nm-f{m}"><b data-to="{v}">{aed(v)}</b><span>{E(t)}</span></li>' for v, t, m in cells)
+    return f'''  <div class="sp-in nm-cash nm-cash--b">
+    <div class="nm-sh rv">
+      <h3 class="nm-sh__h">How much cash do you need upfront?</h3>
+      <p class="nm-sh__s">Example for a home worth {aed(c['price'])}</p>
+    </div>
+    <ul class="nm-fig rv">{li}</ul>
+  </div>
+'''
+
+def options(p):
+    """Options section, version B (14.12): three cards with live mini illustrations + one strip of cash figures."""
+    cards = ''
+    for t, x, fit, v in p['opts']:
+        cards += f'''    <article class="nm-oc rv">
+      {visual(v)}
+      <div class="nm-oc__b"><h3>{E(t)}</h3><p>{E(x)}</p></div>
+    </article>
+'''
+    return f'''<!-- ===== OPTIONS (version B): income options with live illustrations + upfront cash strip (data: pages.py opts / cash, CASH) ===== -->
+<section class="ab-sec ab-sec--cream nm nm--b" aria-labelledby="h-opt">
+{head('Options', 'h-opt', p['opt_h'], p['opt_lead'])}  <div class="sp-in nm-ocs">
+{cards}  </div>
+{cash_strip(p)}</section>
 '''
 
 def docs(p):
@@ -323,20 +358,20 @@ SCRIPT = '''<script>
   }, { threshold: .3 });
   io.observe(box);
 })();
-/* solution page: upfront cash — the bar draws like a thread and the total counts up once the panel is on screen */
+/* solution page: upfront cash — lines draw like a thread and the figures count up once on screen */
 (function () {
   var box = document.querySelector('.nm-cash'); if (!box) return;
-  var v = box.querySelector('.nm-tot__v'), to = +v.getAttribute('data-to');
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (still || !('IntersectionObserver' in window)) return;
   box.classList.add('nm--js');
+  var els = [].slice.call(box.querySelectorAll('[data-to]'));
   var fmt = function (n) { return 'AED ' + Math.round(n).toLocaleString('en-US'); };
   var run = function () {
     box.classList.add('is-in');
     var t0 = performance.now(), dur = 2400;
     (function tick(t) {
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-      v.textContent = fmt(to * e);
+      els.forEach(function (el) { el.textContent = fmt(+el.getAttribute('data-to') * e); });
       if (k < 1) requestAnimationFrame(tick);
     })(t0);
   };
