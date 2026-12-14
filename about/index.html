@@ -1720,43 +1720,38 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (prefers-reduced-motion:reduce){html.ln-js .ln{transform:none;transition:none}}
 </style>
 <style>
-/* ===== 14.12 c: Why Lenty cards in the 'Audited report' style (design-preferences: Анімації-ілюстрації в картках, rules 1–6) =====
-   Paper card on the dark section · scene plate on top: light gradient, glass decor, one white main object, gold + green accents, varied shapes.
-   pl: glass pills fall into place, the white one ('Declined before') gets a green check · bk: one white disc (your file) → three glass banks, the middle turns green ·
+/* ===== 14.12 c (v2, 11:10): Why Lenty — scenes sit right on the green cards (design-preferences: Анімації-ілюстрації в картках, rules 1–6) =====
+   Green card #1f5240 as before: title + text on top, scene at the bottom, round button bottom-right. Glass on green, one white main object, gold accent.
+   pl: glass pills fall into place, the white one ('Declined before') gets a green check · bk: white disc (your file) → three glass banks, the middle turns gold ·
    hs: gold thread through two dots to a white house with a green door, glass sun behind. Reveal once on screen, then a slow drift. */
-.ab-why__c{min-height:0;gap:0;padding:16px 16px 24px;border-radius:24px;background:#fffdf8;color:#002c1f;box-shadow:inset 0 0 0 1px #ece6d8}
-.ab-why__b{display:grid;gap:8px;padding:24px 16px 24px}
-.ab-why__t{font-size:28px;line-height:120%}
-.ab-why__x{max-width:none;font-size:16px;line-height:150%;color:#55645b}
-.ab-why__go{position:static;flex:none;margin:auto 0 0 auto}
-@media (hover:hover){.ab-why__c:hover .ab-why__go{background:#1f5240}}
-.wy{position:relative;height:280px;border-radius:16px;overflow:hidden;display:grid;place-items:center;
-  background:radial-gradient(80% 70% at 12% 0%,#efe3c7 0%,rgba(239,227,199,0) 62%),linear-gradient(160deg,#f4efe3 0%,#ece6d8 100%)}
-.wy-st{position:relative;width:300px;height:220px;animation:wy-drift 8s ease-in-out 2.8s infinite alternate}
+.wy{position:relative;display:grid;place-items:center;height:320px;margin:auto -40px 0;padding-bottom:56px;box-sizing:border-box;
+  background:radial-gradient(60% 55% at 50% 52%,rgba(239,227,199,.14) 0%,rgba(239,227,199,0) 100%)}
+.wy-st{position:relative;width:300px;height:220px;scale:1.12;animation:wy-drift 8s ease-in-out 2.8s infinite alternate}
 .wy-st>*{position:absolute}
-.wy-pl,.wy-bk,.wy-sun{background:linear-gradient(135deg,rgba(255,253,248,.66),rgba(255,253,248,.3));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24)}
+.wy-pl,.wy-bk,.wy-sun{background:linear-gradient(135deg,rgba(255,253,248,.2),rgba(255,253,248,.06));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  box-shadow:inset 0 0 0 1px rgba(255,253,248,.3),0 16px 32px -16px rgba(0,0,0,.45)}
+.wy-white{background:#fffdf8;box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5)}
 .wy-ck{stroke-dasharray:1;stroke-dashoffset:0}
 /* pills */
-.wy-pl{left:var(--x);top:var(--y);display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:9999px;white-space:nowrap;font-size:16px;font-weight:500;color:#002c1f;
+.wy-pl{left:var(--x);top:var(--y);display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:9999px;white-space:nowrap;font-size:16px;font-weight:500;color:#efe3c7;
   rotate:var(--r);animation:wy-fall 1.2s cubic-bezier(.22,1,.36,1) var(--d) backwards,wy-sway 9s ease-in-out 2.8s infinite alternate}
 .wy-pl:nth-child(even){animation-direction:normal,alternate-reverse}
-.wy-pl--w{height:52px;padding:0 24px 0 10px;font-size:18px;background:#fffdf8;box-shadow:inset 0 0 0 1px #ece6d8,0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24)}
+.wy-pl--w{height:52px;padding:0 24px 0 10px;font-size:18px;color:#002c1f;background:#fffdf8;box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5)}
 .wy-pl--w i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1f5240;color:#efe3c7;animation:wy-pop .8s cubic-bezier(.22,1,.36,1) 1.8s backwards}
 .wy-pl--w .wy-ck{animation:wy-draw .6s cubic-bezier(.65,0,.35,1) 2.2s backwards}
 /* banks */
 .wy-ln{inset:0;width:300px;height:220px}
-.wy-ln path{stroke:#ddd5c2;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;animation:wy-draw 1s cubic-bezier(.65,0,.35,1) var(--d) backwards}
+.wy-ln path{stroke:rgba(239,227,199,.35);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;animation:wy-draw 1s cubic-bezier(.65,0,.35,1) var(--d) backwards}
 .wy-ln path.wy-ln--on{stroke:#c2a15b;stroke-width:2}
 .wy-me{left:20px;top:66px;width:88px;height:88px;border-radius:50%;background:#fffdf8;display:grid;align-content:center;justify-items:center;gap:7px;
-  box-shadow:inset 0 0 0 1px #ece6d8,0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24);animation:wy-rise 1s cubic-bezier(.22,1,.36,1) .2s backwards}
+  box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5);animation:wy-rise 1s cubic-bezier(.22,1,.36,1) .2s backwards}
 .wy-me i{display:block;width:36px;height:4px;border-radius:8px;background:#ece6d8}
 .wy-me i:nth-child(2){width:28px}
-.wy-me i:last-child{width:20px;background:#c2a15b}
-.wy-bk{left:206px;top:calc(var(--y) - 26px);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#efe3c7;animation:wy-in 1s cubic-bezier(.22,1,.36,1) var(--d) backwards,wy-sway 8s ease-in-out 2.8s infinite alternate}
+.wy-me i:last-child{width:20px;background:#1f5240}
+.wy-bk{left:206px;top:calc(var(--y) - 26px);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fffdf8;animation:wy-in 1s cubic-bezier(.22,1,.36,1) var(--d) backwards,wy-sway 8s ease-in-out 2.8s infinite alternate}
 .wy-bk:nth-of-type(odd){animation-direction:normal,alternate-reverse}
-.wy-bk--on{left:200px;top:80px;width:64px;height:64px;background:#1f5240;box-shadow:0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24);
-  animation:wy-in 1s cubic-bezier(.22,1,.36,1) var(--d) backwards,wy-green 1s cubic-bezier(.65,0,.35,1) 1.9s backwards}
+.wy-bk--on{left:200px;top:80px;width:64px;height:64px;background:#c2a15b;box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5);
+  animation:wy-in 1s cubic-bezier(.22,1,.36,1) var(--d) backwards,wy-gold 1s cubic-bezier(.65,0,.35,1) 1.9s backwards,wy-sway 8s ease-in-out 2.9s infinite alternate}
 .wy-bk--on svg{width:22px;height:22px}
 .wy-bk--on .wy-ck{animation:wy-draw .6s cubic-bezier(.65,0,.35,1) 2.5s backwards}
 /* house */
@@ -1764,9 +1759,9 @@ html.ln-js .ln.is-drawn{transform:none}
 .wy-th{inset:0;width:300px;height:220px}
 .wy-th path{stroke:#c2a15b;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;animation:wy-draw 1.6s cubic-bezier(.65,0,.35,1) .9s backwards}
 .wy-dt{left:calc(var(--x) - 8px);top:calc(var(--y) - 8px);width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#fffdf8;border:2px solid #c2a15b;animation:wy-pop .7s cubic-bezier(.22,1,.36,1) var(--d) backwards}
-.wy-hs{left:168px;top:68px;width:128px;height:128px;overflow:visible;filter:drop-shadow(0 16px 16px rgba(0,44,31,.14)) drop-shadow(0 1px 1px rgba(0,44,31,.06));
+.wy-hs{left:168px;top:68px;width:128px;height:128px;overflow:visible;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35)) drop-shadow(0 1px 1px rgba(0,0,0,.12));
   animation:wy-rise 1s cubic-bezier(.22,1,.36,1) .5s backwards}
-.wy-hs__b{fill:#fffdf8;stroke:#ece6d8;stroke-width:1;stroke-linejoin:round}
+.wy-hs__b{fill:#fffdf8}
 .wy-hs__d{fill:#1f5240;transform-box:fill-box;transform-origin:bottom;animation:wy-door 1s cubic-bezier(.22,1,.36,1) 2.3s backwards}
 /* start when the card is on screen */
 .wy-js .ab-why__c:not(.is-in) .wy *{animation-play-state:paused}
@@ -1775,14 +1770,14 @@ html.ln-js .ln.is-drawn{transform:none}
 @keyframes wy-rise{from{opacity:0;transform:translateY(24px)}}
 @keyframes wy-pop{from{opacity:0;transform:scale(.6)}}
 @keyframes wy-draw{from{stroke-dashoffset:1}}
-@keyframes wy-green{from{background:rgba(255,253,248,.5);color:transparent}}
+@keyframes wy-gold{from{background:rgba(255,253,248,.12);color:transparent}}
 @keyframes wy-door{from{transform:scaleY(0)}}
-@keyframes wy-drift{from{transform:translateY(0)}to{transform:translateY(-6px)}}
-@keyframes wy-sway{from{translate:0 0}to{translate:4px 6px}}
+@keyframes wy-drift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+@keyframes wy-sway{from{translate:0 0}to{translate:5px 7px}}
 @media (prefers-reduced-motion:reduce){.wy *{animation:none!important}}
-@media (max-width:1279px){.ab-why__c{padding:16px 16px 24px}.ab-why__t{font-size:24px}.wy-st{scale:.92}}
-@media (max-width:960px){.ab-why__c{min-height:0}}
-@media (max-width:600px){.ab-why__c{padding:12px 12px 20px;border-radius:16px}.ab-why__b{padding:20px 12px 20px}.ab-why__t{font-size:24px}.ab-why__x{font-size:16px}.wy{height:248px}.wy-st{scale:.88}}
+@media (max-width:1279px){.wy{margin:auto -32px 0}.wy-st{scale:.92}}
+@media (max-width:960px){.wy{height:300px}}
+@media (max-width:600px){.wy{margin:auto -24px 0;height:280px;padding-bottom:48px}.wy-st{scale:.86}}
 </style>
 <script>document.documentElement.classList.add('wy-js')</script>
 <script>document.documentElement.classList.add('ln-js')</script>
@@ -1937,18 +1932,21 @@ html.ln-js .ln.is-drawn{transform:none}
   </div>
   <div class="ab-why">
     <a href="../index.html#mortgages" class="ab-why__c rv">
+      <span class="ab-why__t">Complex cases</span>
+      <span class="ab-why__x">Non-residents, business owners and applicants who were already declined. We build the file a bank’s checklist doesn’t fit.</span>
       <span class="wy wy--pl" aria-hidden="true"><span class="wy-st"><span class="wy-pl" style="--x: 8px; --y: 22px; --r: -6deg; --d: 0.2s">Non-resident</span><span class="wy-pl" style="--x: 140px; --y: 8px; --r: 5deg; --d: 0.35s">Self-employed</span><span class="wy-pl" style="--x: 184px; --y: 150px; --r: -4deg; --d: 0.5s">Freelancer</span><span class="wy-pl" style="--x: 4px; --y: 152px; --r: 4deg; --d: 0.65s">Business owner</span><span class="wy-pl wy-pl--w" style="--x: 52px; --y: 82px; --r: -2deg; --d: 0.95s"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="wy-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></i>Declined before</span></span></span>
-      <span class="ab-why__b"><span class="ab-why__t">Complex cases</span><span class="ab-why__x">Non-residents, business owners and applicants who were already declined. We build the file a bank’s checklist doesn’t fit.</span></span>
       <span class="ab-why__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
     </a>
     <a href="../index.html#calculator" class="ab-why__c rv">
+      <span class="ab-why__t">20+ banks, one application</span>
+      <span class="ab-why__x">You apply once. We compare UAE lenders on the full cost and send your file where a yes is most likely.</span>
       <span class="wy wy--bk" aria-hidden="true"><span class="wy-st"><svg class="wy-ln" viewBox="0 0 300 220" fill="none"><path pathLength="1" style="--d: .9s" d="M104 110C160 110 160 40 206 40"></path><path pathLength="1" class="wy-ln--on" style="--d: 1.05s" d="M104 110H206"></path><path pathLength="1" style="--d: 1.2s" d="M104 110C160 110 160 180 206 180"></path></svg><span class="wy-me"><i></i><i></i><i></i></span><span class="wy-bk" style="--y: 40px; --d: .7s"></span><span class="wy-bk wy-bk--on" style="--y: 110px; --d: .85s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="wy-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></span><span class="wy-bk" style="--y: 180px; --d: 1s"></span></span></span>
-      <span class="ab-why__b"><span class="ab-why__t">20+ banks, one application</span><span class="ab-why__x">You apply once. We compare UAE lenders on the full cost and send your file where a yes is most likely.</span></span>
       <span class="ab-why__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
     </a>
     <a href="#how" class="ab-why__c rv">
+      <span class="ab-why__t">With you until the keys</span>
+      <span class="ab-why__x">One advisor and a legal specialist stay on your case, from the first call to the trustee office.</span>
       <span class="wy wy--hs" aria-hidden="true"><span class="wy-st"><span class="wy-sun"></span><svg class="wy-th" viewBox="0 0 300 220" fill="none"><path pathLength="1" d="M18 196C70 196 70 140 118 140S170 182 212 182"></path></svg><span class="wy-dt" style="--x: 18px; --y: 196px; --d: .9s"></span><span class="wy-dt" style="--x: 118px; --y: 140px; --d: 1.35s"></span><svg class="wy-hs" viewBox="0 0 120 120"><path class="wy-hs__b" d="M12 58 60 18l48 40v54a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8z"></path><rect class="wy-hs__d" x="46" y="74" width="28" height="46" rx="14"></rect></svg></span></span>
-      <span class="ab-why__b"><span class="ab-why__t">With you until the keys</span><span class="ab-why__x">One advisor and a legal specialist stay on your case, from the first call to the trustee office.</span></span>
       <span class="ab-why__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>
     </a>
   </div>
