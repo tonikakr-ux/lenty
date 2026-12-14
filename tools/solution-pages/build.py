@@ -102,7 +102,6 @@ def challenge(p):
 {head('The challenge', 'h-ch', 'Why banks say no — and how we say yes', p['ch_lead'])}  <div class="cd rv">
     <ol class="cd-l">
 {li}    </ol>
-    <span class="cd-ar" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
     <div class="cd-p" aria-live="polite">
       <div class="cd-top"><span class="cd-lb">What we do</span></div>
       <div class="cd-ss">
@@ -198,7 +197,7 @@ def docs(p):
         groups += f'<div class="dx-g"><h3 class="dx-gh">{E(lbl)}</h3><ul class="dx-l">{li}</ul></div>\n        '
     n = sum(len(x[1]) for x in p['tabs'])
     return f'''<!-- ===== DOCUMENTS: three papers + checklist (ticks draw on scroll, not clickable) ===== -->
-<section class="ab-sec ab-sec--paper" aria-labelledby="h-docs">
+<section class="ab-sec ab-sec--cream" aria-labelledby="h-docs">
 {head('Documents', 'h-docs', 'What you’ll need to apply', p['docs_lead'])}  <div class="sp-in">
     <div class="dx">
       {art}
