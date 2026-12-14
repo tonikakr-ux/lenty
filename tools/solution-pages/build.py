@@ -172,6 +172,9 @@ def options_cards(p):
 {more}</section>
 '''
 
+import hashlib as _hl
+CSS_V = _hl.sha1(open(os.path.join(ROOT, 'mortgages', 'solution.css'), 'rb').read()).hexdigest()[:10]
+
 def aed(n):
     return f'AED {n:,.0f}'
 
@@ -414,7 +417,9 @@ def build(p):
     h = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{A(p["desc"])}">', h)
     h = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="https://lenty.com/mortgages/{p["slug"]}">', h)
     h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: jsonld(p), h, flags=re.S)
-    h += '<link rel="stylesheet" href="../solution.css">\n'
+    # cache-busting: the URL changes whenever solution.css changes, so a browser or the Pages CDN
+    # never pairs new page markup with an old cached stylesheet
+    h += f'<link rel="stylesheet" href="../solution.css?v={CSS_V}">\n'
     tail = up(TAIL)
     # the about page marks its own footer links as current; solution pages are not about/faq
     tail = tail.replace('<a href="./" class="lf-nl" aria-current="page">FAQ', '<a href="../../faq/" class="lf-nl">FAQ')
