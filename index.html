@@ -1434,6 +1434,11 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (max-width:960px){.bl-hero{padding-bottom:64px}}
 @media (max-width:680px){.bl-hero{padding-bottom:48px}}
 @media (prefers-reduced-motion:reduce){html.ln-js .ln{transform:none;transition:none}}
+/* ===== 14.12 d: How it works — narrower photo, more air between the steps and the stage ===== */
+@media (min-width:961px){
+  .hw__in{max-width:1200px;grid-template-columns:400px minmax(0,640px);justify-content:space-between;gap:72px}
+  .hw__stage{height:min(calc(100svh - 200px),680px)}
+}
 </style>
 <script>document.documentElement.classList.add('ln-js')</script>
 </head>

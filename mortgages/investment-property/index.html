@@ -1778,10 +1778,19 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (max-width:1279px){.wy{margin:auto -32px 0}.wy-st{scale:.92}}
 @media (max-width:960px){.wy{height:300px}}
 @media (max-width:600px){.wy{margin:auto -24px 0;height:280px;padding-bottom:48px}.wy-st{scale:.86}}
+/* ===== 14.12 d: no cream band under the photo header (the next section starts right after it) ===== */
+.bl.ab-top{padding-bottom:0}
+/* one heading rhythm on phones too (reference: Your advisors) — 32 between tag block, line, lead and content */
+@media (max-width:600px){.ab-sec{gap:32px}}
+/* How it works: narrower photo, more air between the steps and the stage */
+@media (min-width:961px){
+  .hw__in{max-width:1200px;grid-template-columns:400px minmax(0,640px);justify-content:space-between;gap:72px}
+  .hw__stage{height:min(calc(100svh - 200px),680px)}
+}
 </style>
 <script>document.documentElement.classList.add('wy-js')</script>
 <script>document.documentElement.classList.add('ln-js')</script>
-<link rel="stylesheet" href="../solution.css?v=e7a9a1b31c">
+<link rel="stylesheet" href="../solution.css?v=1ed1ca17d7">
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="../"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1886,19 +1895,19 @@ html.ln-js .ln.is-drawn{transform:none}
   <p class="rv sp-lead">If you already own a home, in the UAE or abroad, the next purchase is treated as an investment or a second property.</p>
   <div class="sp-in sp-who">
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V11l6-5 6 5v10M16 21v-7h4v7M8 21v-5h4v5"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Second home</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 21h20M4 21V11l6-5 6 5v10M16 21v-7h4v7M8 21v-5h4v5"></path></svg></div>
       <div class="sp-who__t"><h3>Second-home buyers</h3><p>A holiday or family home alongside your main one.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 9-9M17 6l3 3"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Rental income</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 9-9M17 6l3 3"></path></svg></div>
       <div class="sp-who__t"><h3>Buy-to-let investors</h3><p>Buying to rent out, short or long term.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Portfolio</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg></div>
       <div class="sp-who__t"><h3>Portfolio builders</h3><p>Adding a third or fourth unit.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>From abroad</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></div>
       <div class="sp-who__t"><h3>Investors abroad</h3><p>Investing in Dubai from overseas.</p></div>
     </article>
   </div>

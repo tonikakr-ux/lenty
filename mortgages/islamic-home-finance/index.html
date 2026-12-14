@@ -1778,10 +1778,19 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (max-width:1279px){.wy{margin:auto -32px 0}.wy-st{scale:.92}}
 @media (max-width:960px){.wy{height:300px}}
 @media (max-width:600px){.wy{margin:auto -24px 0;height:280px;padding-bottom:48px}.wy-st{scale:.86}}
+/* ===== 14.12 d: no cream band under the photo header (the next section starts right after it) ===== */
+.bl.ab-top{padding-bottom:0}
+/* one heading rhythm on phones too (reference: Your advisors) — 32 between tag block, line, lead and content */
+@media (max-width:600px){.ab-sec{gap:32px}}
+/* How it works: narrower photo, more air between the steps and the stage */
+@media (min-width:961px){
+  .hw__in{max-width:1200px;grid-template-columns:400px minmax(0,640px);justify-content:space-between;gap:72px}
+  .hw__stage{height:min(calc(100svh - 200px),680px)}
+}
 </style>
 <script>document.documentElement.classList.add('wy-js')</script>
 <script>document.documentElement.classList.add('ln-js')</script>
-<link rel="stylesheet" href="../solution.css?v=e7a9a1b31c">
+<link rel="stylesheet" href="../solution.css?v=1ed1ca17d7">
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="../"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1886,19 +1895,19 @@ html.ln-js .ln.is-drawn{transform:none}
   <p class="rv sp-lead">Islamic home finance is open to UAE nationals, residents and, at some banks, non-residents. You don’t need to be Muslim to choose it.</p>
   <div class="sp-in sp-who">
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Resident</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></div>
       <div class="sp-who__t"><h3>Residents buying a home</h3><p>Salaried or self-employed, with a UAE visa.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Up to 85%</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></div>
       <div class="sp-who__t"><h3>UAE nationals</h3><p>Higher limits on a first home.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Buyout</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-4-4M20 16H6l4 4"></path></svg></div>
       <div class="sp-who__t"><h3>Switching from conventional</h3><p>Moving an existing mortgage to an Islamic one.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>From abroad</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg></div>
       <div class="sp-who__t"><h3>Non-residents</h3><p>Some Islamic banks lend to buyers abroad.</p></div>
     </article>
   </div>

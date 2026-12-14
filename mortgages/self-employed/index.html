@@ -1778,10 +1778,19 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (max-width:1279px){.wy{margin:auto -32px 0}.wy-st{scale:.92}}
 @media (max-width:960px){.wy{height:300px}}
 @media (max-width:600px){.wy{margin:auto -24px 0;height:280px;padding-bottom:48px}.wy-st{scale:.86}}
+/* ===== 14.12 d: no cream band under the photo header (the next section starts right after it) ===== */
+.bl.ab-top{padding-bottom:0}
+/* one heading rhythm on phones too (reference: Your advisors) — 32 between tag block, line, lead and content */
+@media (max-width:600px){.ab-sec{gap:32px}}
+/* How it works: narrower photo, more air between the steps and the stage */
+@media (min-width:961px){
+  .hw__in{max-width:1200px;grid-template-columns:400px minmax(0,640px);justify-content:space-between;gap:72px}
+  .hw__stage{height:min(calc(100svh - 200px),680px)}
+}
 </style>
 <script>document.documentElement.classList.add('wy-js')</script>
 <script>document.documentElement.classList.add('ln-js')</script>
-<link rel="stylesheet" href="../solution.css?v=e7a9a1b31c">
+<link rel="stylesheet" href="../solution.css?v=1ed1ca17d7">
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="../"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1860,7 +1869,7 @@ html.ln-js .ln.is-drawn{transform:none}
   <div class="cd rv">
     <ol class="cd-l">
       <li class="cd-i" style="--d: 0s"><span class="cd-n">01</span><div><h3 class="cd-t">Your profit looks too low</h3><p class="cd-x">Tax deductions reduce the income banks use to assess your application.</p></div><i class="cd-b" aria-hidden="true"></i><label class="cd-hit"><input type="radio" name="cd-pick" aria-label="Your profit looks too low"></label></li>
-      <li class="cd-i" style="--d: 3s"><span class="cd-n">02</span><div><h3 class="cd-t">Your business is too young</h3><p class="cd-x">Many banks require two full years of trading history.</p></div><i class="cd-b" aria-hidden="true"></i><label class="cd-hit"><input type="radio" name="cd-pick" aria-label="Your business is too young"></label></li>
+      <li class="cd-i" style="--d: 3s"><span class="cd-n">02</span><div><h3 class="cd-t">Your business is too young</h3><p class="cd-x">Many banks require two full years of trading history before they look at your income.</p></div><i class="cd-b" aria-hidden="true"></i><label class="cd-hit"><input type="radio" name="cd-pick" aria-label="Your business is too young"></label></li>
       <li class="cd-i" style="--d: 6s"><span class="cd-n">03</span><div><h3 class="cd-t">Income across accounts</h3><p class="cd-x">Salary, dividends and transfers can be difficult for banks to assess together.</p></div><i class="cd-b" aria-hidden="true"></i><label class="cd-hit"><input type="radio" name="cd-pick" aria-label="Income across accounts"></label></li>
     </ol>
     <div class="cd-p" aria-live="polite">
@@ -1886,19 +1895,19 @@ html.ln-js .ln.is-drawn{transform:none}
   <p class="rv sp-lead">If your income comes from a business you own, banks treat you as self-employed, whatever your job title says.</p>
   <div class="sp-in sp-who">
     <article class="sp-who__c rv">
-      <div class="sp-who__m"><img src="../../images/solutions/self-employed-owner.jpg" alt="Business owner in his Dubai office" width="864" height="1080" loading="lazy" decoding="async"><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Trade licence · LLC</span></div>
+      <div class="sp-who__m"><img src="../../images/solutions/self-employed-owner.jpg" alt="Business owner in his Dubai office" width="864" height="1080" loading="lazy" decoding="async"></div>
       <div class="sp-who__t"><h3>Company owners</h3><p>Shareholders in a mainland or free zone company.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m"><img src="../../images/solutions/self-employed-freelancer.jpg" alt="Freelancer working on a laptop in a café" width="864" height="1080" loading="lazy" decoding="async"><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Freelance permit</span></div>
+      <div class="sp-who__m"><img src="../../images/solutions/self-employed-freelancer.jpg" alt="Freelancer working on a laptop in a café" width="864" height="1080" loading="lazy" decoding="async"></div>
       <div class="sp-who__t"><h3>Freelancers</h3><p>Working on a UAE freelance permit or licence.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m"><img src="../../images/solutions/self-employed-partners.jpg" alt="Two business partners reviewing documents" width="864" height="1080" loading="lazy" decoding="async"><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Salary + dividends</span></div>
-      <div class="sp-who__t"><h3>Partners and directors</h3><p>Paid through salary, dividends or both.</p></div>
+      <div class="sp-who__m"><img src="../../images/solutions/self-employed-partners.jpg" alt="Two business partners reviewing documents" width="864" height="1080" loading="lazy" decoding="async"></div>
+      <div class="sp-who__t"><h3>Partners and directors</h3><p>Paid through a salary, dividends or both, from a company you co-own.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m"><img src="../../images/solutions/self-employed-shop.jpg" alt="Coffee shop owner at his counter" width="864" height="1080" loading="lazy" decoding="async"><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>One licence, own name</span></div>
+      <div class="sp-who__m"><img src="../../images/solutions/self-employed-shop.jpg" alt="Coffee shop owner at his counter" width="864" height="1080" loading="lazy" decoding="async"></div>
       <div class="sp-who__t"><h3>Sole establishments</h3><p>Trading under your own name on one licence.</p></div>
     </article>
   </div>

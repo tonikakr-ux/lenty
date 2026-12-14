@@ -124,7 +124,7 @@ def who(p):
         else:
             media = f'<div class="sp-who__m sp-who__m--ic">{ico(icon)}'
         cards += f'''    <article class="sp-who__c rv">
-      {media}<span class="sp-chip"><i>{CK}</i>{E(chip)}</span></div>
+      {media}</div>
       <div class="sp-who__t"><h3>{E(t)}</h3><p>{E(x)}</p></div>
     </article>
 '''

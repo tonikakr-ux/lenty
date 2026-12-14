@@ -1778,10 +1778,19 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (max-width:1279px){.wy{margin:auto -32px 0}.wy-st{scale:.92}}
 @media (max-width:960px){.wy{height:300px}}
 @media (max-width:600px){.wy{margin:auto -24px 0;height:280px;padding-bottom:48px}.wy-st{scale:.86}}
+/* ===== 14.12 d: no cream band under the photo header (the next section starts right after it) ===== */
+.bl.ab-top{padding-bottom:0}
+/* one heading rhythm on phones too (reference: Your advisors) — 32 between tag block, line, lead and content */
+@media (max-width:600px){.ab-sec{gap:32px}}
+/* How it works: narrower photo, more air between the steps and the stage */
+@media (min-width:961px){
+  .hw__in{max-width:1200px;grid-template-columns:400px minmax(0,640px);justify-content:space-between;gap:72px}
+  .hw__stage{height:min(calc(100svh - 200px),680px)}
+}
 </style>
 <script>document.documentElement.classList.add('wy-js')</script>
 <script>document.documentElement.classList.add('ln-js')</script>
-<link rel="stylesheet" href="../solution.css?v=e7a9a1b31c">
+<link rel="stylesheet" href="../solution.css?v=1ed1ca17d7">
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="../"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1886,19 +1895,19 @@ html.ln-js .ln.is-drawn{transform:none}
   <p class="rv sp-lead">If you’ve never owned property in the UAE, banks treat your first home more generously, with higher limits and a lower down payment.</p>
   <div class="sp-in sp-who">
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Residence visa</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></div>
       <div class="sp-who__t"><h3>Salaried expats</h3><p>Earning a monthly salary with a UAE residence visa.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 3a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Joint mortgage</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 3a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"></path></svg></div>
       <div class="sp-who__t"><h3>Couples buying together</h3><p>Two incomes on one joint application.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Up to 85%</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"></path></svg></div>
       <div class="sp-who__t"><h3>UAE nationals</h3><p>Higher limits on a first home, up to 85%.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 9-9M17 6l3 3"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>From renting</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 9-9M17 6l3 3"></path></svg></div>
       <div class="sp-who__t"><h3>Renters ready to buy</h3><p>Turning a monthly rent into a home of your own.</p></div>
     </article>
   </div>

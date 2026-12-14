@@ -12,7 +12,7 @@
 .sp-th:hover{background-size:100% 1px}.sp-th:hover svg{transform:translateX(4px)}
 
 /* ---------- Why banks say no: problem list → live solution panel ---------- */
-.cd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;width:100%;max-width:1080px;margin:16px auto 0}
+.cd{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;width:100%;max-width:1080px;margin:0 auto}
 .cd-l{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
 .cd-i{position:relative;overflow:hidden;display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;padding:28px 32px;border-radius:16px;border:1px solid #ddd5c2;animation:cd-it 9s cubic-bezier(.65,0,.35,1) infinite both;animation-delay:var(--d);transition:background .45s,border-color .45s,box-shadow .45s}
 .cd-i:hover{border-color:#c2a15b}
@@ -48,7 +48,7 @@
 @keyframes cd-sol{0%{opacity:0;transform:translateY(24px)}5%,29%{opacity:1;transform:none}33%,100%{opacity:0;transform:translateY(-16px)}}
 
 /* ---------- Who it's for ---------- */
-.sp-who{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.sp-who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .sp-who__c{display:flex;flex-direction:column;gap:20px;margin:0}
 .sp-who__m{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#ece6d8}
 .sp-who__m img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -376,3 +376,18 @@
 .ab-sec--dark .nm-fig::before,.ab-sec--dark .nm-fig::after{background:#1f5240}
 .ab-sec--dark .nm-f + .nm-f{box-shadow:inset 1px 0 0 #1f5240}
 @media (max-width:960px){.ab-sec--dark .nm-f:nth-child(3){box-shadow:inset 0 1px 0 #1f5240}.ab-sec--dark .nm-f:nth-child(4){box-shadow:inset 1px 0 0 #1f5240,inset 0 1px 0 #1f5240}}
+
+/* ===== 14.12 d: one heading rhythm everywhere (reference: Your advisors on the homepage) =====
+   tag → 16 → title → 32 → line → 32 → lead → 32 → content; no extra margins inside sections. */
+.nm,.nm--b{gap:32px}
+
+/* ===== 14.12 d: Documents — lower card (tighter list, smaller paper stack) ===== */
+.dx{padding:40px;gap:56px;grid-template-columns:minmax(0,480px) minmax(0,1fr)}
+.dx-art{min-height:0}
+.dx-st{scale:.84}
+.dx-ck-w{gap:28px}
+.dx-gh{padding-bottom:12px}
+.dx-i{padding:12px 0;gap:14px}
+.dx-n{font-size:16px}
+@media (max-width:1000px){.dx{grid-template-columns:minmax(0,1fr);padding:32px;gap:32px}.dx-art{height:360px}}
+@media (max-width:600px){.dx{padding:20px 20px 28px}.dx-art{height:300px}.dx-st{scale:.62}}

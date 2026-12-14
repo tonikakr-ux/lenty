@@ -1778,10 +1778,19 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (max-width:1279px){.wy{margin:auto -32px 0}.wy-st{scale:.92}}
 @media (max-width:960px){.wy{height:300px}}
 @media (max-width:600px){.wy{margin:auto -24px 0;height:280px;padding-bottom:48px}.wy-st{scale:.86}}
+/* ===== 14.12 d: no cream band under the photo header (the next section starts right after it) ===== */
+.bl.ab-top{padding-bottom:0}
+/* one heading rhythm on phones too (reference: Your advisors) — 32 between tag block, line, lead and content */
+@media (max-width:600px){.ab-sec{gap:32px}}
+/* How it works: narrower photo, more air between the steps and the stage */
+@media (min-width:961px){
+  .hw__in{max-width:1200px;grid-template-columns:400px minmax(0,640px);justify-content:space-between;gap:72px}
+  .hw__stage{height:min(calc(100svh - 200px),680px)}
+}
 </style>
 <script>document.documentElement.classList.add('wy-js')</script>
 <script>document.documentElement.classList.add('ln-js')</script>
-<link rel="stylesheet" href="../solution.css?v=e7a9a1b31c">
+<link rel="stylesheet" href="../solution.css?v=1ed1ca17d7">
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="../"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1886,19 +1895,19 @@ html.ln-js .ln.is-drawn{transform:none}
   <p class="rv sp-lead">If you own a home outright, or owe much less than it’s worth, you may be able to borrow against the difference.</p>
   <div class="sp-in sp-who">
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Mortgage-free</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-6h4v6"></path></svg></div>
       <div class="sp-who__t"><h3>Mortgage-free owners</h3><p>The property is fully paid off.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Buyout + equity</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"></path></svg></div>
       <div class="sp-who__t"><h3>Owners mid-mortgage</h3><p>You’ve paid down the loan and the value has grown.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 9-9M17 6l3 3"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Next purchase</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"></circle><path d="m11 12 9-9M17 6l3 3"></path></svg></div>
       <div class="sp-who__t"><h3>Investors buying again</h3><p>Using one property to fund the next.</p></div>
     </article>
     <article class="sp-who__c rv">
-      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 21h8V9l-8-3M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01"></path></svg><span class="sp-chip"><i><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"></path></svg></i>Business use</span></div>
+      <div class="sp-who__m sp-who__m--ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l8-3v19M12 21h8V9l-8-3M8 9h.01M8 13h.01M8 17h.01M16 13h.01M16 17h.01"></path></svg></div>
       <div class="sp-who__t"><h3>Business owners</h3><p>Freeing capital for the company.</p></div>
     </article>
   </div>
