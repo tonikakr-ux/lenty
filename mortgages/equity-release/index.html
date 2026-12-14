@@ -2546,6 +2546,7 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
       var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 4);
       els.forEach(function (el) { el.textContent = fmt(+el.getAttribute('data-to') * e); });
       if (k < 1) requestAnimationFrame(tick);
+      else setTimeout(function () { box.classList.add('is-filled'); }, 150);
     })(t0);
   };
   var io = new IntersectionObserver(function (es) {
