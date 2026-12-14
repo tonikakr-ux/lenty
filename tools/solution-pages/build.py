@@ -65,7 +65,7 @@ def hero(p):
     cta = up(HOW_CTA).replace('background: #002c1f; color: #efe3c7', 'background: #efe3c7; color: #002c1f')
     return f'''<section class="bl ab-top" aria-labelledby="h-sp">
   <div class="bl-hero">
-  <div class="bl-hero__ph" aria-hidden="true"><img src="../../images/hero.jpg" alt="" width="2048" height="992" fetchpriority="high"></div>
+  <div class="bl-hero__ph" aria-hidden="true"><img src="../../images/hero.jpg" alt="" width="2048" height="992" fetchpriority="high"><canvas class="ht" data-ht="top" data-ht-a=".3" aria-hidden="true"></canvas></div>
   <div class="bl-hero__c">
 <nav aria-label="Breadcrumb" class="bl__bc">
   <ol>
@@ -292,14 +292,13 @@ def docs(p):
                    f'<span class="dx-n">{E(t)}</span><span class="dx-s">{E(s)}</span></li>')
             k += 1
         groups += f'<div class="dx-g"><h3 class="dx-gh">{E(lbl)}</h3><ul class="dx-l">{li}</ul></div>\n        '
-    n = sum(len(x[1]) for x in p['tabs'])
     return f'''<!-- ===== DOCUMENTS: three papers + checklist (ticks draw on scroll, not clickable) ===== -->
 <section class="ab-sec ab-sec--cream" aria-labelledby="h-docs">
 {head('Documents', 'h-docs', 'What you’ll need to apply', p['docs_lead'])}  <div class="sp-in">
     <div class="dx">
       {art}
       <div class="dx-ck-w">
-        {groups}<div class="dx-dl"><a href="checklist.pdf" download class="cta" style="background: #002c1f; color: #efe3c7">Download checklist <span class="disc">{DL}</span></a><span>PDF · {n} documents</span></div>
+        {groups}<div class="dx-dl"><a href="checklist.pdf" download class="cta" style="background: #002c1f; color: #efe3c7">Download PDF checklist <span class="disc">{DL}</span></a></div>
       </div>
     </div>
   </div>
@@ -309,13 +308,17 @@ def docs(p):
 def how(p):
     s = up(HOW)
     texts = re.findall(r'<p class="hw-card__text">.*?</p>', s)
-    for i, t in enumerate(p['how']):
+    # 14.12: 6 steps — the page's 4 texts go to Discovery call, Bank matching, Pre-approval and the last step
+    slots = [0, 1, 2, len(texts) - 1]
+    for i, t in zip(slots, p['how']):
         if t is None:
             continue
         s = s.replace(texts[i], f'<p class="hw-card__text">{E(t)}</p>', 1)
+    if p.get('how_pay'):
+        s = s.replace(texts[4], f'<p class="hw-card__text">{E(p["how_pay"])}</p>', 1)
     if p.get('step4'):
         n = p['step4']
-        s = s.replace('aria-label="Step 4: Keys"', f'aria-label="Step 4: {n}"').replace('<span class="hw__name">Keys</span>', f'<span class="hw__name">{n}</span>').replace('<h3 class="hw-card__name">Keys</h3>', f'<h3 class="hw-card__name">{n}</h3>').replace('<b>Welcome home</b>', '<b>All done</b>')
+        s = s.replace('aria-label="Step 6: Keys"', f'aria-label="Step 6: {n}"').replace('<span class="hw__name">Keys</span>', f'<span class="hw__name">{n}</span>').replace('<h3 class="hw-card__name">Keys</h3>', f'<h3 class="hw-card__name">{n}</h3>').replace('<b>Welcome home</b>', '<b>All done</b>')
     return s
 
 def reviews(p):
@@ -344,14 +347,16 @@ def faq(p):
 
 def related(p):
     cards = ''
-    for slug in p['related']:
+    # 14.12: six cards — the page's own picks first, then the other situations in site order
+    order = p['related'] + [q['slug'] for q in PAGES if q['slug'] != p['slug'] and q['slug'] not in p['related']]
+    for slug in order[:6]:
         q = BY[slug]
         a = MC4[q['card']]
         a = re.sub(r'^<a href="[^"]*"', f'<a href="../{slug}/"', a, count=1)
         cards += '    ' + a + '\n'
     return f'''<!-- ===== OTHER SITUATIONS: homepage Mortgages cards ===== -->
 <section class="ab-sec ab-sec--paper" aria-labelledby="h-more">
-{head('More solutions', 'h-more', 'Other situations we handle')}  <div class="sp-in" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+{head('More solutions', 'h-more', 'Other situations we handle')}  <div class="sp-in sp-more">
 {cards}  </div>
 </section>
 '''

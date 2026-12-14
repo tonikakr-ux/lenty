@@ -97,8 +97,8 @@
 @keyframes sp-row{0%{opacity:0;transform:translateY(10px)}20%,85%{opacity:1;transform:none}100%{opacity:0}}
 
 /* ---------- Documents: three papers + checklist (13.12: quieter, no tabs, ticks not clickable) ---------- */
-.dx{margin:16px auto 0;padding:48px;border-radius:24px;background:#fffdf8;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:64px;align-items:start}
-.dx-art{position:relative;height:600px;border-radius:16px;overflow:hidden;background:radial-gradient(80% 70% at 12% 0%,#efe3c7 0%,#f4efe3 60%,#f4efe3 100%);display:grid;place-items:center}
+.dx{margin:16px auto 0;padding:48px;border-radius:24px;background:#fffdf8;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:64px;align-items:stretch}
+.dx-art{position:relative;height:auto;min-height:520px;border-radius:16px;overflow:hidden;background:radial-gradient(80% 70% at 12% 0%,#efe3c7 0%,#f4efe3 60%,#f4efe3 100%);display:grid;place-items:center}
 .dx-st{position:relative;width:300px;height:380px;animation:dx-float 7s ease-in-out 2.4s infinite}
 .dx-sh,.dx-fr{position:absolute;inset:0;box-sizing:border-box;border-radius:16px;display:flex;flex-direction:column;gap:14px}
 .dx-sh{padding:28px;background:linear-gradient(135deg,rgba(255,253,248,.62),rgba(255,253,248,.3));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24)}
@@ -116,14 +116,14 @@
 .dx-ring circle,.dx-ck{stroke-dasharray:1;stroke-dashoffset:0;animation:dx-draw .9s cubic-bezier(.65,0,.35,1) backwards}
 .dx-ring circle{animation-delay:2.2s}
 .dx-seal .dx-ck{animation-delay:2.3s}
-.dx-ck-w{display:grid;gap:40px;padding-top:8px;min-width:0}
+.dx-ck-w{display:flex;flex-direction:column;gap:40px;min-width:0}
 .dx-gh{margin:0;padding-bottom:16px;border-bottom:1px solid #ddd5c2;font-family:Fixel,system-ui,sans-serif;font-size:12px;font-weight:500;line-height:120%;letter-spacing:.08em;text-transform:uppercase;color:#8a6c2c}
 .dx-l{margin:0;padding:0;list-style:none}
 .dx-i{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid #ece6d8;animation:dx-fade .8s cubic-bezier(.22,1,.36,1) backwards;animation-delay:var(--d)}
 .dx-o .dx-ck{animation-delay:var(--d)}
 .dx-n{font-size:18px;line-height:130%;color:#002c1f}
 .dx-s{font-size:14px;color:#8a8f86;white-space:nowrap}
-.dx-dl{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
+.dx-dl{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px}
 .dx-dl span{font-size:14px;color:#8a8f86}
 .dx--js:not(.is-in) *{animation-play-state:paused!important}
 @keyframes dx-fanl{from{transform:rotate(0) translate(0,0)}}
@@ -318,3 +318,7 @@
   .nm-rg__n b{font-size:24px}
   .nm-rg__n small{font-size:12px}
 }
+/* Other situations (14.12): six cards, 3 × 2 on desktop */
+.sp-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.sp-more{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.sp-more{grid-template-columns:minmax(0,1fr)}}
