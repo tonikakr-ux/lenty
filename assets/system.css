@@ -150,12 +150,31 @@
 .hw-tag4{border-radius:16px;padding:24px 12px 12px}.hw-tag4 b{font-size:14px!important}
 @media (prefers-reduced-motion:reduce){.hw-cl i:not(.hw-cl__g){display:none}}
 
-/* ---------- 5. Why Lenty: the cards are not links, so no arrow and no hover lift ---------- */
-.ab-why__go{display:none}
-@media (hover:hover){.ab-why__c:hover{transform:none}}
+/* ---------- 5. Why Lenty (variant A, 16.12): darker cards, scene on top, text under a thin line.
+   Dark version = inside .ab-sec--dark; Light version = the same markup in any light section. ---------- */
+.ab-why{--wc:linear-gradient(160deg,#f4efe3,#ece6d8);--wl:#ddd5c2;--wt:#002c1f;--wx:#55645b}
+.ab-sec--dark .ab-why{--wc:linear-gradient(160deg,#00251a,#001a12);--wl:#1f5240;--wt:#efe3c7;--wx:#b7c2bb}
+.ab-why__c{min-height:0;gap:0;padding:0;background:var(--wc);color:var(--wt);box-shadow:inset 0 0 0 1px var(--wl)}
+@media (hover:hover){.ab-why__c:hover{transform:none;box-shadow:inset 0 0 0 1px var(--wl)}}
+.ab-why .wy{height:300px;margin:0;padding:0;background:none}
+.ab-why__ln{position:relative;display:block;height:1px;margin:0 40px;background:var(--wl)}
+.ab-why__ln::after{content:"";position:absolute;left:0;top:0;width:72px;height:1px;background:#c2a15b;transform-origin:left;transition:transform 1.4s cubic-bezier(.22,1,.36,1) .6s}
+.wy-js .ab-why__c:not(.is-in) .ab-why__ln::after{transform:scaleX(0)}
+.ab-why__b{display:grid;gap:12px;padding:32px 40px 40px}
+.ab-why__t{margin:0;font-weight:400;font-size:28px;line-height:110%;color:var(--wt)}
+.ab-why__x{margin:0;max-width:none;font-size:16px;color:var(--wx)}
+.ab-sec:not(.ab-sec--dark) .wy-pl:not(.wy-pl--w),.ab-sec:not(.ab-sec--dark) .wy-bk:not(.wy-bk--on),.ab-sec:not(.ab-sec--dark) .wy-sun{background:linear-gradient(135deg,rgba(255,253,248,.85),rgba(255,253,248,.35));box-shadow:inset 0 0 0 1px #fffdf8,0 16px 32px -16px rgba(0,44,31,.24);color:#002c1f}
+.ab-sec:not(.ab-sec--dark) .wy-ln path:not(.wy-ln--on){stroke:#c9bfa8}
+@media (max-width:1279px){.ab-why__ln{margin:0 32px}.ab-why__b{padding:28px 32px 32px}.ab-why__t{font-size:24px}.ab-why .wy{height:260px;overflow:hidden}}
+@media (max-width:600px){.ab-why__ln{margin:0 24px}.ab-why__b{gap:8px;padding:24px}}
 
-/* ---------- 6. Licence: cream section, paper card (as Documents) ---------- */
+/* ---------- 6. Licence (variant A, 16.12): cream section, paper card, company name on a green plate ---------- */
 .ab-lic{background:#fffdf8}
+.ab-lic__co{position:relative;margin-bottom:12px;padding:24px 96px 24px 32px;border:0;border-radius:16px;background:#002c1f;color:#efe3c7}
+.ab-lic__co dt{color:#c2a15b}
+.ab-lic__co::after{content:"";position:absolute;right:24px;top:50%;width:48px;height:48px;margin-top:-24px;border-radius:50%;background:#c2a15b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffdf8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:inset 0 0 0 3px #c2a15b,inset 0 0 0 4px rgba(255,253,248,.6)}
+.ab-lic__row:last-child{border-bottom:0}
+@media (max-width:600px){.ab-lic__co{padding:20px 72px 20px 20px}.ab-lic__co::after{right:16px;width:40px;height:40px;margin-top:-20px;background-size:18px}}
 
 /* ---------- 7. Photo heroes of secondary pages: button under the lead ---------- */
 .bl__cta{display:flex;justify-content:center;margin-top:32px}
@@ -176,3 +195,96 @@
   .fp .bl-hero .bl__top{padding-top:32px}
   .fp .bl-hero{padding-bottom:92px}
 }
+
+/* ---------- 11. Why a broker (variant A + the live growth animation, 16.12) ---------- */
+.vs__card{padding:40px;border-radius:24px}
+.vs__head{align-content:start}
+.vs__card--bank .vs__list{grid-row:span 2;align-self:end;gap:0}
+.vs__card--bank .vs__item{align-items:center;padding:20px 0;border-top:1px solid #d3c9b3;border-radius:0;background:none}
+.vs__card--bank .vs__t{font-size:18px;font-weight:400}
+.vs__card--lenty .vs__list{gap:0;border-top:1px solid #1f5240}
+.vs__card--lenty .vs__item{border-radius:0;background:none}
+.vs__mq{margin:0 -40px -8px;border-top:0;padding:0}
+.vlg{background:#1f5240}
+.vs__mq:hover .vs__run{animation-play-state:paused}
+@media (min-width:961px){
+  .vs__cols{min-height:540px;grid-template-rows:auto 1fr auto}
+  .vs__card--lenty .vs__name{font-size:clamp(32px,3vw,40px)}
+  .vs__card--lenty .vs__item{gap:56px;padding:28px 24px 4px}
+  .vs__card--lenty .vs__item:first-child{padding-left:0}
+  .vs__card--lenty .vs__item:last-child{padding-right:0}
+  .vs__card--lenty .vs__item + .vs__item{box-shadow:inset 1px 0 0 #1f5240}
+  .vs__card--lenty .vs__t{font-family:Prata,serif;font-weight:400;font-size:20px;line-height:125%}
+  .vs__card--lenty .vs__d{font-size:14px;line-height:150%}
+}
+@media (max-width:960px){
+  .vs__card{padding:32px;gap:24px}.vs__card--bank .vs__list{grid-row:auto}
+  .vs__card--lenty .vs__item{padding:20px 0}.vs__card--lenty .vs__item + .vs__item{border-top:1px solid #1f5240}
+  .vs__mq{margin:0 -32px -8px}
+}
+@media (max-width:600px){.vs__card{padding:24px}.vs__card--bank .vs__item{padding:16px 0}.vs__mq{margin:0 -24px -4px}}
+
+/* ---------- 12. The challenge (variant A, 16.12): problems on a photo, the answer on green ---------- */
+.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;max-width:1200px;margin:0 auto}
+.ch-ph{position:relative;display:grid;align-items:end;min-height:520px;border-radius:24px;overflow:hidden;background:#4a463f;isolation:isolate}
+.ch-ph img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.82)}
+.ch-ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,0) 30%,rgba(0,0,0,.5))}
+.ch-l{display:grid;gap:8px;margin:0;padding:24px;list-style:none}
+.ch-i{position:relative;overflow:hidden;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;padding:20px 24px;border-radius:16px;background:rgba(0,0,0,.4);color:#fffdf8;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background .45s,color .45s}
+.ch-i:has(input:focus-visible){outline:2px solid #c2a15b;outline-offset:3px}
+.ch-n{font-family:Prata,serif;font-size:20px;line-height:115%;color:#c2a15b}
+.ch-t{margin:0;font-family:Prata,serif;font-weight:400;font-size:24px;line-height:115%}
+.ch-b{position:absolute;left:0;bottom:0;width:100%;height:2px;background:#c2a15b;transform:scaleX(0);transform-origin:left}
+.ch-hit{position:absolute;inset:0;cursor:pointer}.ch-hit input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
+.ch-p{display:flex;flex-direction:column;gap:32px;padding:48px;border-radius:24px;background:#002c1f;color:#efe3c7}
+.ch-ss{flex:1;display:grid;align-items:center}
+.ch-s{grid-area:1/1;display:grid;justify-items:start;gap:20px;opacity:0;transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
+.ch-s h3{margin:0;font-family:Prata,serif;font-weight:400;font-size:48px;line-height:104%;letter-spacing:-.02em;color:#fffdf8;text-wrap:balance}
+.ch-s p{margin:0;font-size:18px;line-height:150%;color:#b7c2bb}
+.ch-seal{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#c2a15b;color:#fffdf8;box-shadow:inset 0 0 0 3px #c2a15b,inset 0 0 0 4px rgba(255,253,248,.6)}
+/* nothing picked: the first pair shows, then the pairs take turns */
+.ch:not(:has(input:checked)) .ch-i:first-child,.ch-i:has(input:checked){background:#fffdf8;color:#002c1f}
+.ch:not(:has(input:checked)) .ch-s:first-child,.ch:has(.ch-i:nth-child(1) input:checked) .ch-s:nth-child(1),.ch:has(.ch-i:nth-child(2) input:checked) .ch-s:nth-child(2),.ch:has(.ch-i:nth-child(3) input:checked) .ch-s:nth-child(3){opacity:1}
+.ch-i:has(input:checked) .ch-b{transform:none}
+@media (prefers-reduced-motion:no-preference){
+  .ch:not(:has(input:checked)) .ch-i{animation:chI 9s infinite both;animation-delay:var(--d)}
+  .ch:not(:has(input:checked)) .ch-b{animation:chB 9s linear infinite both;animation-delay:var(--d)}
+  .ch:not(:has(input:checked)) .ch-s{animation:chS 9s infinite both;animation-delay:var(--d)}
+}
+@keyframes chI{0%,35%,100%{background:rgba(0,0,0,.4);color:#fffdf8}4%,31%{background:#fffdf8;color:#002c1f}}
+@keyframes chB{0%{transform:scaleX(0);opacity:1}32%{transform:scaleX(1);opacity:1}35%,100%{transform:scaleX(1);opacity:0}}
+@keyframes chS{0%{opacity:0;transform:translateY(16px)}5%,31%{opacity:1;transform:none}34%,100%{opacity:0;transform:none}}
+@media (max-width:960px){.ch-ph{min-height:440px}.ch-p{padding:32px}.ch-s h3{font-size:32px}.ch-t{font-size:20px}.ch-i{grid-template-columns:32px minmax(0,1fr);padding:16px}.ch-l{padding:16px}}
+@media (max-width:760px){.ch{grid-template-columns:minmax(0,1fr);gap:12px}.ch-ph{min-height:420px}}
+@media (max-width:600px){.ch-p{padding:24px}.ch-s h3{font-size:28px}.ch-s p{font-size:16px}.ch-seal{width:44px;height:44px}}
+
+/* ---------- 13. Article · Check my chances (16.12): three taps → "Your match · Done" ---------- */
+.ar .scn.qm{background:radial-gradient(90% 80% at 8% 0,#f6e9c9 0,rgba(246,233,201,0) 70%),linear-gradient(150deg,#f4efe3,#ece6d8)}
+@media (max-width:760px){.ar .scn.qm{aspect-ratio:auto;height:260px}}
+.qm-st{position:relative;width:300px;height:260px}
+.qm-st i{display:block;height:6px;border-radius:8px;background:#ddd5c2}
+.qm-fs{position:absolute;left:38px;top:34px;width:224px;display:grid;gap:12px;opacity:0}
+.qm-f{position:relative;display:grid;align-content:center;gap:8px;height:56px;padding:0 20px;border-radius:16px;background:linear-gradient(135deg,rgba(255,253,248,.8),rgba(255,253,248,.35));box-shadow:inset 0 0 0 1px rgba(255,253,248,.95)}
+.qm-f i{position:relative}.qm-f i:first-of-type{width:44px;height:4px;background:#c9bfa8}
+.qm-w{position:absolute;inset:0;border-radius:16px;background:#fffdf8;box-shadow:0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24)}
+.qm-k{position:absolute;right:16px;top:16px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#c2a15b;color:#fffdf8}
+.qm-r{position:absolute;left:42px;top:34px;width:216px;height:192px;padding:28px 24px;border-radius:16px;background:#fffdf8;box-shadow:0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24)}
+.qm-r b{display:block;margin-bottom:20px;font-family:Prata,serif;font-weight:400;font-size:24px;line-height:110%}
+.qm-r i{width:152px;margin-bottom:12px}.qm-r i + i{width:116px}
+.qm-d{position:absolute;left:24px;bottom:34px;display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 14px 0 12px;border-radius:9999px;background:#1f5240;color:#efe3c7;font-size:14px;font-weight:500;line-height:100%}
+.qm-s{position:absolute;right:20px;bottom:20px;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#c2a15b;color:#fffdf8;box-shadow:inset 0 0 0 3px #c2a15b,inset 0 0 0 4px rgba(255,253,248,.6)}
+.qm-c{position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:#002c1f;border:3px solid #fffdf8;box-shadow:0 8px 16px -4px rgba(0,44,31,.45);opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .qm :is(.qm-fs,.qm-w0,.qm-w1,.qm-w2,.qm-r,.qm-d,.qm-s,.qm-c){animation:9s cubic-bezier(.22,1,.36,1) infinite paused}
+  .qm.is-run :is(.qm-fs,.qm-w0,.qm-w1,.qm-w2,.qm-r,.qm-d,.qm-s,.qm-c){animation-play-state:running}
+  .qm .qm-fs{animation-name:qmF}.qm .qm-w0{animation-name:qm0}.qm .qm-w1{animation-name:qm1}.qm .qm-w2{animation-name:qm2}
+  .qm .qm-r{animation-name:qmR}.qm .qm-d{animation-name:qmD}.qm .qm-s{animation-name:qmS}.qm .qm-c{animation-name:qmC}
+}
+@keyframes qmC{0%{opacity:0;transform:translate(260px,240px)}6%{opacity:1;transform:translate(214px,56px)}9%{transform:translate(214px,56px) scale(.72)}12%{transform:translate(214px,56px)}19%{transform:translate(200px,124px)}22%{transform:translate(200px,124px) scale(.72)}25%{transform:translate(200px,124px)}32%{transform:translate(218px,192px)}35%{transform:translate(218px,192px) scale(.72)}38%{opacity:1;transform:translate(218px,192px)}45%,100%{opacity:0;transform:translate(260px,240px)}}
+@keyframes qm0{0%,9%{opacity:0;scale:.9}14%,94%{opacity:1;scale:1}96%,100%{opacity:0}}
+@keyframes qm1{0%,22%{opacity:0;scale:.9}27%,94%{opacity:1;scale:1}96%,100%{opacity:0}}
+@keyframes qm2{0%,35%{opacity:0;scale:.9}40%,94%{opacity:1;scale:1}96%,100%{opacity:0}}
+@keyframes qmF{0%{opacity:0;transform:translateY(16px)}4%,43%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-12px) scale(.94)}}
+@keyframes qmR{0%,47%{opacity:0;transform:translateY(28px)}56%,95%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes qmS{0%,57%{opacity:0;transform:scale(1.5)}63%,100%{opacity:1;transform:none}}
+@keyframes qmD{0%,62%{opacity:0;transform:translateX(-8px)}68%,100%{opacity:1;transform:none}}

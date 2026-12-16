@@ -95,7 +95,31 @@ def hero(p):
 </section>
 '''
 
+def challenge_photo(p):
+    """16.12: problems sit on a photo, the answer is the green panel. Used when a page has ch_photo."""
+    src, alt = p['ch_photo']
+    li = ''.join(f'''        <li class="ch-i" style="--d: {i*3}s"><span class="ch-n">0{i+1}</span><h3 class="ch-t">{E(t)}</h3><i class="ch-b" aria-hidden="true"></i><label class="ch-hit"><input type="radio" name="ch-pick" aria-label="{A(t)}"></label></li>\n''' for i, (t, x) in enumerate(p['problems']))
+    ss = ''.join(f'''        <div class="ch-s" style="--d: {i*3}s"><span class="ch-seal" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span><h3>{E(t)}</h3><p>{E(x)}</p></div>\n''' for i, (t, x) in enumerate(p['fixes']))
+    return f'''<!-- ===== THE CHALLENGE: problems on a photo → solution panel ===== -->
+<section class="ab-sec ab-sec--cream" aria-labelledby="h-ch">
+{head('The challenge', 'h-ch', 'Why banks say no — and how we say yes', p['ch_lead'])}  <div class="ch rv">
+    <div class="ch-ph">
+      <img src="../../images/{src}" alt="{A(alt)}" loading="lazy">
+      <ol class="ch-l">
+{li}      </ol>
+    </div>
+    <div class="ch-p">
+      <div class="ch-ss">
+{ss}      </div>
+      <a class="cd-go" href="../../index.html#pre-approval">Check my eligibility{ARR}</a>
+    </div>
+  </div>
+</section>
+'''
+
 def challenge(p):
+    if p.get('ch_photo'):
+        return challenge_photo(p)
     li = ''
     for i, (t, x) in enumerate(p['problems']):
         li += f'''      <li class="cd-i" style="--d: {i*3}s"><span class="cd-n">0{i+1}</span><div><h3 class="cd-t">{E(t)}</h3><p class="cd-x">{E(x)}</p></div><i class="cd-b" aria-hidden="true"></i><label class="cd-hit"><input type="radio" name="cd-pick" aria-label="{A(t)}"></label></li>\n'''
