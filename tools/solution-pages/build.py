@@ -3,12 +3,17 @@
 Shell (head CSS, header, How it works, CTA, footer, scripts) = about/index.html.
 Reviews, FAQ and Mortgages cards = homepage markup. New sections = mortgages/solution.css.
 Run from the repo root: python3 tools/solution-pages/build.py && python3 tools/solution-pages/pdfs.py
+By default only the pages in READY are rebuilt: Self-employed is the pilot, the other nine stay as they are
+until it is approved. After approval run: build.py --all
 Edit page texts in pages.py, never in mortgages/<slug>/index.html (they are overwritten)."""
 import html, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from pages import PAGES, IC, HOW_DEFAULT_4, CASH
 
-ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+READY = ['self-employed']
+ARGS = [a for a in sys.argv[1:] if a != '--all']
+ALL = '--all' in sys.argv
+ROOT = ARGS[0] if ARGS else os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ABOUT = open(os.path.join(ROOT, 'about/index.html'), encoding='utf-8').read()
 HOME = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 BY = {p['slug']: p for p in PAGES}
@@ -480,6 +485,8 @@ def build(p):
 
 if __name__ == '__main__':
     for p in PAGES:
+        if not ALL and p['slug'] not in READY:
+            continue
         d = os.path.join(ROOT, 'mortgages', p['slug'])
         os.makedirs(d, exist_ok=True)
         out = build(p)

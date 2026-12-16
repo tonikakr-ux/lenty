@@ -1,0 +1,178 @@
+/* LENTY · shared system layer (16.12.2026)
+   One file for every page: badge size, section spacing, heading motion, How it works cards.
+   Loaded last, so it wins over the older inline blocks. */
+
+/* ---------- 1. Section spacing: content to section edge, same above and below (reference: final CTA) ---------- */
+:root{--sec-y:160px;--bdg:26px}
+@media (max-width:960px){:root{--sec-y:112px}}
+@media (max-width:600px){:root{--sec-y:80px}}
+.vs__line{left:calc(50% - 50vw);right:auto;width:100vw}
+/* blocks used to add their own margin at the end of a section */
+.ab-tl{margin-bottom:0}
+.lf-cta{padding-top:var(--sec-y)!important;padding-bottom:calc(var(--sec-y) + 104px)!important;min-height:0!important}
+
+/* ---------- 2. Badges and pills: one height on desktop and tablet ---------- */
+@media (min-width:601px){
+  .tag,.hero__tagrow .tag{height:var(--bdg)!important;padding:0 14px!important}
+  .ar .ar-cat,.ar .ar-pill{height:var(--bdg)!important;padding-left:14px!important;padding-right:14px!important;font-size:12px!important}
+  .ar .ar-pill--by{padding-left:3px!important}
+  .ar .ar-pill--by .ar-av{width:20px;height:20px}
+  .bl-tag,.ar .bl-tag{height:var(--bdg);padding:0 12px}
+  .bl__tab{position:relative;height:var(--bdg);padding:0 14px}
+  .calc__chip{height:var(--bdg);min-height:0;padding-top:0;padding-bottom:0}
+  .hq__badge{height:var(--bdg);padding-top:0;padding-bottom:0;display:inline-flex;align-items:center}
+  .sc-tag{height:var(--bdg)!important;padding-top:0!important;padding-bottom:0!important}
+  /* the pill looks small, the tap area stays comfortable */
+  .bl__tab::after{content:"";position:absolute;inset:-9px 0}
+}
+
+/* ---------- 3. Headings: line draws edge to edge, badge fills, words rise — same order everywhere ---------- */
+@media (prefers-reduced-motion:no-preference){
+  html.ln-js .ln{transform:none;overflow:visible;clip-path:inset(-2px 100% -2px 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1)}
+  html.ln-js .ln.is-drawn{clip-path:inset(-2px 0 -2px 0)}
+  /* a gold thread leads the line and disappears at the far edge */
+  html.ln-js .ln::after{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:linear-gradient(90deg,rgba(194,161,91,0) calc(100% - 320px),#c2a15b);transform:translateX(-100%);transition:transform 1.8s cubic-bezier(.65,0,.35,1),opacity .6s ease 1.7s}
+  html.ln-js .ln.is-drawn::after{transform:none;opacity:0}
+  .wd-js .wd.is-in .w{animation-duration:1.1s;animation-delay:calc(.35s + var(--wd-d,0s))}
+}
+
+/* ---------- 4. How it works ---------- */
+.hw{--hw-pad:clamp(104px,17.8svh,160px)}
+.hw__head{position:relative}
+.hw__ln{position:absolute;bottom:0;height:1px;background:#d3c9b3}
+.hw__stage{z-index:1}
+@media (min-width:961px){
+  .hw__pin,.hw--js .hw__pin{padding:var(--hw-pad) 32px;min-height:640px}
+  .hw__copy{gap:32px}
+  .hw__head{width:100%;padding-bottom:32px}
+  .hw__ln{left:calc((min(1200px,100vw - 64px) - 100vw)/2);width:100vw}
+  .hw__stage{height:calc(100svh - 2*var(--hw-pad));min-height:420px;max-height:680px}
+  .hw-card{--hw-cw:clamp(280px,calc((100svh - 2*var(--hw-pad) - 220px)*1.3),372px)}
+}
+@media (min-width:961px) and (max-height:840px){
+  .hw__copy{gap:24px}.hw__head{gap:12px;padding-bottom:24px}
+  .how__title{font-size:32px}.hw__st{padding:8px 0}.hw__name{font-size:20px}.hw__rail{top:18px;bottom:18px}
+}
+@media (max-width:960px){
+  .hw__head{padding-bottom:24px;width:100%}
+  .hw__ln{left:calc(50% - 50vw);width:100vw}
+  .hw__rail{top:5px;bottom:auto}
+  /* tall tablets: the block sits in the middle of the screen, not at the top */
+  .hw--js .hw__pin{align-content:safe center;align-items:center}
+}
+/* short phones: everything, steps included, stays on one screen */
+@media (max-width:600px) and (max-height:720px){
+  .hw--js .hw__pin{padding:76px 20px 12px}
+  .hw__in{gap:12px}.how__tag{display:none!important}.hw__head{padding-bottom:12px}.how__title{font-size:24px}
+  .hw__stage{padding:16px}
+  .hw-card{--hw-cw:min(300px,calc(100vw - 72px))}
+  .hw-card__s{gap:12px;padding:8px 8px 12px}.hw-card__when{display:none}.hw-card__name{font-size:20px}.hw-card__text{line-height:135%}
+}
+
+/* card: one solid surface, no glass frame around it */
+.hw-card{padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.hw-card__s{gap:20px;padding:12px 12px 16px;border-radius:24px;box-shadow:0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24)}
+.hw-card__b{gap:8px;padding:0 12px 8px}
+.hw-card__name{font-size:24px}
+.hw-card__text{font-size:14px;line-height:150%;color:#55645b}
+
+/* scene: light gradient with a warm glow, glass behind, one white object, one accent */
+.hw-sc{border-radius:16px;background:radial-gradient(90% 80% at 8% 0,#f6e9c9 0,rgba(246,233,201,0) 70%),linear-gradient(150deg,#f4efe3,#ece6d8)!important}
+.hw-gl{position:absolute;border-radius:16px;background:linear-gradient(135deg,rgba(255,253,248,.72),rgba(255,253,248,.28));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,253,248,.9),0 16px 32px -20px rgba(0,44,31,.2)}
+.is-on .hw-gl,.is-fin .hw-gl{animation:hwGl 1.2s var(--hw-in) both,hwDrift 8s ease-in-out 1.2s infinite alternate}
+@keyframes hwGl{from{opacity:0;transform:rotate(0) scale(.92)}to{opacity:1;transform:rotate(var(--r,8deg))}}
+@keyframes hwDrift{from{transform:rotate(var(--r,8deg))}to{transform:rotate(calc(var(--r,8deg) + 2deg)) translateY(-5px)}}
+.hw-sc .hw-gl{opacity:0}.is-on .hw-gl,.is-fin .hw-gl{opacity:1}
+
+/* 1 · Discovery call: rings only ever reach the empty space around the photo */
+.hw-sc--call{align-content:center;gap:clamp(8px,7cqh,20px)}
+.hw-cl{position:relative;width:clamp(56px,31cqh,88px);aspect-ratio:1;margin:clamp(16px,11cqh,32px) 0 clamp(16px,10cqh,28px);opacity:0;transform:translateY(16px)}
+.hw-cl img{position:relative;z-index:2;display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 4px #fffdf8,0 16px 32px -16px rgba(0,44,31,.35)}
+.hw-cl i{position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px #c2a15b;opacity:0}
+.hw-cl .hw-cl__g{inset:-18%;opacity:1;background:linear-gradient(135deg,rgba(255,253,248,.8),rgba(255,253,248,.25));box-shadow:inset 0 0 0 1px rgba(255,253,248,.95)}
+.is-on .hw-cl,.is-fin .hw-cl{animation:hwShow .9s var(--hw-in) .1s forwards}
+.is-on .hw-cl i:not(.hw-cl__g){animation:hwRing 3.6s cubic-bezier(.2,.6,.4,1) infinite;animation-delay:calc(.5s + var(--k)*1.2s)}
+@keyframes hwRing{0%{opacity:0;transform:scale(1.12)}18%{opacity:.85}100%{opacity:0;transform:scale(1.78)}}
+.hw-lb{font-size:12px;font-weight:500;line-height:100%;letter-spacing:.12em;text-transform:uppercase;color:#002c1f;opacity:0;transform:translateY(8px)}
+.is-on .hw-lb,.is-fin .hw-lb{animation:hwShow .7s var(--hw-in) .5s forwards}
+.hw-sc--call .hw-calling,.hw-sc--call .hw-live{height:28px;padding:0 14px;font-size:12px}
+.hw-sc--call .hw-calling{background:rgba(255,253,248,.7);box-shadow:inset 0 0 0 1px rgba(255,253,248,.95)}
+.hw-sc--call .hw-wave{height:12px}
+
+/* 2 · Bank matching: two glass offers, the best one solid */
+.hw-sc--bank{place-items:center stretch;align-content:center;padding:0 13%;gap:8px}
+.hw-cnt{margin-bottom:4px;font-size:12px!important}
+.hw-bk{grid-template-columns:64px minmax(0,1fr) 20px!important;gap:12px!important;padding:8px 12px!important;border-radius:16px;background:linear-gradient(135deg,rgba(255,253,248,.72),rgba(255,253,248,.3));box-shadow:inset 0 0 0 1px rgba(255,253,248,.95)}
+.hw-bk img{height:20px!important}.hw-bk span{font-size:16px!important}
+.hw-bk em{width:20px!important;background:rgba(255,253,248,.9)}
+.hw-bk em{visibility:hidden}
+.hw-cnt + .hw-bk em{visibility:visible;background:#c2a15b;color:#fffdf8}
+.is-on .hw-cnt + .hw-bk,.is-fin .hw-cnt + .hw-bk{animation:hwShow .7s var(--hw-in) 1s forwards,hwBest .6s ease 2.2s forwards}
+.hw-cnt + .hw-bk{background:#fffdf8;box-shadow:0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24)}
+@keyframes hwBest{to{box-shadow:inset 0 0 0 1px #c2a15b,0 16px 32px -16px rgba(0,44,31,.24)}}
+
+/* 3 · Pre-approval, 4 · Final approval, 5 · Disbursement: paper on glass */
+.hw-doc,.hw-vp,.hw-tx{position:relative;box-sizing:border-box;width:58%!important;gap:8px!important;padding:16px!important;border-radius:16px;box-shadow:0 1px 2px rgba(0,44,31,.06),0 16px 32px -16px rgba(0,44,31,.24)}
+.hw-vp,.hw-tx{width:62%!important}
+.hw-doc small,.hw-vp small,.hw-tx small{font-size:12px!important;color:#55645b}
+.hw-doc strong,.hw-vp strong,.hw-tx strong{margin-bottom:4px;font-size:20px!important}
+.hw-ln{height:4px}
+.hw-stamp{height:26px;padding:0 14px}
+.hw-vb{grid-template-columns:44px minmax(0,1fr) 36px;gap:8px}.hw-vb i{height:4px}.hw-vb i::after{background:#1f5240}
+.hw-ok{height:26px;padding:0 12px;background:#1f5240}
+.hw-vp .hw-ok,.hw-tx .hw-ok{margin-top:4px}
+
+.hw-doc,.hw-vp,.hw-tx,.hw-flow{text-align:left}
+.hw-vp strong,.hw-tx strong{white-space:nowrap}
+@container (max-width:300px){
+  .hw-doc,.hw-vp,.hw-tx{width:74%!important;padding:12px 16px!important;gap:4px!important}
+  .hw-doc{width:66%!important}
+  .hw-doc strong,.hw-vp strong,.hw-tx strong{font-size:18px!important}
+  .hw-sc .hw-ok,.hw-stamp{height:24px}
+  .hw-k4{width:88%}.hw-flow li{white-space:nowrap}
+}
+@container (max-height:200px){
+  .hw-doc small,.hw-vp small,.hw-tx small,.hw-rt small{font-size:10px!important}
+  .hw-doc strong,.hw-vp strong,.hw-tx strong{font-size:16px!important}
+  .hw-rt .hw-nd{width:28px}
+}
+
+/* 5 · each caption sits in the same column as its circle, so it is always centred under it */
+.hw-rt{grid-template-columns:56px minmax(0,1fr) 56px;gap:8px 0;margin:4px -8px 0}
+.hw-rt .hw-nd{justify-self:center;width:36px}
+.hw-rt .hw-pt{margin:0 -4px}
+.hw-rt small{justify-self:center;text-align:center;white-space:nowrap}
+.hw-rt small:last-child{grid-column:3}
+
+/* 6 · Keys */
+.hw-k4{width:80%;gap:16px}
+.hw-flow{gap:8px}.hw-flow li{padding:8px 12px!important;border-radius:16px;font-size:12px!important;background:linear-gradient(135deg,rgba(255,253,248,.8),rgba(255,253,248,.4));box-shadow:inset 0 0 0 1px rgba(255,253,248,.95)}
+.hw-tag4{border-radius:16px;padding:24px 12px 12px}.hw-tag4 b{font-size:14px!important}
+@media (prefers-reduced-motion:reduce){.hw-cl i:not(.hw-cl__g){display:none}}
+
+/* ---------- 5. Why Lenty: the cards are not links, so no arrow and no hover lift ---------- */
+.ab-why__go{display:none}
+@media (hover:hover){.ab-why__c:hover{transform:none}}
+
+/* ---------- 6. Licence: cream section, paper card (as Documents) ---------- */
+.ab-lic{background:#fffdf8}
+
+/* ---------- 7. Photo heroes of secondary pages: button under the lead ---------- */
+.bl__cta{display:flex;justify-content:center;margin-top:32px}
+
+/* ---------- 8. Article: "Book a call" centred in the advisor card ---------- */
+.ar .adva .cta{justify-content:center;padding:0 12px 0 48px}
+@media (min-width:1360px){.ar .adva .cta{padding:0 48px}}
+
+/* ---------- 9. FAQ and Legal: the inner block no longer adds a second section gap ---------- */
+.bl #faq{padding-bottom:0!important}
+/* article: last block before the final CTA */
+.ar > .pad:last-of-type{padding-bottom:var(--sec-y)!important}
+.ab-lic__dl-a{justify-self:start}
+
+/* ---------- 10. Photo heroes keep their approved height (about 520px on desktop) ---------- */
+@media (min-width:601px){
+  .bl-hero .bl__top{padding-top:6px}
+  .fp .bl-hero .bl__top{padding-top:32px}
+  .fp .bl-hero{padding-bottom:92px}
+}

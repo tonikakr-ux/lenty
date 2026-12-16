@@ -1551,6 +1551,7 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (prefers-reduced-motion:reduce){html.ln-js .ln{transform:none;transition:none}}
 </style>
 <script>document.documentElement.classList.add('ln-js')</script>
+<link rel="stylesheet" href="../assets/system.css?v=fdbc88e8e4">
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="../"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1842,8 +1843,8 @@ html.ln-js .ln.is-drawn{transform:none}
       </div>
       <div class="lf-nv" style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px; align-items: start; padding: 0 24px">
         <nav class="lf-acc" aria-labelledby="f-m"><h3 id="f-m" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-m-l">Mortgages<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-m-l"><a href="../mortgages/first-time-buyers/" class="lf-nl">First-time buyers</a><a href="../mortgages/non-residents/" class="lf-nl">Non-residents</a><a href="../mortgages/self-employed/" class="lf-nl">Self-employed</a><a href="../mortgages/islamic-home-finance/" class="lf-nl">Islamic home finance</a><a href="../mortgages/off-plan-handover/" class="lf-nl">Off-plan &amp; handover</a></div></nav>
-        <nav class="lf-acc" aria-labelledby="f-t"><h3 id="f-t" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-t-l">Tools &amp; guides<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-t-l"><a href="../index.html#calculator" class="lf-nl">Mortgage calculator</a><a href="#" class="lf-nl">Full cost breakdown</a><a href="../index.html#pre-approval" class="lf-nl">Pre-approval</a><a href="../blog/" class="lf-nl">Insights</a><a href="../faq/" class="lf-nl">FAQ</a></div></nav>
-        <nav class="lf-acc" aria-labelledby="f-c"><h3 id="f-c" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-c-l">Company<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-c-l"><a href="../about/" class="lf-nl">About Lenty</a><a href="../index.html#how" class="lf-nl">How it works</a><a href="../index.html#reviews" class="lf-nl">Client reviews</a><a href="../contact/" class="lf-nl">Contact</a><a href="#" class="lf-nl">Partner programme</a></div></nav>
+        <nav class="lf-acc" aria-labelledby="f-t"><h3 id="f-t" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-t-l">Tools &amp; guides<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-t-l"><a href="../index.html#calculator" class="lf-nl">Mortgage calculator</a><a href="../index.html#cash-to-close" class="lf-nl">Full cost breakdown</a><a href="../index.html#pre-approval" class="lf-nl">Pre-approval</a><a href="../blog/" class="lf-nl">Insights</a><a href="../faq/" class="lf-nl">FAQ</a></div></nav>
+        <nav class="lf-acc" aria-labelledby="f-c"><h3 id="f-c" class="lf-acc__h"><button type="button" class="lf-acc__btn" aria-expanded="false" aria-controls="f-c-l">Company<svg class="lf-acc__chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><div class="lf-acc__list" id="f-c-l"><a href="../about/" class="lf-nl">About Lenty</a><a href="../index.html#how" class="lf-nl">How it works</a><a href="../index.html#reviews" class="lf-nl">Client reviews</a><a href="../contact/" class="lf-nl">Contact</a><a href="../contact/" class="lf-nl">Partner programme</a></div></nav>
       </div>
     </div>
 
@@ -1943,19 +1944,6 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
 })();
 </script>
 <script>
-/* titles: words rise one after another when the title comes into view (time-based, once) */
-(function () {
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var ts = document.querySelectorAll('.wd');
-  if (!ts.length) return;
-  document.documentElement.classList.add('wd-js');
-  ts.forEach(function (t) { t.querySelectorAll('.w').forEach(function (w, i) { w.style.setProperty('--wd-d', (i * 0.05).toFixed(2) + 's'); }); });
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.4, rootMargin: '0px 0px -8% 0px' });
-  ts.forEach(function (t) { io.observe(t); });
-})();
 /* footer socials: rings draw in each time the row comes into view, like the stats */
 (function () {
   var row = document.querySelector('.lf-socs'); if (!row) return;
@@ -2139,13 +2127,7 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
   })();
 })();
 </script>
-<script>
-/* heading lines (14.12 b): each .ln draws once, by time, when it comes on screen */
-(function(){var L=document.querySelectorAll('.ln');if(!L.length)return;
-if(!('IntersectionObserver' in window)){L.forEach(function(e){e.classList.add('is-drawn')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-drawn');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'});
-L.forEach(function(e){io.observe(e)})})();
-</script>
+<script src="../assets/system.js?v=daf334f09b"></script>
 <script>
 // halftone squares over photos (14.12): canvas.ht, data-ht="clouds" (top + bottom bands) or "top" (top band only)
 (function(){
