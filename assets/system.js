@@ -24,3 +24,13 @@
   heads.forEach(function (h) { io.observe(h); });
   lines.forEach(function (l) { if (owned.indexOf(l) < 0) io.observe(l); });
 })();
+
+/* Why Lenty on touch screens: no hover there, so the card in the middle of the screen shows its photo. */
+(function () {
+  var cards = [].slice.call(document.querySelectorAll('.ab-why__c'));
+  if (!cards.length || !matchMedia('(hover: none)').matches || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('is-open', e.isIntersecting); });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  cards.forEach(function (c) { io.observe(c); });
+})();

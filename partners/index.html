@@ -1525,16 +1525,6 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
 .ab-tl-js .ab-tl__it.is-on{opacity:1;transform:none}
 .ab-tl-js .ab-tl__it.is-on .ab-tl__dot{background:#c2a15b}
 
-/* why Lenty cards */
-.ab-why{width:100%;max-width:1320px;margin:16px auto 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.ab-why__c{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:20px;min-height:640px;padding:40px 40px 0;border-radius:24px;background:#1f5240;color:#efe3c7;text-decoration:none;transition:transform .45s cubic-bezier(.22,1,.36,1),box-shadow .45s}
-.ab-why__t{font-family:Prata,serif;font-size:40px;line-height:104%;letter-spacing:-.02em}
-.ab-why__x{max-width:360px;font-size:18px;line-height:150%;color:#b7c2bb;text-wrap:pretty}
-.ab-why__v{margin-top:auto}
-.ab-why__go{position:absolute;right:24px;bottom:24px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#002c1f;color:#efe3c7;transition:background .45s cubic-bezier(.65,0,.35,1)}
-.ab-why__go svg{transition:transform .45s cubic-bezier(.65,0,.35,1)}
-@media (hover:hover){.ab-why__c:hover{transform:translateY(-4px);box-shadow:none}.ab-why__c:hover .ab-why__go{background:#c2a15b}.ab-why__c:hover .ab-why__go svg{transform:rotate(45deg) scale(1.15)}}
-
 /* licence */
 .ab-lic{width:100%;max-width:1000px;margin:16px auto 0;box-sizing:border-box;padding:40px 48px;border-radius:24px;background:#f4efe3;display:grid;grid-template-columns:240px minmax(0,1fr);gap:72px;align-items:center}
 .ab-lic__doc{position:relative;padding-bottom:28px}
@@ -1553,10 +1543,6 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
 .ab-lic__row{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px;align-items:baseline;padding:14px 0;border-bottom:1px solid #ddd5c2}
 
 /* tablet */
-@media (max-width:1279px){
-  .ab-why__c{padding:32px 32px 0;min-height:600px}
-  .ab-why__t{font-size:32px}
-}
 @media (max-width:960px){
   .ab-sec,.ab-in{padding:72px 20px}
   .ab-in__w{gap:56px}
@@ -1567,9 +1553,6 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
   .ab-tl__rail{left:171px}
   .ab-tl__it{grid-template-columns:140px 64px minmax(0,1fr)}
   .ab-tl__yr{font-size:32px}
-  .ab-why{grid-template-columns:minmax(0,1fr);max-width:560px}
-  .ab-why__c{min-height:0}
-  .ab-why__x{max-width:none}
   .ab-lic{grid-template-columns:minmax(0,1fr);gap:48px;padding:40px 32px;max-width:620px}
   .ab-lic__doc{width:220px;justify-self:center}
 }
@@ -1589,10 +1572,6 @@ html.pt-out.pt-close .pt__p--t,html.pt-out.pt-close .pt__p--b{transform:none;tra
   .ab-tl__b{grid-column:2;grid-row:2;padding-top:0;gap:8px}
   .ab-tl__t{font-size:18px}
   .ab-tl__x{font-size:16px}
-  .ab-why__c{padding:28px 24px 0;gap:16px;border-radius:16px}
-  .ab-why__t{font-size:28px}
-  .ab-why__x{font-size:16px}
-  .ab-why__go{right:16px;bottom:16px}
   .ab-lic{padding:28px 20px;gap:40px;border-radius:16px}
   .ab-lic__doc{width:180px}
   .ab-lic__seal{width:112px;right:-36px}.ab-lic__seal-in{width:94px}.ab-lic__seal-in b{font-size:16px}.ab-lic__seal-in span{font-size:12px}
@@ -1720,64 +1699,6 @@ html.ln-js .ln.is-drawn{transform:none}
 @media (prefers-reduced-motion:reduce){html.ln-js .ln{transform:none;transition:none}}
 </style>
 <style>
-/* ===== 14.12 c (v2, 11:10): Why Lenty — scenes sit right on the green cards (design-preferences: Анімації-ілюстрації в картках, rules 1–6) =====
-   Green card #1f5240 as before: title + text on top, scene at the bottom, round button bottom-right. Glass on green, one white main object, gold accent.
-   pl: glass pills fall into place, the white one ('Declined before') gets a green check · bk: white disc (your file) → three glass banks, the middle turns gold ·
-   hs: gold thread through two dots to a white house with a green door, glass sun behind. Reveal once on screen, then a slow drift. */
-.wy{position:relative;display:grid;place-items:center;height:320px;margin:auto -40px 0;padding-bottom:56px;box-sizing:border-box;
-  background:radial-gradient(60% 55% at 50% 52%,rgba(239,227,199,.14) 0%,rgba(239,227,199,0) 100%)}
-.wy-st{position:relative;width:300px;height:220px;scale:1.12;animation:wy-drift 8s ease-in-out 2.8s infinite alternate}
-.wy-st>*{position:absolute}
-.wy-pl,.wy-bk,.wy-sun{background:linear-gradient(135deg,rgba(255,253,248,.2),rgba(255,253,248,.06));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  box-shadow:inset 0 0 0 1px rgba(255,253,248,.3),0 16px 32px -16px rgba(0,0,0,.45)}
-.wy-white{background:#fffdf8;box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5)}
-.wy-ck{stroke-dasharray:1;stroke-dashoffset:0}
-/* pills */
-.wy-pl{left:var(--x);top:var(--y);display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:9999px;white-space:nowrap;font-size:16px;font-weight:500;color:#efe3c7;
-  rotate:var(--r);animation:wy-fall 1.2s cubic-bezier(.22,1,.36,1) var(--d) backwards,wy-sway 9s ease-in-out 2.8s infinite alternate}
-.wy-pl:nth-child(even){animation-direction:normal,alternate-reverse}
-.wy-pl--w{height:52px;padding:0 24px 0 10px;font-size:18px;color:#002c1f;background:#fffdf8;box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5)}
-.wy-pl--w i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#1f5240;color:#efe3c7;animation:wy-pop .8s cubic-bezier(.22,1,.36,1) 1.8s backwards}
-.wy-pl--w .wy-ck{animation:wy-draw .6s cubic-bezier(.65,0,.35,1) 2.2s backwards}
-/* banks */
-.wy-ln{inset:0;width:300px;height:220px}
-.wy-ln path{stroke:rgba(239,227,199,.35);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:1;animation:wy-draw 1s cubic-bezier(.65,0,.35,1) var(--d) backwards}
-.wy-ln path.wy-ln--on{stroke:#c2a15b;stroke-width:2}
-.wy-me{left:20px;top:66px;width:88px;height:88px;border-radius:50%;background:#fffdf8;display:grid;align-content:center;justify-items:center;gap:7px;
-  box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5);animation:wy-rise 1s cubic-bezier(.22,1,.36,1) .2s backwards}
-.wy-me i{display:block;width:36px;height:4px;border-radius:8px;background:#ece6d8}
-.wy-me i:nth-child(2){width:28px}
-.wy-me i:last-child{width:20px;background:#1f5240}
-.wy-bk{left:206px;top:calc(var(--y) - 26px);width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fffdf8;animation:wy-in 1s cubic-bezier(.22,1,.36,1) var(--d) backwards,wy-sway 8s ease-in-out 2.8s infinite alternate}
-.wy-bk:nth-of-type(odd){animation-direction:normal,alternate-reverse}
-.wy-bk--on{left:200px;top:80px;width:64px;height:64px;background:#c2a15b;box-shadow:0 1px 2px rgba(0,0,0,.1),0 20px 36px -16px rgba(0,0,0,.5);
-  animation:wy-in 1s cubic-bezier(.22,1,.36,1) var(--d) backwards,wy-gold 1s cubic-bezier(.65,0,.35,1) 1.9s backwards,wy-sway 8s ease-in-out 2.9s infinite alternate}
-.wy-bk--on svg{width:22px;height:22px}
-.wy-bk--on .wy-ck{animation:wy-draw .6s cubic-bezier(.65,0,.35,1) 2.5s backwards}
-/* house */
-.wy-sun{right:-4px;top:-8px;width:132px;height:132px;border-radius:50%;animation:wy-in 1.2s cubic-bezier(.22,1,.36,1) .2s backwards,wy-sway 9s ease-in-out 2.8s infinite alternate}
-.wy-th{inset:0;width:300px;height:220px}
-.wy-th path{stroke:#c2a15b;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;animation:wy-draw 1.6s cubic-bezier(.65,0,.35,1) .9s backwards}
-.wy-dt{left:calc(var(--x) - 8px);top:calc(var(--y) - 8px);width:16px;height:16px;box-sizing:border-box;border-radius:50%;background:#fffdf8;border:2px solid #c2a15b;animation:wy-pop .7s cubic-bezier(.22,1,.36,1) var(--d) backwards}
-.wy-hs{left:168px;top:68px;width:128px;height:128px;overflow:visible;filter:drop-shadow(0 18px 18px rgba(0,0,0,.35)) drop-shadow(0 1px 1px rgba(0,0,0,.12));
-  animation:wy-rise 1s cubic-bezier(.22,1,.36,1) .5s backwards}
-.wy-hs__b{fill:#fffdf8}
-.wy-hs__d{fill:#1f5240;transform-box:fill-box;transform-origin:bottom;animation:wy-door 1s cubic-bezier(.22,1,.36,1) 2.3s backwards}
-/* start when the card is on screen */
-.wy-js .ab-why__c:not(.is-in) .wy *{animation-play-state:paused}
-@keyframes wy-fall{from{opacity:0;transform:translateY(-40px)}}
-@keyframes wy-in{from{opacity:0;transform:translateY(12px) scale(.9)}}
-@keyframes wy-rise{from{opacity:0;transform:translateY(24px)}}
-@keyframes wy-pop{from{opacity:0;transform:scale(.6)}}
-@keyframes wy-draw{from{stroke-dashoffset:1}}
-@keyframes wy-gold{from{background:rgba(255,253,248,.12);color:transparent}}
-@keyframes wy-door{from{transform:scaleY(0)}}
-@keyframes wy-drift{from{transform:translateY(0)}to{transform:translateY(-8px)}}
-@keyframes wy-sway{from{translate:0 0}to{translate:5px 7px}}
-@media (prefers-reduced-motion:reduce){.wy *{animation:none!important}}
-@media (max-width:1279px){.wy{margin:auto -32px 0}.wy-st{scale:.92}}
-@media (max-width:960px){.wy{height:300px}}
-@media (max-width:600px){.wy{margin:auto -24px 0;height:280px;padding-bottom:48px}.wy-st{scale:.86}}
 /* ===== 14.12 d: no cream band under the photo header (the next section starts right after it) ===== */
 .bl.ab-top{padding-bottom:0}
 /* one heading rhythm on phones too (reference: Your advisors) — 32 between tag block, line, lead and content */
@@ -1788,12 +1709,11 @@ html.ln-js .ln.is-drawn{transform:none}
   .hw__stage{height:min(calc(100svh - 200px),680px)}
 }
 </style>
-<script>document.documentElement.classList.add('wy-js')</script>
 <script>document.documentElement.classList.add('ln-js')</script>
-<link rel="stylesheet" href="../assets/system.css?v=977dae9c9e">
+<link rel="stylesheet" href="../assets/system.css?v=21a6d59a08">
 <script>document.documentElement.classList.add("pr-js","sc-js")</script>
 <link rel="stylesheet" href="../mortgages/solution.css?v=364d501800">
-<link rel="stylesheet" href="partners.css?v=753e5d8275">
+<link rel="stylesheet" href="partners.css?v=b053aef98d">
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="../"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1976,27 +1896,31 @@ html.ln-js .ln.is-drawn{transform:none}
     <span aria-hidden="true" class="ln ab-line"></span>
   </div>
   <p class="rv pr-lead">An independent, licensed mortgage advisory practice that does one thing: mortgages.</p>
-  <div class="ab-why pr-why">
-    <div class="ab-why__c rv">
-      <span class="wy wy--pl" aria-hidden="true"><span class="wy-st"><span class="wy-pl" style="--x: 12px; --y: 18px; --r: -6deg; --d: 0.2s">Listings</span><span class="wy-pl" style="--x: 178px; --y: 6px; --r: 5deg; --d: 0.35s">Rentals</span><span class="wy-pl" style="--x: 148px; --y: 154px; --r: -4deg; --d: 0.5s">Investments</span><span class="wy-pl wy-pl--w" style="--x: 60px; --y: 82px; --r: -2deg; --d: 0.95s"><i><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="wy-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></i>Mortgages</span></span></span>
-      <span class="ab-why__ln" aria-hidden="true"></span>
-      <div class="ab-why__b"><h3 class="ab-why__t">Mortgage-only focus</h3><p class="ab-why__x">No sales, rentals or investments. We never compete with your agency, and your clients remain your clients.</p></div>
-    </div>
-    <div class="ab-why__c rv">
-      <span class="wy" aria-hidden="true"><span class="wy-st"><span class="wy-sun pr-sun"></span><svg class="pr-clk" viewBox="0 0 168 168" fill="none"><circle class="pr-clk__f" cx="84" cy="84" r="80"></circle><circle class="pr-clk__t" cx="84" cy="84" r="66"></circle><circle class="pr-clk__a" pathLength="1" cx="84" cy="84" r="66" transform="rotate(-90 84 84)"></circle><path class="pr-clk__h" d="M84 84V50"></path><path class="pr-clk__m" d="M84 84V34"></path><circle class="pr-clk__c" cx="84" cy="84" r="5"></circle></svg><span class="wy-bk wy-bk--on pr-clk__ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="wy-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></span></span></span>
-      <span class="ab-why__ln" aria-hidden="true"></span>
-      <div class="ab-why__b"><h3 class="ab-why__t">Speed when deadlines matter</h3><p class="ab-why__x">We work to your client’s deadline and say upfront how long each bank takes.</p></div>
-    </div>
-    <div class="ab-why__c rv">
-      <span class="wy wy--bk" aria-hidden="true"><span class="wy-st"><svg class="wy-ln" viewBox="0 0 300 220" fill="none"><path pathLength="1" style="--d: .9s" d="M104 110C160 110 160 40 206 40"></path><path pathLength="1" class="wy-ln--on" style="--d: 1.05s" d="M104 110H206"></path><path pathLength="1" style="--d: 1.2s" d="M104 110C160 110 160 180 206 180"></path></svg><span class="wy-me"><i></i><i></i><i></i></span><span class="wy-bk" style="--y: 40px; --d: .7s"></span><span class="wy-bk wy-bk--on" style="--y: 110px; --d: .85s"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="wy-ck" pathLength="1" d="m5 12 5 5 9-10"></path></svg></span><span class="wy-bk" style="--y: 180px; --d: 1s"></span></span></span>
-      <span class="ab-why__ln" aria-hidden="true"></span>
-      <div class="ab-why__b"><h3 class="ab-why__t">Full panel, the right bank</h3><p class="ab-why__x">With 20+ UAE banks, we find the one whose rules fit each client’s profile.</p></div>
-    </div>
-    <div class="ab-why__c rv">
-      <span class="wy" aria-hidden="true"><span class="wy-st"><span class="wy-sun pr-sun pr-sun--r"></span><span class="pr-adr"><img src="../images/nazar.jpg" alt="" loading="lazy" width="768" height="1376"></span><span class="wy-pl wy-pl--w" style="--x: 28px; --y: 158px; --r: -2deg; --d: 0.95s"><i class="pr-one">1</i>Named advisor per client</span></span></span>
-      <span class="ab-why__ln" aria-hidden="true"></span>
-      <div class="ab-why__b"><h3 class="ab-why__t">Human, expert-led service</h3><p class="ab-why__x">A qualified mortgage advisor handles every client, not a chatbot or an automated system.</p></div>
-    </div>
+  <div class="ab-why">
+    <article class="ab-why__c rv">
+      <span class="ab-why__ph" aria-hidden="true"><img src="../images/why/meeting.jpg" alt="" loading="lazy" width="720" height="900" style="object-position: 75% 35%"></span>
+      <span class="ab-why__n" aria-hidden="true">01</span>
+      <h3 class="ab-why__t">Your Clients<br>Stay Yours.</h3>
+      <p class="ab-why__x">We handle mortgage matters while you retain control of your client relationships and core business.</p>
+    </article>
+    <article class="ab-why__c rv">
+      <span class="ab-why__ph" aria-hidden="true"><img src="../images/why/owner.jpg" alt="" loading="lazy" width="720" height="900" style="object-position: 55% 35%"></span>
+      <span class="ab-why__n" aria-hidden="true">02</span>
+      <h3 class="ab-why__t">We Handle<br>Complex Cases.</h3>
+      <p class="ab-why__x">We support self-employed clients, non-residents and applicants with more challenging financing requirements.</p>
+    </article>
+    <article class="ab-why__c rv">
+      <span class="ab-why__ph" aria-hidden="true"><img src="../images/why/advisor.jpg" alt="" loading="lazy" width="660" height="930" style="object-position: 50% 8%"></span>
+      <span class="ab-why__n" aria-hidden="true">03</span>
+      <h3 class="ab-why__t">One Contact.<br>Full Visibility.</h3>
+      <p class="ab-why__x">Your dedicated advisor coordinates each application and keeps you informed throughout the entire process.</p>
+    </article>
+    <article class="ab-why__c rv">
+      <span class="ab-why__ph" aria-hidden="true"><img src="../images/why/marina.jpg" alt="" loading="lazy" width="570" height="600" style="object-position: 50% 50%"></span>
+      <span class="ab-why__n" aria-hidden="true">04</span>
+      <h3 class="ab-why__t">Fewer Delays.<br>More Deals.</h3>
+      <p class="ab-why__x">We address financing challenges early, helping your transactions move forward without unnecessary delays.</p>
+    </article>
   </div>
 </section>
 <!-- ===== FAQ: homepage section, partner questions ===== -->
@@ -2475,7 +2399,7 @@ update();
   })();
 })();
 </script>
-<script src="../assets/system.js?v=62b36dbbd8"></script>
+<script src="../assets/system.js?v=129dc89ab9"></script>
 <script>
 // halftone squares over photos (14.12): canvas.ht, data-ht="clouds" (top + bottom bands) or "top" (top band only)
 (function(){
@@ -2497,17 +2421,6 @@ document.querySelectorAll('canvas.ht').forEach(function(cv){
  if(RM||!('IntersectionObserver' in window)){size();return}
  new IntersectionObserver(function(e){var was=vis;vis=e[0].isIntersecting;if(vis&&!was)requestAnimationFrame(loop)}).observe(cv);
 });
-})();
-</script>
-<script>
-/* Why Lenty: start each card scene when the card is on screen */
-(function () {
-  var cards = [].slice.call(document.querySelectorAll('.ab-why__c'));
-  if (!('IntersectionObserver' in window)) { cards.forEach(function (c) { c.classList.add('is-in'); }); return; }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: .35 });
-  cards.forEach(function (c) { io.observe(c); });
 })();
 </script>
 <script src="partners.js?v=4e45d2524e"></script>

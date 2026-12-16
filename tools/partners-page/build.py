@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds partners/index.html (Mortgage Referral Program).
-Shell (head CSS, header, How it works, Why Lenty scenes, footer, scripts) = about/index.html;
+Shell (head CSS, header, How it works, footer, scripts) = about/index.html;
 FAQ and the bank logo ribbon = homepage. New sections live in partners/partners.css and partners/partners.js.
 Edit texts here, never in partners/index.html (it is overwritten). Run after any change in about/index.html,
 partners/*.css, partners/*.js or assets/:  python3 tools/partners-page/build.py"""
@@ -175,26 +175,21 @@ new = '\n'.join(f'        <article class="hw-card"{" aria-hidden=" + chr(34) + "
 s = s[:s.index(arts[0])].rstrip() + '\n' + new + s[s.index(arts[-1]) + len(arts[-1]):]
 PROCESS = '<!-- ===== THE PROCESS: How it works with four partner steps ===== -->\n<span id="process" class="pr-anchor"></span>\n' + one(s, 'class="hw"', 'class="hw pr-hw"').strip() + '\n'
 
-# ---------------------------------------------------------------- 5. why Lenty: dark cards, scenes from About + two new ones
-BANKS = re.search(r'<span class="wy wy--bk".*?</span></span></span>', ABOUT, re.S)
-BANKS = ABOUT[ABOUT.index('<span class="wy wy--bk"'):]; BANKS = BANKS[:BANKS.index('<span class="ab-why__ln"')].strip()
-pill = lambda t, x, y, r, d: f'<span class="wy-pl" style="--x: {x}px; --y: {y}px; --r: {r}deg; --d: {d}s">{t}</span>'
-W1 = '<span class="wy wy--pl" aria-hidden="true"><span class="wy-st">' + pill('Listings', 12, 18, -6, .2) + pill('Rentals', 178, 6, 5, .35) + pill('Investments', 148, 154, -4, .5) + f'<span class="wy-pl wy-pl--w" style="--x: 60px; --y: 82px; --r: -2deg; --d: 0.95s"><i>{CK(14, " class=" + chr(34) + "wy-ck" + chr(34))}</i>Mortgages</span></span></span>'
-W2 = '<span class="wy" aria-hidden="true"><span class="wy-st"><span class="wy-sun pr-sun"></span><svg class="pr-clk" viewBox="0 0 168 168" fill="none"><circle class="pr-clk__f" cx="84" cy="84" r="80"></circle><circle class="pr-clk__t" cx="84" cy="84" r="66"></circle><circle class="pr-clk__a" pathLength="1" cx="84" cy="84" r="66" transform="rotate(-90 84 84)"></circle><path class="pr-clk__h" d="M84 84V50"></path><path class="pr-clk__m" d="M84 84V34"></path><circle class="pr-clk__c" cx="84" cy="84" r="5"></circle></svg><span class="wy-bk wy-bk--on pr-clk__ok">' + CK(14, ' class="wy-ck"') + '</span></span></span>'
-W4 = '<span class="wy" aria-hidden="true"><span class="wy-st"><span class="wy-sun pr-sun pr-sun--r"></span><span class="pr-adr"><img src="../images/nazar.jpg" alt="" loading="lazy" width="768" height="1376"></span><span class="wy-pl wy-pl--w" style="--x: 28px; --y: 158px; --r: -2deg; --d: 0.95s"><i class="pr-one">1</i>Named advisor per client</span></span></span>'
-WHYS = [('Mortgage-only focus', 'No sales, rentals or investments. We never compete with your agency, and your clients remain your clients.', W1),
-        ('Speed when deadlines matter', 'We work to your client’s deadline and say upfront how long each bank takes.', W2),
-        ('Full panel, the right bank', 'With 20+ UAE banks, we find the one whose rules fit each client’s profile.', BANKS),
-        ('Human, expert-led service', 'A qualified mortgage advisor handles every client, not a chatbot or an automated system.', W4)]
+# ---------------------------------------------------------------- 5. why Lenty: four dark cards, photo on hover (assets/system.css, 5)
+WHYS = [('Your Clients<br>Stay Yours.', 'We handle mortgage matters while you retain control of your client relationships and core business.', 'meeting', (720, 900), '75% 35%'),
+        ('We Handle<br>Complex Cases.', 'We support self-employed clients, non-residents and applicants with more challenging financing requirements.', 'owner', (720, 900), '55% 35%'),
+        ('One Contact.<br>Full Visibility.', 'Your dedicated advisor coordinates each application and keeps you informed throughout the entire process.', 'advisor', (660, 930), '50% 8%'),
+        ('Fewer Delays.<br>More Deals.', 'We address financing challenges early, helping your transactions move forward without unnecessary delays.', 'marina', (570, 600), '50% 50%')]
 WHY = f'''<!-- ===== WHY LENTY ===== -->
 <section class="ab-sec ab-sec--dark" aria-labelledby="h-why">
-{head('Why Lenty', 'h-why', 'The mortgage partner UAE professionals trust.', 'An independent, licensed mortgage advisory practice that does one thing: mortgages.')}  <div class="ab-why pr-why">
-''' + ''.join(f'''    <div class="ab-why__c rv">
-      {sc}
-      <span class="ab-why__ln" aria-hidden="true"></span>
-      <div class="ab-why__b"><h3 class="ab-why__t">{E(t)}</h3><p class="ab-why__x">{E(x)}</p></div>
-    </div>
-''' for t, x, sc in WHYS) + '  </div>\n</section>\n'
+{head('Why Lenty', 'h-why', 'The mortgage partner UAE professionals trust.', 'An independent, licensed mortgage advisory practice that does one thing: mortgages.')}  <div class="ab-why">
+''' + ''.join(f'''    <article class="ab-why__c rv">
+      <span class="ab-why__ph" aria-hidden="true"><img src="../images/why/{p}.jpg" alt="" loading="lazy" width="{w}" height="{h}" style="object-position: {pos}"></span>
+      <span class="ab-why__n" aria-hidden="true">0{i}</span>
+      <h3 class="ab-why__t">{t}</h3>
+      <p class="ab-why__x">{E(x)}</p>
+    </article>
+''' for i, (t, x, p, (w, h), pos) in enumerate(WHYS, 1)) + '  </div>\n</section>\n'
 
 # ---------------------------------------------------------------- 6. FAQ: homepage section
 f = re.search(r'<section id="faq".*?</section>', HOME, re.S).group(0).replace('src="images/', 'src="../images/').replace('href="faq/', 'href="../faq/')
