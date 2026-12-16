@@ -54,6 +54,7 @@ html:not(.pr-js) .pr-tabs{display:none}
 @keyframes pr-ph{from{transform:scale(1.08)}}
 .pr-pn__t{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;padding:16px 0}
 .pr-pn__t h3{margin:0;font-family:Prata,serif;font-weight:400;font-size:40px;line-height:112%;letter-spacing:-.02em}
+.pr-pn__t h3 + .pr-pn__l{margin-top:-12px}
 .pr-pn__l{margin:0;max-width:620px;font-size:18px;line-height:150%;color:#55645b;text-wrap:pretty}
 .pr-bn{width:100%;margin:8px 0 16px;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .pr-bn li{display:grid;align-content:start;gap:8px;padding-top:20px;border-top:1px solid #ddd5c2}
@@ -67,6 +68,7 @@ html:not(.pr-js) .pr-tabs{display:none}
 
 /* the process: How it works with four steps */
 .pr-hw .hw__ln{display:none}
+@media (min-width:961px){.pr-hw .hw__head{padding-bottom:0}.pr-hwl{margin-top:-12px}}
 .pr-hw.hw--js{height:calc(100svh + 280svh)}
 .pr-hwl{margin:0;max-width:400px;font-size:18px;line-height:150%;color:#55645b;text-wrap:pretty}
 .pr-hw .hw__st{grid-template-columns:12px minmax(0,1fr)}
@@ -184,7 +186,7 @@ html:not(.pr-js) .pr-tabs{display:none}
   .pr-tabs{align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   .pr-tab{padding:0 4px;font-size:14px}.pr-tab__l{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pr-tab__s{display:block}
   .pr-pn{margin-top:0}.pr-pn__g{gap:24px}.pr-pn__ph{aspect-ratio:4/3;border-radius:16px}
-  .pr-pn__t{gap:16px;padding:0}.pr-pn__t h3{font-size:28px}.pr-pn__l{font-size:16px}
+  .pr-pn__t{gap:16px;padding:0}.pr-pn__t h3 + .pr-pn__l{margin-top:-8px}.pr-pn__t h3{font-size:28px}.pr-pn__l{font-size:16px}
   .pr-bn{grid-template-columns:minmax(0,1fr);gap:16px;margin:8px 0}.pr-bn li{gap:4px;padding-top:16px}
   .pr-pn__t .cta{align-self:stretch;justify-content:center;padding:0 88px}
   .pr-fx{grid-template-columns:minmax(0,1fr);margin-top:32px}
