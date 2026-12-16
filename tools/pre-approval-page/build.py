@@ -169,7 +169,7 @@ hdr = ABOUT[ABOUT.index('</head>'):ABOUT.index('<main id="top">')]
 page = hdr + '<main id="top">\n' + HERO + WHY_S + HOW_S + FAQ + tail
 # this page carries the form itself: header button opens it here, menu and footer links point to this page
 page = page.replace('<a href="../index.html#pre-approval" class="cta hcta"', '<a href="#pre-approval" data-pa class="cta hcta"')
-page = re.sub(r'<a href="\.\./index\.html#pre-approval" class="(nl|mnav__a|lf-nl)"', r'<a href="./" aria-current="page" class="\1"', page)
+page = re.sub(r'<a href="\.\./pre-approval/" class="(nl|mnav__a|lf-nl)"', r'<a href="./" aria-current="page" class="\1"', page)
 page = page.replace('href="../about/" aria-current="page"', 'href="../about/"')
 assert '../index.html#pre-approval' not in page
 open(os.path.join(ROOT, 'pre-approval/index.html'), 'w', encoding='utf-8').write(h + page)
