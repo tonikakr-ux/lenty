@@ -3,16 +3,13 @@
 Shell (head CSS, header, How it works, CTA, footer, scripts) = about/index.html.
 Reviews, FAQ and Mortgages cards = homepage markup. New sections = mortgages/solution.css.
 Run from the repo root: python3 tools/solution-pages/build.py && python3 tools/solution-pages/pdfs.py
-By default only the pages in READY are rebuilt: Self-employed is the pilot, the other nine stay as they are
-until it is approved. After approval run: build.py --all
+All ten pages are rebuilt (Self-employed was the pilot, approved 16.12.2026).
 Edit page texts in pages.py, never in mortgages/<slug>/index.html (they are overwritten)."""
 import html, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from pages import PAGES, IC, HOW_DEFAULT_4, CASH
 
-READY = ['self-employed']
 ARGS = [a for a in sys.argv[1:] if a != '--all']
-ALL = '--all' in sys.argv
 ROOT = ARGS[0] if ARGS else os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 ABOUT = open(os.path.join(ROOT, 'about/index.html'), encoding='utf-8').read()
 HOME = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -95,8 +92,8 @@ def hero(p):
 </section>
 '''
 
-def challenge_rows(p):
-    """16.12, variant B: each row is one "no" → "yes" pair. Used when a page has ch_rows."""
+def challenge(p):
+    """16.12, variant B: each row is one "no" → "yes" pair."""
     seal = '<span class="ch-seal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>'
     li = ''.join(f'''      <li class="ch-r" style="--d: {i*.35:.2f}s">
         <div class="ch-no"><span class="ch-n" aria-hidden="true">0{i+1}</span><h3>{E(t)}</h3></div>
@@ -110,30 +107,6 @@ def challenge_rows(p):
     <ol class="ch-l">
 {li}    </ol>
     <a href="../../index.html#pre-approval" class="cta ch-cta"><span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>Check my eligibility</a>
-  </div>
-</section>
-'''
-
-def challenge(p):
-    if p.get('ch_rows'):
-        return challenge_rows(p)
-    li = ''
-    for i, (t, x) in enumerate(p['problems']):
-        li += f'''      <li class="cd-i" style="--d: {i*3}s"><span class="cd-n">0{i+1}</span><div><h3 class="cd-t">{E(t)}</h3><p class="cd-x">{E(x)}</p></div><i class="cd-b" aria-hidden="true"></i><label class="cd-hit"><input type="radio" name="cd-pick" aria-label="{A(t)}"></label></li>\n'''
-    ss = ''
-    for i, (t, x) in enumerate(p['fixes']):
-        ss += f'''        <div class="cd-s" style="--d: {i*3}s"><span class="cd-seal" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="m5 12 5 5 9-10"></path></svg></span><h3>{E(t)}</h3><p>{E(x)}</p></div>\n'''
-    return f'''<!-- ===== WHY BANKS SAY NO: problem list → live solution panel ===== -->
-<section class="ab-sec ab-sec--cream" aria-labelledby="h-ch">
-{head('The challenge', 'h-ch', 'Why banks say no — and how we say yes', p['ch_lead'])}  <div class="cd rv">
-    <ol class="cd-l">
-{li}    </ol>
-    <div class="cd-p" aria-live="polite">
-      <div class="cd-pr" aria-hidden="true"><i style="--d: 0s"></i><i style="--d: 3s"></i><i style="--d: 6s"></i></div>
-      <div class="cd-ss">
-{ss}      </div>
-      <a class="cd-go" href="../../index.html#pre-approval">Check my eligibility<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-    </div>
   </div>
 </section>
 '''
@@ -506,8 +479,6 @@ def build(p):
 
 if __name__ == '__main__':
     for p in PAGES:
-        if not ALL and p['slug'] not in READY:
-            continue
         d = os.path.join(ROOT, 'mortgages', p['slug'])
         os.makedirs(d, exist_ok=True)
         out = build(p)

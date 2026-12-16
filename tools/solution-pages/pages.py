@@ -48,7 +48,6 @@ dict(
  tag='Self-employed', h1='Mortgages for the self-employed in Dubai',
  lead='Banks read business income differently from a salary. We know which ones count your profit, turnover or company accounts, and build your file to match.',
  ch_lead='Your business may be doing well. The bank just reads it differently.',
- ch_rows=True,
  problems=[('Your profit looks too low','Tax deductions reduce the income banks use to assess your application.'),
            ('Your business is too young','Many banks require two full years of trading history before they look at your income.'),
            ('Income across accounts','Salary, dividends and transfers can be difficult for banks to assess together.')],
