@@ -106,7 +106,7 @@ def challenge(p):
     <div class="ch-cap" aria-hidden="true"><span>The bank says</span><span>We say</span></div>
     <ol class="ch-l">
 {li}    </ol>
-    <a href="../../index.html#pre-approval" class="cta ch-cta"><span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>Check my eligibility</a>
+    <a href="../../check/" class="cta ch-cta"><span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>Check my eligibility</a>
   </div>
 </section>
 '''
