@@ -1441,7 +1441,7 @@ html.ln-js .ln.is-drawn{transform:none}
 }
 </style>
 <script>document.documentElement.classList.add('ln-js')</script>
-<link rel="stylesheet" href="assets/system.css?v=f43e7a8d39">
+<link rel="stylesheet" href="assets/system.css?v=977dae9c9e">
 </head>
 <body>
 <div class="pt" aria-hidden="true" data-home="./"><div class="pt__p pt__p--t"></div><div class="pt__p pt__p--b"></div><div class="pt__ln"></div></div>
@@ -1642,7 +1642,6 @@ html.ln-js .ln.is-drawn{transform:none}
         <div class="hw__head">
           <span class="rv how__tag wv tag">How it works</span>
           <h2 id="h-how" class="h2 wd how__title"><span class="w">Getting</span> <span class="w">a</span> <span class="w">Mortgage</span><br><span class="h-soft--sage"><span class="w">in</span> <span class="w">6</span> <span class="w">Steps</span></span></h2>
-          <span aria-hidden="true" class="ln hw__ln"></span>
         </div>
         <ol class="hw__steps"><span class="hw__rail" aria-hidden="true"><i></i></span>
 <li><button type="button" class="hw__st" data-hw-go="0" aria-label="Step 1: Discovery call"><span class="hw__dot"></span><span class="hw__name">Discovery call</span><span class="hw__when">A few days</span></button></li>
@@ -2668,10 +2667,11 @@ new IntersectionObserver(function(e){z.classList.toggle('is-in',e[0].isIntersect
   $('sGo').addEventListener('click', function () { res.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); });
 
   setMode('pay');
-  // footer 'Full cost breakdown' and links from other pages: #cash-to-close opens the Cash to close tab
+  // footer 'Full cost breakdown' and links from other pages: each calculator tab has its own address: #monthly-payment, #how-much-can-i-borrow, #cash-to-close
   function fromHash() {
-    if (location.hash !== '#cash-to-close') return;
-    setMode('cash'); sec.scrollIntoView({ behavior: 'auto' });
+    var md = { '#monthly-payment': 'pay', '#how-much-can-i-borrow': 'borrow', '#cash-to-close': 'cash' }[location.hash];
+    if (!md) return;
+    setMode(md); sec.scrollIntoView({ behavior: 'auto' });
   }
   addEventListener('hashchange', fromHash); addEventListener('load', fromHash); addEventListener('lenty:loaded', fromHash); fromHash();
 })();

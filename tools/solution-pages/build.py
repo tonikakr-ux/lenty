@@ -95,31 +95,28 @@ def hero(p):
 </section>
 '''
 
-def challenge_photo(p):
-    """16.12: problems sit on a photo, the answer is the green panel. Used when a page has ch_photo."""
-    src, alt = p['ch_photo']
-    li = ''.join(f'''        <li class="ch-i" style="--d: {i*3}s"><span class="ch-n">0{i+1}</span><h3 class="ch-t">{E(t)}</h3><i class="ch-b" aria-hidden="true"></i><label class="ch-hit"><input type="radio" name="ch-pick" aria-label="{A(t)}"></label></li>\n''' for i, (t, x) in enumerate(p['problems']))
-    ss = ''.join(f'''        <div class="ch-s" style="--d: {i*3}s"><span class="ch-seal" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span><h3>{E(t)}</h3><p>{E(x)}</p></div>\n''' for i, (t, x) in enumerate(p['fixes']))
-    return f'''<!-- ===== THE CHALLENGE: problems on a photo → solution panel ===== -->
+def challenge_rows(p):
+    """16.12, variant B: each row is one "no" → "yes" pair. Used when a page has ch_rows."""
+    seal = '<span class="ch-seal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"></path></svg></span>'
+    li = ''.join(f'''      <li class="ch-r" style="--d: {i*.35:.2f}s">
+        <div class="ch-no"><span class="ch-n" aria-hidden="true">0{i+1}</span><h3>{E(t)}</h3></div>
+        <div class="ch-to" aria-hidden="true">{seal}</div>
+        <div class="ch-yes"><h4>{E(ft)}</h4><p>{E(fx)}</p></div>
+      </li>\n''' for i, ((t, x), (ft, fx)) in enumerate(zip(p['problems'], p['fixes'])))
+    return f'''<!-- ===== THE CHALLENGE: no → yes, row by row ===== -->
 <section class="ab-sec ab-sec--cream" aria-labelledby="h-ch">
-{head('The challenge', 'h-ch', 'Why banks say no — and how we say yes', p['ch_lead'])}  <div class="ch rv">
-    <div class="ch-ph">
-      <img src="../../images/{src}" alt="{A(alt)}" loading="lazy">
-      <ol class="ch-l">
-{li}      </ol>
-    </div>
-    <div class="ch-p">
-      <div class="ch-ss">
-{ss}      </div>
-      <a class="cd-go" href="../../index.html#pre-approval">Check my eligibility{ARR}</a>
-    </div>
+{head('The challenge', 'h-ch', 'Why banks say no — and how we say yes', p['ch_lead'])}  <div class="ch" data-draw>
+    <div class="ch-cap" aria-hidden="true"><span>The bank says</span><span>We say</span></div>
+    <ol class="ch-l">
+{li}    </ol>
+    <a href="../../index.html#pre-approval" class="cta ch-cta"><span class="disc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"></path></svg></span>Check my eligibility</a>
   </div>
 </section>
 '''
 
 def challenge(p):
-    if p.get('ch_photo'):
-        return challenge_photo(p)
+    if p.get('ch_rows'):
+        return challenge_rows(p)
     li = ''
     for i, (t, x) in enumerate(p['problems']):
         li += f'''      <li class="cd-i" style="--d: {i*3}s"><span class="cd-n">0{i+1}</span><div><h3 class="cd-t">{E(t)}</h3><p class="cd-x">{E(x)}</p></div><i class="cd-b" aria-hidden="true"></i><label class="cd-hit"><input type="radio" name="cd-pick" aria-label="{A(t)}"></label></li>\n'''

@@ -39,31 +39,30 @@
 /* ---------- 4. How it works ---------- */
 .hw{--hw-pad:clamp(104px,17.8svh,160px)}
 .hw__head{position:relative}
-.hw__ln{position:absolute;bottom:0;height:1px;background:#d3c9b3}
 .hw__stage{z-index:1}
 @media (min-width:961px){
   .hw__pin,.hw--js .hw__pin{padding:var(--hw-pad) 32px;min-height:640px}
   .hw__copy{gap:32px}
-  .hw__head{width:100%;padding-bottom:32px}
-  .hw__ln{left:calc((min(1200px,100vw - 64px) - 100vw)/2);width:100vw}
+  .hw__head{width:100%}
   .hw__stage{height:calc(100svh - 2*var(--hw-pad));min-height:420px;max-height:680px}
   .hw-card{--hw-cw:clamp(280px,calc((100svh - 2*var(--hw-pad) - 220px)*1.3),372px)}
 }
 @media (min-width:961px) and (max-height:840px){
-  .hw__copy{gap:24px}.hw__head{gap:12px;padding-bottom:24px}
+  .hw__copy{gap:24px}.hw__head{gap:12px}
   .how__title{font-size:32px}.hw__st{padding:8px 0}.hw__name{font-size:20px}.hw__rail{top:18px;bottom:18px}
 }
 @media (max-width:960px){
-  .hw__head{padding-bottom:24px;width:100%}
-  .hw__ln{left:calc(50% - 50vw);width:100vw}
+  .hw__head{width:100%}
   .hw__rail{top:5px;bottom:auto}
   /* tall tablets: the block sits in the middle of the screen, not at the top */
   .hw--js .hw__pin{align-content:safe center;align-items:center}
 }
+@media (max-width:960px) and (min-height:781px){.hw__in{gap:32px}}
+@media (max-width:600px) and (min-height:781px){.hw__in{gap:24px}}
 /* short phones: everything, steps included, stays on one screen */
 @media (max-width:600px) and (max-height:720px){
   .hw--js .hw__pin{padding:76px 20px 12px}
-  .hw__in{gap:12px}.how__tag{display:none!important}.hw__head{padding-bottom:12px}.how__title{font-size:24px}
+  .hw__in{gap:12px}.how__tag{display:none!important}.how__title{font-size:24px}
   .hw__stage{padding:16px}
   .hw-card{--hw-cw:min(300px,calc(100vw - 72px))}
   .hw-card__s{gap:12px;padding:8px 8px 12px}.hw-card__when{display:none}.hw-card__name{font-size:20px}.hw-card__text{line-height:135%}
@@ -224,39 +223,42 @@
 }
 @media (max-width:600px){.vs__card{padding:24px}.vs__card--bank .vs__item{padding:16px 0}.vs__mq{margin:0 -24px -4px}}
 
-/* ---------- 12. The challenge (variant A, 16.12): problems on a photo, the answer on green ---------- */
-.ch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;width:100%;max-width:1200px;margin:0 auto}
-.ch-ph{position:relative;display:grid;align-items:end;min-height:520px;border-radius:24px;overflow:hidden;background:#4a463f;isolation:isolate}
-.ch-ph img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:50% 18%;filter:saturate(.82)}
-.ch-ph::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(0,0,0,0) 30%,rgba(0,0,0,.5))}
-.ch-l{display:grid;gap:8px;margin:0;padding:24px;list-style:none}
-.ch-i{position:relative;overflow:hidden;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;padding:20px 24px;border-radius:16px;background:rgba(0,0,0,.4);color:#fffdf8;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:background .45s,color .45s}
-.ch-i:has(input:focus-visible){outline:2px solid #c2a15b;outline-offset:3px}
-.ch-n{font-family:Prata,serif;font-size:20px;line-height:115%;color:#c2a15b}
-.ch-t{margin:0;font-family:Prata,serif;font-weight:400;font-size:24px;line-height:115%}
-.ch-b{position:absolute;left:0;bottom:0;width:100%;height:2px;background:#c2a15b;transform:scaleX(0);transform-origin:left}
-.ch-hit{position:absolute;inset:0;cursor:pointer}.ch-hit input{position:absolute;width:1px;height:1px;margin:0;opacity:0}
-.ch-p{display:flex;flex-direction:column;gap:32px;padding:48px;border-radius:24px;background:#002c1f;color:#efe3c7}
-.ch-ss{flex:1;display:grid;align-items:center}
-.ch-s{grid-area:1/1;display:grid;justify-items:start;gap:20px;opacity:0;transition:opacity .5s,transform .5s cubic-bezier(.22,1,.36,1)}
-.ch-s h3{margin:0;font-family:Prata,serif;font-weight:400;font-size:48px;line-height:104%;letter-spacing:-.02em;color:#fffdf8;text-wrap:balance}
-.ch-s p{margin:0;font-size:18px;line-height:150%;color:#b7c2bb}
-.ch-seal{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#c2a15b;color:#fffdf8;box-shadow:inset 0 0 0 3px #c2a15b,inset 0 0 0 4px rgba(255,253,248,.6)}
-/* nothing picked: the first pair shows, then the pairs take turns */
-.ch:not(:has(input:checked)) .ch-i:first-child,.ch-i:has(input:checked){background:#fffdf8;color:#002c1f}
-.ch:not(:has(input:checked)) .ch-s:first-child,.ch:has(.ch-i:nth-child(1) input:checked) .ch-s:nth-child(1),.ch:has(.ch-i:nth-child(2) input:checked) .ch-s:nth-child(2),.ch:has(.ch-i:nth-child(3) input:checked) .ch-s:nth-child(3){opacity:1}
-.ch-i:has(input:checked) .ch-b{transform:none}
+/* ---------- 12. The challenge (variant B, 16.12): "no" → "yes", row by row ---------- */
+.ch{--cols:minmax(0,1fr) 160px minmax(0,1fr);width:100%;max-width:1200px;margin:0 auto;display:grid;justify-items:center}
+.ch-cap{display:grid;grid-template-columns:var(--cols);width:100%;padding-bottom:20px;font-size:12px;font-weight:500;line-height:120%;letter-spacing:.08em;text-transform:uppercase;color:#55645b}
+.ch-cap span:first-child{padding-left:56px}.ch-cap span:last-child{grid-column:3;padding-left:24px;color:#8a6c2c}
+.ch-l{width:100%;margin:0 0 48px;padding:0;list-style:none;border-bottom:1px solid #ddd5c2}
+.ch-r{display:grid;grid-template-columns:var(--cols);align-items:center;min-height:136px;padding:24px 0;border-top:1px solid #ddd5c2}
+.ch-no{display:grid;grid-template-columns:56px minmax(0,1fr);align-items:baseline}
+.ch-n{font-family:Prata,serif;font-size:20px;color:#8a6c2c}
+.ch-no h3,.ch-yes h4{margin:0;font-family:Prata,serif;font-weight:400;font-size:28px;line-height:115%;letter-spacing:-.02em}
+.ch-no h3{color:#66736b}
+.ch-to{position:relative;display:grid;place-items:center;height:48px}
+.ch-to::before{content:"";position:absolute;left:8px;right:8px;top:50%;height:1px;background:#c2a15b;transform-origin:left}
+.ch-seal{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#c2a15b;color:#fffdf8;box-shadow:inset 0 0 0 3px #c2a15b,inset 0 0 0 4px rgba(255,253,248,.6)}
+.ch-yes{display:grid;gap:8px;padding-left:24px}
+.ch-yes p{margin:0;line-height:150%;color:#55645b}
+.cta.ch-cta{background:#002c1f;color:#efe3c7}
 @media (prefers-reduced-motion:no-preference){
-  .ch:not(:has(input:checked)) .ch-i{animation:chI 9s infinite both;animation-delay:var(--d)}
-  .ch:not(:has(input:checked)) .ch-b{animation:chB 9s linear infinite both;animation-delay:var(--d)}
-  .ch:not(:has(input:checked)) .ch-s{animation:chS 9s infinite both;animation-delay:var(--d)}
+  .ch:not(.is-in) .ch-to::before{transform:scaleX(0)}.ch:not(.is-in) :is(.ch-seal,.ch-yes){opacity:0}
+  .ch.is-in .ch-to::before{animation:chLn 1s cubic-bezier(.65,0,.35,1) calc(.2s + var(--d)) backwards}
+  .ch.is-in .ch-seal{animation:chSl .7s cubic-bezier(.22,1,.36,1) calc(.7s + var(--d)) backwards}
+  .ch.is-in .ch-yes{animation:chYs .9s cubic-bezier(.22,1,.36,1) calc(.85s + var(--d)) backwards}
 }
-@keyframes chI{0%,35%,100%{background:rgba(0,0,0,.4);color:#fffdf8}4%,31%{background:#fffdf8;color:#002c1f}}
-@keyframes chB{0%{transform:scaleX(0);opacity:1}32%{transform:scaleX(1);opacity:1}35%,100%{transform:scaleX(1);opacity:0}}
-@keyframes chS{0%{opacity:0;transform:translateY(16px)}5%,31%{opacity:1;transform:none}34%,100%{opacity:0;transform:none}}
-@media (max-width:960px){.ch-ph{min-height:440px}.ch-p{padding:32px}.ch-s h3{font-size:32px}.ch-t{font-size:20px}.ch-i{grid-template-columns:32px minmax(0,1fr);padding:16px}.ch-l{padding:16px}}
-@media (max-width:760px){.ch{grid-template-columns:minmax(0,1fr);gap:12px}.ch-ph{min-height:420px}}
-@media (max-width:600px){.ch-p{padding:24px}.ch-s h3{font-size:28px}.ch-s p{font-size:16px}.ch-seal{width:44px;height:44px}}
+@keyframes chLn{from{transform:scaleX(0)}}
+@keyframes chSl{from{opacity:0;transform:scale(1.4)}}
+@keyframes chYs{from{opacity:0;transform:translateX(-16px)}}
+@media (max-width:960px){.ch{--cols:minmax(0,1fr) 88px minmax(0,1fr)}.ch-no{grid-template-columns:40px minmax(0,1fr)}.ch-cap span:first-child{padding-left:40px}.ch-cap span:last-child,.ch-yes{padding-left:12px}.ch-no h3,.ch-yes h4{font-size:24px}}
+@media (max-width:700px){
+  /* phone: "no" on top, the seal and "yes" right under it */
+  .ch-cap{display:none}.ch-l{margin-bottom:32px}
+  .ch-r{grid-template-columns:44px minmax(0,1fr);gap:16px 12px;align-items:start;padding:24px 0}
+  .ch-no{grid-column:1/-1;grid-template-columns:56px minmax(0,1fr)}
+  .ch-to{height:auto;place-items:start}.ch-to::before{left:22px;right:auto;top:-20px;width:1px;height:20px;transform-origin:top}
+  .ch:not(.is-in) .ch-to::before{transform:scaleY(0)}
+  .ch-seal{width:44px;height:44px}.ch-yes{padding-left:0}.ch-no h3,.ch-yes h4{font-size:20px;line-height:120%}
+  @keyframes chLn{from{transform:scaleY(0)}}
+}
 
 /* ---------- 13. Article · Check my chances (16.12): three taps → "Your match · Done" ---------- */
 .ar .scn.qm{background:radial-gradient(90% 80% at 8% 0,#f6e9c9 0,rgba(246,233,201,0) 70%),linear-gradient(150deg,#f4efe3,#ece6d8)}
@@ -306,14 +308,14 @@ html.ar-go .ar-hd>:nth-child(4){animation-delay:.44s}
 @keyframes arF{from{opacity:0}}
 @keyframes arU{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
 
-/* ---------- 15. Contact · Calculators (variant A, no arrow, 16.12) ---------- */
-.cc__card,.cc__card:hover{transform:none}
-.cc__card{gap:0;padding:32px;border-radius:24px;background:linear-gradient(160deg,#00251a,#001a12);color:#efe3c7;box-shadow:inset 0 0 0 1px #1f5240;transition:box-shadow .45s cubic-bezier(.65,0,.35,1)}
-@media (hover:hover){.cc__card:hover{box-shadow:inset 0 0 0 1px #c2a15b}}
-.cc__il{display:grid;place-items:center;height:176px;margin-bottom:32px}
-.cc__il svg{display:block;width:100%;max-width:240px;height:auto;overflow:visible}
-.cc__b{display:grid;gap:12px;align-content:start;padding-top:28px;border-top:1px solid #1f5240}
-.cc__d{color:#b7c2bb;line-height:150%}
+/* ---------- 15. Contact · Calculators (16.12, evening): light cards with an arrow, so it is clear they open a calculator ---------- */
+.cc__card{gap:0;padding:12px 12px 24px;border-radius:24px;background:#fffdf8;color:#002c1f;box-shadow:none}
+.cc__il{display:grid;place-items:center;height:184px;border-radius:16px;background:radial-gradient(90% 80% at 8% 0,#f6e9c9 0,rgba(246,233,201,0) 70%),linear-gradient(150deg,#f4efe3,#ece6d8)}
+.cc__il svg{display:block;width:72%;max-width:208px;height:auto;overflow:visible}
+.cc__b{display:grid;gap:8px;align-content:start;padding:24px 12px}
+.cc__t{font-size:24px;text-wrap:balance}
+.cc__d{color:#55645b;line-height:150%}
+.cc__go{margin:auto 12px 0 auto}
 .cc .gr{transform-box:fill-box;transform-origin:bottom}.cc .dw{stroke-dasharray:1;stroke-dashoffset:var(--o,0)}
 @media (prefers-reduced-motion:no-preference){
   .cc__card:not(.is-in) .gr{transform:scaleY(0)}.cc__card:not(.is-in) .dw{stroke-dashoffset:1}
@@ -321,6 +323,6 @@ html.ar-go .ar-hd>:nth-child(4){animation-delay:.44s}
 }
 @keyframes ccG{from{transform:scaleY(0)}}@keyframes ccD{from{stroke-dashoffset:1}}
 @media (max-width:600px){
-  .cc__card{grid-template-columns:104px minmax(0,1fr);grid-template-rows:none;column-gap:20px;padding:20px;align-items:center}
-  .cc__il{height:auto;margin:0}.cc__b{gap:4px;padding:0;border:0}.cc__d{grid-column:auto}
+  .cc__card{grid-template-columns:80px minmax(0,1fr) 40px;grid-template-rows:none;column-gap:16px;padding:12px 16px 12px 12px;align-items:center}
+  .cc__il{height:80px}.cc__il svg{width:76%}.cc__b{gap:4px;padding:0}.cc__t{font-size:18px}.cc__d{grid-column:auto}.cc__go{grid-column:3;grid-row:1;margin:0}
 }
