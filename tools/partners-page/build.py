@@ -4,7 +4,7 @@ Shell (head CSS, header, How it works, Why Lenty scenes, footer, scripts) = abou
 FAQ and the bank logo ribbon = homepage. New sections live in partners/partners.css and partners/partners.js.
 Edit texts here, never in partners/index.html (it is overwritten). Run after any change in about/index.html,
 partners/*.css, partners/*.js or assets/:  python3 tools/partners-page/build.py"""
-import hashlib, html, json, math, os, re
+import hashlib, html, json, os, re
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 rd = lambda f: open(os.path.join(ROOT, f), encoding='utf-8').read()
 ABOUT, HOME = rd('about/index.html'), rd('index.html')
@@ -17,7 +17,6 @@ def svg(p, s=16, w=1.7):
     return f'<svg width="{s}" height="{s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 UR = svg('<path d="M7 17 17 7M7 7h10v10"></path>')
 CK = lambda s, c='': svg(f'<path{c} pathLength="1" d="m5 12 5 5 9-10"></path>', s, 2.6)
-DOWN = svg('<path d="M12 5v14M6 13l6 6 6-6"></path>')
 
 def one(s, a, b):
     assert s.count(a) >= 1, ('missing', a[:90])
@@ -41,28 +40,28 @@ def head(tag, hid, title, lead=None):
 # ---------------------------------------------------------------- texts (source: lenty.com/partners)
 WAYS = [
  dict(id='agents', name='Real Estate Agents', short='Agents', img='solutions/self-employed-partners.jpg', pos='50% 30%', size=(862, 1078),
-  h='Your buyers, pre-approved and ready.',
-  lead='Every day without a decision is a day the deal can fall apart. We get your buyers a clear answer early, so you negotiate with confidence.',
-  b=[('48-hour pre-approval', 'We handle the bank submission and documents. Your client gets a written decision before the purchase deadline.'),
-     ('No conflict with your listing business', 'We never compete on listings, referrals or leads. Your client relationships stay yours.'),
-     ('A dedicated contact, not a call centre', 'A named advisor who knows your clients and your deals, reachable by WhatsApp.'),
-     ('Full visibility on every case', 'You know where each application stands, so you can update buyers and manage the timeline.')],
+  h='Buyers. Ready to Close.',
+  lead='We help buyers secure mortgages so you can close with confidence.',
+  b=[('48-hour pre-approval', 'A clear bank decision before the deal deadline.'),
+     ('Your clients stay yours', 'We handle mortgages, never compete for your listings or clients.'),
+     ('One dedicated advisor', 'A named contact who knows every case and is always reachable.'),
+     ('Full case visibility', 'Track every application and stay ahead of deadlines.')],
   f=[('1', 'Named advisor for every partner'), ('WhatsApp', 'Send a case in one message'), ('Mortgage-only', 'No competition for your listings')]),
  dict(id='brokers', name='Mortgage Brokers', short='Brokers', img='solutions/self-employed-owner.jpg', pos='50% 30%', size=(864, 1080),
-  h='More lenders. More approvals.',
-  lead='Independent or part of a larger firm, your clients reach a broader bank panel, and we share the heavy lifting on complex cases.',
-  b=[('Full UAE bank panel access', 'Submit to 20+ UAE banks in one place, with a team that knows the underwriters personally.'),
-     ('Case support on complex applications', 'Self-employed, non-residents, high-value deals. We co-work the case and negotiate with lenders.'),
-     ('Real-time application tracking', 'Milestone updates on every case you refer, so you never have to chase anyone.'),
-     ('Speed that protects your client relationships', 'Fast turnaround makes our partnership your advantage, not a bottleneck.')],
-  f=[('20+', 'UAE banks on our active panel'), ('1', 'Named advisor per case'), ('Complex', 'Cases handled: self-employed, non-residents, high LTV')]),
+  h='More Banks. More Approvals.',
+  lead='Access more lenders and expert support for complex mortgage cases.',
+  b=[('Access to 20+ UAE banks', 'Submit applications across our full lender panel.'),
+     ('Support on complex cases', 'Expert help with self-employed, non-resident and high-value applications.'),
+     ('Real-time case tracking', 'Follow every application without chasing updates.'),
+     ('Faster case handling', 'Keep applications moving and protect client relationships.')],
+  f=[('20+', 'UAE banks on our active panel'), ('1', 'Named advisor per case'), ('Complex cases', 'Self-employed, non-residents, high LTV')]),
  dict(id='developers', name='Real Estate Developers', short='Developers', img='blog/harbour-gold.jpg', pos='50% 50%', size=(800, 600),
-  h='Fewer deals falling through.',
-  lead='Financing delays are one of the most common reasons sales unravel. We pre-qualify buyers early, so signed deals actually complete.',
-  b=[('Buyer pre-qualification for your projects', 'We screen buyers against our full panel early, so your team focuses on qualified leads.'),
-     ('Embedded advisory for your sales floor', 'Our advisors can join your show suites and events to answer financing questions on the spot.'),
-     ('Off-plan and ready-unit expertise', 'From Oqood registration to completion financing, we know the full developer cycle.'),
-     ('Tailored partnership structure', 'Every partnership is agreed individually, from volume to service scope.')],
+  h='Buyers. Ready to Buy.',
+  lead='We qualify buyers early to help your property sales progress.',
+  b=[('Qualified buyers', 'Screen buyers early, so your team focuses on serious leads.'),
+     ('On-site mortgage support', 'Our advisors can support your sales team at show suites and events.'),
+     ('Off-plan and ready-unit expertise', 'Support from Oqood registration to completion financing.'),
+     ('Flexible partnership', 'A structure tailored to your volume and service needs.')],
   f=[('Early', 'Buyer pre-qualification in your sales cycle'), ('On-site', 'Advisory available at your show suite'), ('Off-plan', 'And ready-unit expertise')]),
 ]
 FAQS = [
@@ -94,7 +93,7 @@ HERO = f'''<section class="bl ab-top" aria-labelledby="h-pr">
   <div class="bl__mid">
     <span aria-hidden="true" class="bl__line"></span>
     <p class="bl__lead">Your clients deserve faster approvals. Partner with Lenty to close more deals<br class="br-d"> and serve buyers better, without the paperwork.</p>
-    <div class="bl__cta pr-acts">{cta(light=True)}<a href="#process" class="pr-th">See how it works {DOWN}</a></div>
+    <div class="bl__cta pr-acts">{cta(light=True)}</div>
   </div>
   </div>
   </div>
@@ -102,21 +101,26 @@ HERO = f'''<section class="bl ab-top" aria-labelledby="h-pr">
 '''
 
 # ---------------------------------------------------------------- 2. the Lenty advantage + lender panel
-def glyph(k):
-    if k == 0:
-        pt = lambda r, j: (60 + r * math.cos(math.radians(j * 18 - 90)), 60 + r * math.sin(math.radians(j * 18 - 90)))
-        g = ''.join('<line style="--k:%d" x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"></line>' % ((j,) + pt(44, j) + pt(56, j)) for j in range(20))
-    elif k == 1:
-        g = '<circle class="pr-g__o" cx="60" cy="60" r="55"></circle><g class="pr-g__d"><circle cx="60" cy="5" r="5"></circle></g>'
-    else:
-        g = '<path pathLength="1" d="M84 10.5A55 55 0 1 1 36 10.5"></path>'
-    return f'<svg class="pr-g pr-g--{k}" viewBox="0 0 120 120" fill="none" aria-hidden="true">{g}</svg>'
-STATS = [('20+', 'UAE banks on our panel'), ('1', 'Named advisor per partner'), ('None', 'Exclusivity required')]
+# Paper cards with live scenes: the Options component of the solution pages (mortgages/solution.css: nm-oc, sc-*)
+def scene(kind, body):
+    return f'<div class="sc sc--{kind}" aria-hidden="true"><div class="sc-st">{body}</div></div>'
+PICK = 10
+S_PANEL = scene('pn', '<span class="sc-tag sc-k">Lender panel</span><span class="pr-dots">' + ''.join(
+    f'<i{" class=" + chr(34) + "is-pick" + chr(34) if j == PICK else ""} style="--d: {.4 + (j % 7) * .07 + j // 7 * .12:.2f}s">{CK(16, " class=" + chr(34) + "sc-ck" + chr(34)) if j == PICK else ""}</i>' for j in range(21)) + '</span>')
+S_ONE = scene('one', '<i class="pr-bub"></i><span class="pr-msg"><span class="pr-ava"><svg viewBox="0 0 56 56" fill="currentColor"><circle cx="28" cy="22" r="9"></circle><path d="M10 50c1.500-11 8-16 18-16s16.500 5 18 16z"></path></svg></span><span class="pr-msg__t"><span class="sc-k">Your advisor</span><i style="--d: .9s; width: 100%"></i><i style="--d: 1.05s; width: 68%"></i></span><b></b></span>')
+S_OPEN = scene('lk', '<i class="pr-disc"></i><svg class="pr-lock" viewBox="0 0 144 168" fill="none"><path class="pr-lock__s" d="M40 64V50a32 32 0 0 1 64 0v50"></path><rect class="pr-lock__b" x="16" y="74" width="112" height="86" rx="16"></rect><g class="pr-lock__k"><circle cx="72" cy="111" r="10"></circle><path d="M72 114v18"></path></g></svg>')
+STATS = [('20+ UAE banks', 'Each client’s case goes to the right one.', S_PANEL),
+         ('1 named advisor', 'Knows your clients and your deals.', S_ONE),
+         ('No exclusivity', 'You’re free to use other mortgage advisors.', S_OPEN)]
 RIBBON = re.search(r'<div class="bk__mq">.*?</ul></div></div>', HOME, re.S).group(0).replace('url(images/', 'url(../images/')
 ADV = f'''<!-- ===== THE LENTY ADVANTAGE ===== -->
 <section class="ab-sec ab-sec--dark pr-adv" aria-labelledby="h-adv">
-{head('The Lenty advantage', 'h-adv', 'One named advisor, across 20+ UAE banks', 'One expert-led team handles the bank submissions, the document chase<br class="br-d"> and the follow-up, so you focus on closing.')}  <dl class="pr-st" data-pr-in>
-''' + ''.join(f'    <div class="pr-st__c"><div><dt>{x}</dt><dd>{n}</dd></div>{glyph(i)}</div>\n' for i, (n, x) in enumerate(STATS)) + f'''  </dl>
+{head('The Lenty advantage', 'h-adv', 'One named advisor, across 20+ UAE banks', 'One expert-led team handles the bank submissions, the document chase<br class="br-d"> and the follow-up, so you focus on closing.')}  <div class="nm-ocs pr-ocs">
+''' + ''.join(f'''    <article class="nm-oc rv">
+      {sc}
+      <div class="nm-oc__b"><h3>{E(t)}</h3><p>{E(x)}</p></div>
+    </article>
+''' for t, x, sc in STATS) + f'''  </div>
   <div class="bk pr-bk"><p class="bk__t">Full access to our lender panel</p>{RIBBON}</div>
 </section>
 '''
@@ -270,7 +274,7 @@ ld = {"@context": "https://schema.org", "@graph": [
      "address": {"@type": "PostalAddress", "streetAddress": "Tameem House, Office 2803, Barsha Heights", "addressLocality": "Dubai", "addressCountry": "AE"}},
     {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://lenty.com/"}, {"@type": "ListItem", "position": 2, "name": "Partners", "item": URL}]}]}
 h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', h, flags=re.S)
-h += f'<script>document.documentElement.classList.add("pr-js")</script>\n<link rel="stylesheet" href="partners.css?v={ver("partners/partners.css")}">\n'
+h += f'<script>document.documentElement.classList.add("pr-js","sc-js")</script>\n<link rel="stylesheet" href="../mortgages/solution.css?v={ver("mortgages/solution.css")}">\n<link rel="stylesheet" href="partners.css?v={ver("partners/partners.css")}">\n'
 hdr = ABOUT[ABOUT.index('</head>'):ABOUT.index('<main id="top">')]
 hdr = re.sub(r'href="[^"]*"( class="(?:nl|mnav__a)"[^>]*>Partners<)', r'href="./" aria-current="page"\1', hdr)
 out = h + hdr + '<main id="top">\n' + HERO + ADV + WAYS_S + PROCESS + WHY + FAQ + tail

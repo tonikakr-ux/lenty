@@ -53,10 +53,13 @@
     history.replaceState(history.state, '', a.getAttribute('href'));
   });
 
-  /* ---- figures appear once ---- */
-  var st = d.querySelector('[data-pr-in]');
-  if (RM || !('IntersectionObserver' in window)) st.classList.add('is-in');
-  else new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { st.classList.add('is-in'); o.disconnect(); } }, { threshold: .3 }).observe(st);
+  /* ---- scenes start when their card is on screen ---- */
+  var cards = [].slice.call(d.querySelectorAll('.pr-ocs .nm-oc'));
+  if (RM || !('IntersectionObserver' in window)) cards.forEach(function (c) { c.classList.add('is-in'); });
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }); }, { threshold: .4 });
+    cards.forEach(function (c) { io.observe(c); });
+  }
 
   /* ---- form ----
      There is no server or CRM yet, so the form hands the details over to WhatsApp (or email) instead of pretending to send them.
