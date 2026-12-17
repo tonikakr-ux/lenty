@@ -155,14 +155,14 @@
    Rows are shared (subgrid), so titles and texts line up in every language. ---------- */
 .ab-why{width:100%;max-width:1320px;margin:16px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(156px,auto) auto auto;gap:24px}
 .ab-why__c{position:relative;overflow:hidden;display:grid;grid-row:span 3;grid-template-rows:subgrid;border-radius:16px;background:linear-gradient(160deg,#00251a,#001a12);color:#efe3c7}
-.ab-why__c::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px #1f5240;pointer-events:none;transition:box-shadow .45s cubic-bezier(.65,0,.35,1)}
-.ab-why__n,.ab-why__t,.ab-why__x{position:relative;margin:0;padding:0 32px;transition:color .45s cubic-bezier(.65,0,.35,1)}
+.ab-why__c::after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 1px #1f5240;pointer-events:none;transition:box-shadow .3s cubic-bezier(.65,0,.35,1)}
+.ab-why__n,.ab-why__t,.ab-why__x{position:relative;margin:0;padding:0 32px;transition:color .3s cubic-bezier(.65,0,.35,1)}
 .ab-why__n{padding-top:32px;font-family:Prata,serif;font-size:20px;line-height:120%;color:#c2a15b}
 .ab-why__t{font-family:Prata,serif;font-weight:400;font-size:28px;line-height:120%;letter-spacing:-.02em;color:#efe3c7}
 .ab-why__x{padding-bottom:32px;font-size:16px;line-height:150%;color:#b7c2bb;text-wrap:pretty}
 .ab-why__x .nb{white-space:nowrap}
-.ab-why__ph{position:absolute;inset:0;background:#000000;clip-path:inset(100% 0 0 0);transition:clip-path .9s cubic-bezier(.22,1,.36,1)}
-.ab-why__ph img{display:block;width:100%;height:76%;object-fit:cover;filter:saturate(.8);transform:scale(1.1);transform-origin:50% 0;transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.ab-why__ph{position:absolute;inset:0;background:#000000;clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.22,1,.36,1)}
+.ab-why__ph img{display:block;width:100%;height:76%;object-fit:cover;filter:saturate(.8);transform:scale(1.1);transform-origin:50% 0;transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .ab-why__ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.36) 30%,rgba(0,0,0,.8) 54%,#000000 74%)}
 .ab-why__c.is-open::after{box-shadow:inset 0 0 0 1px #c2a15b}
 .ab-why__c.is-open .ab-why__ph{clip-path:inset(0)}
@@ -324,21 +324,15 @@ html.ar-go .ar-hd>:nth-child(4){animation-delay:.44s}
 @keyframes arF{from{opacity:0}}
 @keyframes arU{from{opacity:0;transform:translateY(24px);filter:blur(8px)}}
 
-/* ---------- 15. Contact · Calculators (16.12, evening): light cards with an arrow, so it is clear they open a calculator ---------- */
-.cc__card{gap:0;padding:12px 12px 24px;border-radius:24px;background:#fffdf8;color:#002c1f;box-shadow:none}
-.cc__il{display:grid;place-items:center;height:184px;border-radius:16px;background:radial-gradient(90% 80% at 8% 0,#f6e9c9 0,rgba(246,233,201,0) 70%),linear-gradient(150deg,#f4efe3,#ece6d8)}
-.cc__il svg{display:block;width:72%;max-width:208px;height:auto;overflow:visible}
-.cc__b{display:grid;gap:8px;align-content:start;padding:24px 12px}
-.cc__t{font-size:24px;text-wrap:balance}
-.cc__d{color:#55645b;line-height:150%}
-.cc__go{margin:auto 12px 0 auto}
-.cc .gr{transform-box:fill-box;transform-origin:bottom}.cc .dw{stroke-dasharray:1;stroke-dashoffset:var(--o,0)}
-@media (prefers-reduced-motion:no-preference){
-  .cc__card:not(.is-in) .gr{transform:scaleY(0)}.cc__card:not(.is-in) .dw{stroke-dashoffset:1}
-  .cc__card.is-in .gr{animation:ccG 1.1s cubic-bezier(.22,1,.36,1) both}.cc__card.is-in .dw{animation:ccD 1.3s cubic-bezier(.65,0,.35,1) both}
-}
-@keyframes ccG{from{transform:scaleY(0)}}@keyframes ccD{from{stroke-dashoffset:1}}
+/* ---------- 15. Contact · Calculators (17.12): text cards with an arrow, no illustration ---------- */
+.cc__card{gap:32px;min-height:264px;padding:32px;border-radius:24px;background:#fffdf8;color:#002c1f;box-shadow:none}
+.cc__b{display:grid;gap:12px;align-content:start}
+.cc__t{font-size:28px;letter-spacing:-.02em;text-wrap:balance}
+.cc__d{color:#55645b;line-height:150%;text-wrap:pretty}
+.cc__go{margin:auto 0 0 auto}
+@media (min-width:1280px) and (max-width:1439px){.cc__card{padding:24px}.cc__t{font-size:24px}}
+@media (max-width:1279px){.cc__card{min-height:224px}}
 @media (max-width:600px){
-  .cc__card{grid-template-columns:80px minmax(0,1fr) 40px;grid-template-rows:none;column-gap:16px;padding:12px 16px 12px 12px;align-items:center}
-  .cc__il{height:80px}.cc__il svg{width:76%}.cc__b{gap:4px;padding:0}.cc__t{font-size:18px}.cc__d{grid-column:auto}.cc__go{grid-column:3;grid-row:1;margin:0}
+  .cc__card{grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:none;column-gap:16px;min-height:0;padding:20px;border-radius:16px;align-items:center}
+  .cc__b{gap:4px}.cc__t{font-size:20px}.cc__d{grid-column:auto}.cc__go{grid-column:2;grid-row:1;margin:0}
 }

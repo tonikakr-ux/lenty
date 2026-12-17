@@ -127,7 +127,7 @@ ADV = f'''<!-- ===== THE LENTY ADVANTAGE ===== -->
 
 # ---------------------------------------------------------------- 3. three ways to partner (tabs)
 def panel(w, i):
-    b = ''.join(f'<li><h4>{E(t)}</h4><p>{E(x)}</p></li>' for t, x in w['b'])
+    b = ''.join(f'<li><h4>{E(t)}</h4><p>{E(x)}</p></li>' for t, x in w['b']).replace('non-resident', '<span class="nb">non-resident</span>')
     f = ''.join(f'<div><dt>{E(x)}</dt><dd>{E(n)}</dd></div>' for n, x in w['f'])
     return f'''  <div class="pr-pn" role="tabpanel" id="{w['id']}" aria-labelledby="tab-{w['id']}" tabindex="-1">
     <div class="pr-pn__g">

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds pre-approval/index.html (Mortgage pre-approval).
 Shell (head CSS, header, How it works, final CTA, footer, scripts) = about/index.html;
-FAQ section and the Get pre-approval form = homepage. New styles live in pre-approval/pre-approval.css.
+FAQ section = homepage; the Get pre-approval form = assets/pre-approval-form.js. New styles live in pre-approval/pre-approval.css.
 Edit texts here, never in pre-approval/index.html (it is overwritten). Run after any change in about/index.html,
 index.html (FAQ, form), mortgages/solution.css or assets/:  python3 tools/pre-approval-page/build.py"""
 import hashlib, html, json, os, re
@@ -136,9 +136,7 @@ tail = tail.replace(book, b, 1)
 tail = sub1(r'<a href="\./" class="lf-nl" aria-current="page">About Lenty', '<a href="../about/" class="lf-nl">About Lenty', tail)
 tail = one(tail, 'N=6;', 'N=3;')
 tail = sub1(r"\n if\(n===0\)\{var tm=.*?\},RM\?0:1700\)\}", '', tail)      # the call timer: no call scene here
-FORM = HOME[HOME.index('<!-- ===== Get pre-approval form ===== -->'):]
-FORM = FORM[:FORM.index('</script>') + 9].replace('href="legal/', 'href="../legal/')
-assert 'id="pa"' in FORM and 'lentyPreApproval' in FORM
+assert 'assets/pre-approval-form.js' in tail      # the form comes with the shell
 SCENES = '''<script>
 /* Why get pre-approved: each scene starts when its card is on screen */
 (function () {
@@ -148,7 +146,7 @@ SCENES = '''<script>
   cards.forEach(function (c) { io.observe(c); });
 })();
 </script>'''
-tail = one(tail, '</body>', FORM + '\n' + SCENES + '\n</body>')
+tail = one(tail, '</body>', SCENES + '\n</body>')
 
 # ---------------------------------------------------------------- head + assembly
 h = ABOUT[:ABOUT.index('</head>')]
